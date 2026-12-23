@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한·일 웨딩촬영 시안서</title>
+<meta name="description" content="韓国で撮影するお客様のための撮影指示書。日本語で入力すると韓国語に自動で翻訳され、スタジオへそのまま送れるPDFになります。">
+<meta name="theme-color" content="#F4EFE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F1D1A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='36' font-family='serif' fill='%23F4EFE8'%3E%E5%86%99%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+:root{
+  color-scheme: light dark;
+  --bg:#F4EFE8; --bg-deep:#EDE6DB; --topbar-bg:rgba(244,239,232,.93);
+  --card:#FFFDF9; --card-2:#FAF8F4;
+  --ink:#1F1D1A; --ink-2:#4D4842; --muted:#7A7268;
+  --line:#E3DCD2; --line-2:#D3C9BC;
+  --accent:#C85A32; --accent-ink:#9A3F1D; --accent-soft:#F7E6DD;
+  --btn-accent:#B14A24; --btn-accent-fg:#FFFDF9;
+  --shadow:0 20px 44px -30px rgba(60,42,22,.42);
+  --font-disp:"Bodoni Moda","Didot","Times New Roman",serif;
+  --font-serif:"Hahmlet","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK KR","Noto Serif CJK JP",serif;
+  --font-sans:"Pretendard","Hiragino Sans","Yu Gothic","Noto Sans CJK KR","Noto Sans CJK JP",sans-serif;
+  --paper:#FFFDF9; --paper-2:#FAF6EE; --paper-ink:#1F1D1A; --paper-ink2:#4D4842; --paper-muted:#7A7268;
+  --paper-line:#E3DCD2; --paper-accent:#C85A32; --paper-accent-soft:#F7E6DD;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16130F; --bg-deep:#1B1712; --topbar-bg:rgba(22,19,15,.92);
+    --card:#211D18; --card-2:#27221C;
+    --ink:#F1EADE; --ink-2:#CFC6B7; --muted:#9D9384;
+    --line:#373027; --line-2:#493F33;
+    --accent:#E27B51; --accent-ink:#F2A27F; --accent-soft:#3B2519;
+    --btn-accent:#E27B51; --btn-accent-fg:#1F1D1A;
+    --shadow:0 20px 44px -26px rgba(0,0,0,.7);
+  }
+}
+body{
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body[data-mode="kr"]{ background:var(--bg-deep); }
+button{font:inherit;color:inherit}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:var(--topbar-bg);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.tb-inner{ max-width:760px; margin:0 auto; padding:8px 16px 8px; display:flex; flex-direction:column; gap:4px; }
+.tb-row{ display:flex; align-items:center; gap:8px; min-width:0; }
+.mode-seg{ display:flex; flex:1 1 auto; min-width:0; background:var(--card-2); border:1px solid var(--line); border-radius:13px; padding:3px; gap:2px; }
+.seg{
+  flex:1 1 0; min-width:0; min-height:44px; border:0; background:transparent; border-radius:10px;
+  font-size:13px; font-weight:600; letter-spacing:-.01em; color:var(--muted); padding:0 6px;
+  cursor:pointer; white-space:nowrap; transition:background .18s, color .18s;
+  overflow:hidden; text-overflow:ellipsis;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg.on{ background:var(--ink); color:var(--bg); }
+.seg:active{ transform:scale(.985); }
+.pdf-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:44px; padding:0 12px; border-radius:13px; border:1px solid var(--btn-accent);
+  background:var(--btn-accent); color:var(--btn-accent-fg);
+  font-size:12px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.pdf-btn:active{ transform:scale(.97); }
+.pdf-btn:disabled{ opacity:.55 }
+.pdf-label-kr{display:none}
+body[data-mode="kr"] .pdf-label-jp{display:none}
+body[data-mode="kr"] .pdf-label-kr{display:inline}
+.tb-sub{ justify-content:space-between; gap:8px; padding-top:1px; }
+@media (max-width:359px){
+  .seg{ font-size:11.5px; padding:0 3px; }
+  .pdf-btn{ font-size:10.5px; padding:0 8px; gap:4px; }
+  .tb-inner{ padding-left:12px; padding-right:12px; }
+}
+.helper{ margin:0; font-size:11.5px; line-height:1.45; color:var(--muted); flex:1 1 auto; min-width:0; }
+.sub-actions{ display:flex; align-items:center; gap:0; flex:0 0 auto; }
+.linkbtn{
+  border:0; background:transparent; padding:0 8px; min-height:40px; border-radius:9px;
+  font-size:12px; font-weight:600; color:var(--ink-2);
+  text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-2);
+  cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+}
+.linkbtn[aria-pressed="true"]{ color:var(--accent-ink); text-decoration-color:var(--accent); }
+.linkbtn.danger{ color:var(--accent-ink); }
+
+/* ---------- Editor ---------- */
+.editor{ max-width:760px; margin:0 auto; padding:18px 16px calc(64px + env(safe-area-inset-bottom)); }
+.intro{ padding:6px 4px 20px; }
+.intro-kicker{ font-family:var(--font-disp); font-size:11px; font-weight:600; letter-spacing:.26em; color:var(--accent-ink); margin-bottom:10px; }
+.intro-title{ font-family:var(--font-serif); font-weight:700; font-size:27px; line-height:1.3; letter-spacing:-.01em; margin:0 0 10px; }
+.intro-lead{ margin:0 0 8px; font-size:13.5px; color:var(--ink-2); line-height:1.7; }
+.intro-lead b{ color:var(--accent-ink); font-weight:700; }
+.intro-note{ margin:0; font-size:12px; color:var(--muted); line-height:1.6; }
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:16px 16px 18px; margin-bottom:16px; box-shadow:var(--shadow);
+}
+.card.off{ display:none; }
+.card-head{ display:flex; align-items:flex-start; gap:10px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line); }
+.card-no{ font-family:var(--font-disp); font-size:14px; font-weight:600; letter-spacing:.08em; color:var(--accent-ink); line-height:1.5; padding-top:3px; min-width:24px; }
+.card-titles{ flex:1 1 auto; min-width:0; }
+.card-title{ font-family:var(--font-serif); font-weight:700; font-size:20px; line-height:1.3; margin:0; letter-spacing:-.01em; }
+.card-sub{ font-family:var(--font-disp); font-size:10px; letter-spacing:.22em; color:var(--muted); margin-top:3px; }
+.card-off-btn{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--card-2); color:var(--muted);
+  border-radius:999px; padding:0 11px; min-height:40px; font-size:11.5px; font-weight:600;
+  cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+}
+.card-off-btn:active{ background:var(--accent-soft); color:var(--accent-ink); }
+
+.sec{ margin-top:16px; }
+.sec:first-of-type{ margin-top:0; }
+.lbl{ display:block; font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--ink-2); margin:0 0 8px; }
+.lbl .opt{ font-weight:500; color:var(--muted); letter-spacing:0; margin-left:5px; }
+.lbl.accent{ color:var(--accent-ink); }
+.hint{ font-size:11.5px; color:var(--muted); margin:7px 0 0; line-height:1.5; }
+
+.field-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field-grid .span2{ grid-column:1 / -1; }
+@media (max-width:380px){ .field-grid{ grid-template-columns:1fr; } .field-grid .span2{ grid-column:auto; } }
+.field{ min-width:0; }
+.field label{ display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.input,.textarea,.select{
+  width:100%; min-height:46px; border:1px solid var(--line-2); background:var(--card-2); color:var(--ink);
+  border-radius:11px; padding:0 12px; font-size:16px; line-height:1.4; outline:none;
+  transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; appearance:none;
+}
+.textarea{ padding:10px 12px; min-height:82px; resize:vertical; line-height:1.55; }
+.input:focus,.textarea:focus,.select:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.input::placeholder,.textarea::placeholder{ color:var(--muted); opacity:.75; }
+.select{
+  padding-right:34px; text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237A7268' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--line-2);
+  background:var(--card-2); color:var(--ink-2); font-size:13px; font-weight:500; line-height:1.35;
+  cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .08s;
+  text-align:left; -webkit-tap-highlight-color:transparent;
+}
+.chip:active{ transform:scale(.97); }
+.chip.on{ background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600; }
+.swatch-dot{ width:20px; height:20px; border-radius:50%; border:1px solid rgba(31,29,26,.18); flex:0 0 auto; box-shadow:inset 0 0 0 2px rgba(255,255,255,.55); }
+.swatch-chip{ padding-left:11px; }
+.swatch-chip.on .swatch-dot{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.7), 0 0 0 2px var(--accent); }
+.swatch-x{ border:0; background:transparent; color:inherit; font-size:16px; padding:0 0 0 2px; cursor:pointer; line-height:1; min-width:24px; min-height:24px; }
+.color-add{
+  position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:6px;
+  min-height:44px; padding:0 14px; border-radius:999px; border:1px dashed var(--line-2);
+  background:transparent; color:var(--ink-2); font-size:12.5px; font-weight:600; cursor:pointer;
+}
+.color-add input[type=color]{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; border:0; padding:0; }
+
+.sil-list{ display:flex; flex-direction:column; gap:4px; }
+.sil-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px solid var(--line); }
+.sil-row:last-child{ border-bottom:0; }
+.sil-name{ font-size:13.5px; font-weight:500; color:var(--ink); min-width:0; }
+.sil-opts{ display:flex; gap:3px; flex:0 0 auto; }
+.sil-opt{
+  min-height:44px; padding:0 9px; border-radius:9px; border:1px solid transparent; background:transparent;
+  color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.sil-opt.on[data-r="love"]{ background:var(--btn-accent); border-color:var(--btn-accent); color:var(--btn-accent-fg); }
+.sil-opt.on[data-r="like"]{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+.sil-opt.on[data-r="ng"]{ background:var(--card-2); border-color:var(--ink); color:var(--ink); text-decoration:line-through; }
+
+.photo-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.slot{ min-width:0; }
+.slot-frame{
+  position:relative; width:100%; aspect-ratio:4/5; min-height:80px; border-radius:14px; border:1px dashed var(--line-2);
+  background:var(--card-2); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:6px; color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.slot-frame.has-img{ border:1px solid var(--line); cursor:grab; touch-action:none; }
+.slot-frame.dragging{ cursor:grabbing; }
+.slot-frame img{ width:100%; height:100%; object-fit:cover; display:block; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.slot-plus{ font-size:26px; font-weight:300; line-height:1; color:var(--line-2); }
+.slot-add{ font-size:12px; font-weight:600; }
+.slot-heart{
+  position:absolute; top:8px; left:8px; width:44px; height:44px; border-radius:999px;
+  border:1px solid var(--line-2); background:rgba(255,253,249,.9); color:var(--accent-ink);
+  font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:3; -webkit-tap-highlight-color:transparent; padding:0;
+}
+.slot-heart.on{ background:var(--accent); border-color:var(--accent); color:#FFFDF9; }
+.slot-x{
+  position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:999px; border:0;
+  background:rgba(20,17,13,.55); color:#FFFDF9; font-size:20px; line-height:1;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:3;
+  -webkit-tap-highlight-color:transparent; padding:0;
+}
+.slot-drag{
+  position:absolute; left:50%; bottom:8px; transform:translateX(-50%);
+  font-size:10px; letter-spacing:.02em; padding:3px 8px; border-radius:999px;
+  background:rgba(20,17,13,.45); color:#FFFDF9; pointer-events:none; opacity:.88; white-space:nowrap;
+}
+.slot-body{ margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+.slot-cap{ font-size:11.5px; font-weight:600; color:var(--ink-2); display:flex; align-items:center; gap:6px; margin-bottom:7px; }
+.slot-cap .tag-x{ font-family:var(--font-disp); font-size:10px; letter-spacing:.14em; color:var(--accent-ink); font-weight:600; }
+.cap-sel{
+  width:100%; min-height:42px; border:1px solid var(--line-2); background-color:var(--card-2); color:var(--ink);
+  border-radius:10px; padding:0 28px 0 10px; font-size:13px; text-overflow:ellipsis; outline:none;
+  -webkit-appearance:none; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237A7268' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+}
+.cap-sel:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.cap-input{ width:100%; min-height:42px; border:1px solid var(--line-2); background:var(--card-2); color:var(--ink); border-radius:10px; padding:0 10px; font-size:14px; outline:none; }
+.cap-input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+
+.shot-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
+.shot-grid .slot-frame{ aspect-ratio:4/3; }
+
+.mini-seg{ display:inline-flex; background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px; }
+.mini-seg button{ min-height:42px; padding:0 14px; border:0; background:transparent; border-radius:9px; font-size:12.5px; font-weight:600; color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.mini-seg button.on{ background:var(--ink); color:var(--bg); }
+
+.restore{ margin-top:10px; padding:14px 16px; border:1px dashed var(--line-2); border-radius:16px; }
+.restore h3{ margin:0 0 8px; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em; }
+.restore-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.restore-chip{ min-height:42px; padding:0 13px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:12.5px; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.restore-chip:active{ background:var(--accent-soft); }
+
+/* ---------- Korean preview (paper, always print colors) ---------- */
+.preview{ padding:16px 14px calc(48px + env(safe-area-inset-bottom)); background:var(--bg-deep); min-height:70vh; }
+.sheet-wrap{ max-width:720px; margin:0 auto; }
+.sheet{
+  position:relative; background:var(--paper); color:var(--paper-ink);
+  border:1px solid var(--paper-line); border-radius:8px; padding:18px 18px 16px;
+  margin-bottom:24px; box-shadow:0 24px 46px -32px rgba(70,50,25,.5);
+}
+@media (min-width:560px){ .sheet{ padding:26px 30px 22px; } }
+.sh-head{ display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--paper-line); margin-bottom:16px; }
+.sh-brand{ font-family:var(--font-disp); font-size:10px; letter-spacing:.24em; font-weight:600; color:var(--paper-ink); white-space:nowrap; }
+.png-btn{
+  margin-left:auto; border:1px solid var(--paper-line); background:var(--paper-2); color:var(--paper-muted);
+  border-radius:999px; min-height:36px; padding:0 10px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.sh-no{ font-family:var(--font-disp); font-size:12px; letter-spacing:.12em; color:var(--paper-muted); white-space:nowrap; }
+.sh-kicker{ font-family:var(--font-disp); font-size:11px; font-weight:600; letter-spacing:.3em; color:var(--paper-accent); margin-bottom:5px; }
+.sh-title{ font-family:var(--font-serif); font-weight:700; font-size:29px; line-height:1.25; letter-spacing:-.015em; margin:0; }
+.sh-note{ font-size:12px; color:var(--paper-muted); margin-top:4px; }
+.sheet-foot{
+  display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:10px;
+  border-top:1px solid var(--paper-line); font-family:var(--font-disp); font-size:9px; letter-spacing:.2em; color:var(--paper-muted);
+}
+
+.cover-photo{ position:relative; width:100%; aspect-ratio:4/5; max-height:78vh; border-radius:4px; overflow:hidden; background:var(--paper-2); border:1px solid var(--paper-line); margin-bottom:20px; }
+.cover-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+@media (min-width:600px){ .cover-photo{ aspect-ratio:16/10; max-height:none; } }
+.cover-kicker{ font-family:var(--font-disp); font-size:10.5px; font-weight:600; letter-spacing:.3em; color:var(--paper-accent); margin-bottom:6px; }
+.cover-title{ font-family:var(--font-serif); font-weight:700; font-size:33px; line-height:1.2; letter-spacing:-.02em; margin:0; }
+.cover-sub{ margin-top:8px; font-size:11.5px; letter-spacing:.1em; color:var(--paper-muted); }
+.cover-fields{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin:18px 0; padding:16px 0; border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line); }
+@media (max-width:380px){ .cover-fields{ grid-template-columns:1fr; } }
+.cf-label{ font-size:10px; font-weight:600; letter-spacing:.14em; color:var(--paper-muted); margin-bottom:3px; }
+.cf-value{ font-family:var(--font-serif); font-weight:600; font-size:18px; line-height:1.35; overflow-wrap:anywhere; }
+.cf-value.is-empty{ color:var(--paper-line); }
+
+.blk{ margin-top:16px; }
+.blk:first-child{ margin-top:0; }
+.blk-label{ font-size:10.5px; font-weight:700; letter-spacing:.13em; color:var(--paper-accent); margin-bottom:8px; }
+.blk-label.muted{ color:var(--paper-muted); }
+.memo-blk{ margin-top:8px; }
+.tag-list{ display:flex; flex-wrap:wrap; gap:6px; }
+.tag{ display:inline-flex; align-items:center; border:1px solid var(--paper-line); background:var(--paper-2); color:var(--paper-ink2); border-radius:999px; padding:4px 11px; font-size:12.5px; line-height:1.4; }
+
+.ko-edit{
+  display:block; width:100%; font:inherit; color:inherit; background:transparent;
+  border:1px dashed transparent; border-bottom-color:var(--paper-line); border-radius:5px;
+  padding:3px 5px; margin:0 0 2px; outline:none; resize:none; overflow:hidden; line-height:1.7;
+}
+.ko-edit:hover{ border-color:var(--paper-line); }
+.ko-edit:focus{ border:1px solid var(--paper-accent); background:#fff; box-shadow:0 0 0 3px var(--paper-accent-soft); }
+.ko-edit.memo{ font-size:14.5px; line-height:1.75; color:var(--paper-ink2); }
+.ko-edit.memo.small{ font-size:13px; margin-top:6px; }
+.ko-edit.cap{ font-size:13px; line-height:1.45; padding:2px 3px; margin:0; }
+.ko-edit.name-edit{ font-size:12.5px; color:var(--paper-muted); width:auto; max-width:100%; margin-top:3px; }
+.jp-orig{ display:none; font-size:11px; color:var(--paper-muted); line-height:1.5; margin:2px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+body.show-jp .jp-orig{ display:block; }
+.jp-orig::before{ content:"原文 · "; color:var(--paper-accent); font-weight:600; }
+
+.bride-top{ display:grid; grid-template-columns:1fr; gap:16px; margin-top:14px; }
+@media (min-width:600px){ .bride-top{ grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:22px; align-items:start; } }
+.bride-photo{ position:relative; aspect-ratio:3/4; border-radius:4px; overflow:hidden; border:1px solid var(--paper-line); background:var(--paper-2); }
+.bride-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.kv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; margin-top:14px; }
+.kv-label{ font-size:10px; font-weight:600; letter-spacing:.14em; color:var(--paper-muted); }
+.kv-value{ font-family:var(--font-serif); font-size:18px; font-weight:600; margin-top:2px; }
+.swatches{ display:flex; flex-wrap:wrap; gap:10px 16px; }
+.swatch{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--paper-ink2); }
+.swatch i{ width:24px; height:24px; border-radius:50%; border:1px solid rgba(31,29,26,.16); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6); }
+.sil-group{ display:flex; gap:10px; align-items:flex-start; margin-bottom:8px; }
+.sil-glabel{ flex:0 0 86px; font-size:11.5px; font-weight:700; padding-top:5px; color:var(--paper-ink2); }
+.sil-group.love .sil-glabel{ color:var(--paper-accent); }
+.sil-group.ng .sil-glabel{ color:var(--paper-muted); }
+.sil-group .tag-list{ flex:1 1 auto; min-width:0; }
+
+.look-kicker{ font-family:var(--font-disp); font-weight:600; font-size:22px; letter-spacing:.18em; color:var(--paper-accent); }
+.sh-title.look-title{ font-size:26px; margin-top:2px; }
+.photo-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.photo-grid.single{ grid-template-columns:1fr; }
+.ph{ position:relative; aspect-ratio:4/5; border-radius:4px; overflow:hidden; background:var(--paper-2); border:1px solid var(--paper-line); }
+.ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ph-tag{ position:absolute; left:8px; bottom:8px; font-family:var(--font-disp); font-size:8.5px; letter-spacing:.18em; font-weight:600; background:rgba(255,253,249,.9); color:var(--paper-ink); padding:3px 7px; border-radius:2px; }
+.ph-heart{ position:absolute; top:8px; left:8px; background:var(--paper-accent); color:#fff; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.02em; }
+.ph-heart.inline{ position:static; display:inline-block; flex:0 0 auto; align-self:center; }
+.hair-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+.hair-grid.single{ grid-template-columns:1fr; }
+@media (min-width:600px){ .hair-grid.single{ grid-template-columns:minmax(0,240px); } }
+.hair-card{ min-width:0; }
+.hair-tag{ font-family:var(--font-disp); font-size:9.5px; letter-spacing:.2em; font-weight:600; color:var(--paper-muted); margin-bottom:5px; }
+.hair-card .tag-list{ margin-top:8px; }
+
+.shots-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; margin-top:14px; }
+.shots-grid.one{ grid-template-columns:1fr; }
+.shot{ min-width:0; }
+.shot-ph{ position:relative; aspect-ratio:4/3; border-radius:4px; overflow:hidden; border:1px solid var(--paper-line); background:var(--paper-2); }
+.shot-ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.shot-cap{ display:flex; align-items:baseline; gap:7px; margin-top:7px; }
+.shot-cap .ph-heart.inline{ align-self:flex-start; margin-top:2px; }
+.shot-no{ font-family:var(--font-disp); font-size:11px; font-weight:600; letter-spacing:.08em; color:var(--paper-accent); flex:0 0 auto; }
+.shot-cap-in{ flex:1 1 auto; min-width:0; }
+.empty-pv{ text-align:center; padding:64px 20px; color:var(--ink-2); font-size:14px; line-height:1.8; }
+
+/* ---------- Modals / progress / toast ---------- */
+.modal{ position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px 18px calc(24px + env(safe-area-inset-bottom)); }
+.modal-backdrop{ position:absolute; inset:0; background:rgba(18,15,11,.55); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+.modal-card{ position:relative; width:100%; max-width:400px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 20px 18px; box-shadow:0 30px 70px -30px rgba(0,0,0,.5); }
+.modal-card h3{ font-family:var(--font-serif); font-size:19px; margin:0 0 8px; line-height:1.4; }
+.modal-card p{ margin:0 0 16px; font-size:13.5px; color:var(--ink-2); line-height:1.65; }
+.modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+.btn-ghost{ min-height:46px; padding:0 16px; border-radius:12px; border:1px solid var(--line-2); background:transparent; color:var(--ink-2); font-size:13.5px; font-weight:600; cursor:pointer; }
+.btn-danger{ min-height:46px; padding:0 18px; border-radius:12px; border:0; background:var(--btn-accent); color:var(--btn-accent-fg); font-size:13.5px; font-weight:700; cursor:pointer; }
+.btn-primary{ display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:12px; border:0; background:var(--btn-accent); color:var(--btn-accent-fg); font-size:13.5px; font-weight:700; text-decoration:none; cursor:pointer; }
+.fm-kicker{ font-family:var(--font-disp); font-size:10px; letter-spacing:.24em; color:var(--accent-ink); margin-bottom:6px; }
+.fm-info{ word-break:break-all; }
+.fm-save{ width:100%; margin-bottom:8px; }
+#fmClose{ width:100%; }
+.progress{ position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; background:rgba(18,15,11,.45); padding:24px; }
+.prog-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 24px 20px; width:100%; max-width:300px; text-align:center; box-shadow:var(--shadow); }
+.spinner{ width:34px; height:34px; margin:0 auto 14px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--accent); animation:spin .9s linear infinite; }
+@keyframes spin{ to { transform: rotate(360deg); } }
+.prog-text{ font-size:13.5px; font-weight:600; margin-bottom:12px; }
+.prog-bar{ height:5px; border-radius:99px; background:var(--line); overflow:hidden; }
+.prog-bar i{ display:block; height:100%; width:0%; background:var(--accent); transition:width .2s; }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px);
+  z-index:95; background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:999px;
+  font-size:13px; font-weight:600; max-width:calc(100vw - 40px); text-align:center; opacity:0;
+  pointer-events:none; transition:opacity .2s, transform .2s;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.4);
+}
+.toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition:none !important; }
+  html{ scroll-behavior:auto; }
+}
+
+</style>
+</head>
+<body data-mode="jp">
+<header class="topbar" id="topbar">
+  <div class="tb-inner">
+    <div class="tb-row">
+      <div class="mode-seg" role="tablist" aria-label="表示切替">
+        <button type="button" class="seg on" id="modeJp" role="tab" aria-selected="true" data-mode="jp">日本語で入力</button>
+        <button type="button" class="seg" id="modeKr" role="tab" aria-selected="false" data-mode="kr">한국어 미리보기</button>
+      </div>
+      <button type="button" class="pdf-btn" id="pdfBtn" aria-label="PDFで保存">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span class="pdf-label-jp">PDFダウンロード</span><span class="pdf-label-kr">한국어 PDF 저장</span>
+      </button>
+    </div>
+    <div class="tb-row tb-sub">
+      <p class="helper" id="helperText">日本語で入力すると、韓国語の完成版に自動で翻訳されます。自由メモは韓国語プレビューで直接直せます。</p>
+      <div class="sub-actions">
+        <button type="button" class="linkbtn" id="jpToggle" hidden aria-pressed="false">日本語原文を見る</button>
+        <button type="button" class="linkbtn danger" id="resetBtn">リセット</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section id="editorView" class="editor" aria-label="入力フォーム"></section>
+  <section id="previewView" class="preview" hidden aria-label="韓国語プレビュー"></section>
+</main>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<div class="modal" id="resetModal" hidden>
+  <div class="modal-backdrop" data-close="reset"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <h3 id="resetTitle">すべての入力をリセットしますか？</h3>
+    <p id="resetDesc">入力した内容や写真はすべて消え、元に戻せません。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="resetCancel">キャンセル</button>
+      <button type="button" class="btn-danger" id="resetConfirm">リセットする</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="fileModal" hidden>
+  <div class="modal-backdrop" data-close="file"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+    <div class="fm-kicker" id="fmKicker">READY</div>
+    <h3 id="fmTitle">PDFの準備ができました</h3>
+    <p class="fm-info" id="fmInfo"></p>
+    <a class="btn-primary fm-save" id="fmSave" href="#" download>保存する</a>
+    <button type="button" class="btn-ghost" id="fmClose">閉じる</button>
+  </div>
+</div>
+
+<div class="progress" id="progress" hidden role="status" aria-live="polite">
+  <div class="prog-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="prog-text" id="progText">PDFを作成しています…</div>
+    <div class="prog-bar"><i id="progBar"></i></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const LS = 'ws.';
+
+const CH = {
+  coverMsg: [
+    ['自然な笑顔でお願いします', '자연스러운 미소로 부탁드려요'],
+    ['柔らかい光の雰囲気が好きです', '부드러운 빛의 분위기를 좋아해요'],
+    ['少し大人っぽく仕上げたいです', '조금 성숙한 느낌으로 마무리하고 싶어요'],
+    ['韓国のスタジオの雰囲気を楽しみたいです', '한국 스튜디오의 분위기를 즐기고 싶어요'],
+    ['テンポよく撮影をお願いします', '템포 있게 촬영해 주세요'],
+    ['緊張しやすいので声をかけてください', '긴장을 잘 하는 편이라 말을 걸어 주시면 좋아요'],
+    ['ゆっくり丁寧に進めてください', '천천히 꼼꼼하게 진행해 주세요'],
+    ['ポーズのアドバイスをお願いします', '포즈는 편하게 추천해 주세요']
+  ],
+  makeup: [
+    ['ナチュラル', '내추럴'], ['きれいめ', '깔끔한'], ['やわらか', '부드러운'], ['透明感', '투명한'],
+    ['華やか', '화려한'], ['上品', '우아한'], ['クラシック', '클래식한'], ['韓国風', '한국 스타일'],
+    ['モード', '모던한'], ['ガーリー', '걸리시한'], ['ツヤ肌', '윤기 나는 피부'], ['マット肌', '매트한 피부'],
+    ['涙袋', '애교살'], ['赤リップ', '레드 립']
+  ],
+  face: [
+    ['丸顔', '둥근 얼굴'], ['卵型', '계란형'], ['面長', '긴 얼굴'], ['ベース型', '사각형 얼굴'], ['逆三角形', '역삼각형']
+  ],
+  pc: [
+    ['ブルベ夏', '쿨톤 여름'], ['ブルベ冬', '쿨톤 겨울'], ['イエベ春', '웜톤 봄'], ['イエベ秋', '웜톤 가을']
+  ],
+  body: [
+    ['細身', '슬림한 편'], ['普通', '보통'], ['グラマー', '글래머한 편'], ['小柄', '아담한 편'], ['高身長', '키가 큰 편']
+  ],
+  neck: [
+    ['Vネック', 'V넥'], ['スクエアネック', '스퀘어 넥'], ['オフショルダー', '오프숄더'], ['ハイネック', '하이넥'],
+    ['ストラップレス', '스트랩리스'], ['ボートネック', '보트 넥'], ['丸襟', '둥근 칼라'], ['オープンバック', '오픈 백']
+  ],
+  mood: [
+    ['エレガント', '우아한'], ['シンプル', '심플한'], ['韓国風', '한국 스타일'], ['クラシック', '클래식한'],
+    ['ガーリー', '걸리시한'], ['レトロ', '레트로'], ['モダン', '모던한'], ['ロマンティック', '로맨틱한'],
+    ['自然体', '자연스러운'], ['華やか', '화려한'], ['和風', '일본풍'], ['ヴィンテージ', '빈티지한']
+  ],
+  hair: [
+    ['ダウンスタイル', '다운 스타일'], ['ウェーブ', '웨이브'], ['ハーフアップ', '하프 업'], ['シニヨン', '시뉴'],
+    ['ポニーテール', '포니테일'], ['和装アップ', '화풍 업스타일'], ['アップスタイル', '업스타일'], ['ボブ', '단발'],
+    ['ストレート', '스트레이트'], ['編み込み', '땋은 머리'], ['ロングヘア', '롱 헤어']
+  ],
+  indoor: [
+    ['窓際の自然光', '창가 자연광'], ['向かい合って座る', '마주 보고 앉은 컷'], ['シルエット', '실루엣'],
+    ['カーテンの間から', '커튼 사이 구도'], ['階段で手をつなぐ', '계단에서 손잡기'], ['鏡越しの後ろ姿', '거울에 비친 뒷모습'],
+    ['ソファで寄り添う', '소파에 기대 앉기'], ['見つめ合うアップ', '서로 바라보는 클로즈업'], ['額を寄せる', '이마 맞대기'],
+    ['笑い合う自然な瞬間', '함께 웃는 자연스러운 순간'], ['花束を持って立つ', '부케를 들고 서 있는 컷'], ['後ろから抱きしめる', '뒤에서 안아 주는 컷']
+  ],
+  outdoor: [
+    ['木漏れ日の下で', '나뭇잎 사이 햇살 아래'], ['並んで歩く', '나란히 걷는 컷'], ['振り返る瞬間', '뒤돌아보는 순간'],
+    ['青空を背景に', '푸른 하늘을 배경으로'], ['建物の前で', '건물 앞에서'], ['階段に腰かける', '계단에 앉아서'],
+    ['手をつないで歩く', '손잡고 걷기'], ['逆光のシルエット', '역광 실루엣'], ['広い景色をバックに', '넓은 풍경을 배경으로'],
+    ['花や緑と一緒に', '꽃과 초록을 함께']
+  ],
+  solo: [
+    ['正面のバストアップ', '정면 바스트업'], ['横顔', '옆모습'], ['うつむき気味', '살짝 고개 숙인 컷'],
+    ['窓を見つめる', '창밖을 바라보는 컷'], ['ドレスの裾を広げて', '드레스 자락을 펼친 컷'], ['ベールをかぶって', '베일을 쓴 컷'],
+    ['後ろ姿', '뒷모습'], ['手元のアップ', '손 클로즈업'], ['座ってくつろぐ', '앉아서 편안하게'],
+    ['鏡の前で', '거울 앞에서'], ['花に囲まれて', '꽃에 둘러싸여'], ['笑顔のアップ', '미소 클로즈업']
+  ],
+  must: [
+    ['指輪のアップ', '반지 클로즈업'], ['誓いのキス', '키스 장면'], ['手をつなぐアップ', '손을 잡은 클로즈업'],
+    ['ブーケのアップ', '부케 클로즈업'], ['家族との写真', '가족과 함께'], ['全身の立ち姿', '전신 서 있는 컷'],
+    ['笑顔のツーショット', '미소 투샷'], ['足元（ヒール）', '발끝(구두)'], ['プロポーズの再現', '프로포즈 재현 컷'],
+    ['指輪を見せ合う', '반지를 보여 주는 컷']
+  ],
+  ng: [
+    ['ローアングル', '로우 앵글'], ['ジャンプ', '점프 컷'], ['過剰な演出', '과한 연출'], ['オールバック', '올백 스타일'],
+    ['ハート指', '하트 손가락'], ['ウェットヘア', '젖은 머리'], ['強い逆光', '강한 역광'], ['顔のアップすぎ', '너무 붙은 얼굴 클로즈업'],
+    ['不自然なポーズ', '어색한 포즈'], ['フィルター・猫耳', '필터·고양이 귀'], ['暗すぎる照明', '너무 어두운 조명'], ['真顔', '무표정']
+  ],
+  props: [
+    ['ブーケ', '부케'], ['ベール・ヘアアクセサリー', '베일·헤어 장식'], ['ヒール', '구두'], ['指輪', '반지'],
+    ['扇子', '부채'], ['和傘', '일본 우산'], ['かんざし', '칸자시(머리 장식)'], ['帯', '오비'],
+    ['手紙・メッセージカード', '편지·메시지 카드'], ['ぬいぐるみ', '인형'], ['香水', '향수'], ['サングラス', '선글라스']
+  ]
+};
+
+const SIL = [
+  ['aline', 'Aライン', 'A라인 드레스'],
+  ['princess', 'プリンセスライン', '프린세스 드레스'],
+  ['mermaid', 'マーメイドライン', '머메이드 드레스'],
+  ['slender', 'スレンダーライン', '슬림 드레스'],
+  ['ballgown', 'ボールガウン', '볼가운'],
+  ['mini', 'ミニ丈', '미니 드레스'],
+  ['shiromuku', '白無垢', '시로무쿠'],
+  ['uchikake', '色打掛', '이로우치카케'],
+  ['furisode', '振袖', '후리소데'],
+  ['hanbok', '韓服', '한복']
+];
+
+const COLORS = [
+  ['ivory', 'アイボリー', '아이보리', '#EFE6D4'],
+  ['white', 'ピュアホワイト', '퓨어 화이트', '#FFFFFF'],
+  ['champagne', 'シャンパン', '샴페인', '#D9C3A3'],
+  ['pinkbeige', 'ピンクベージュ', '핑크 베이지', '#E4C7BC'],
+  ['dusty', 'くすみピンク', '뮤티드 핑크', '#C9A0A0'],
+  ['sage', 'セージグリーン', '세이지 그린', '#A7B49B'],
+  ['navy', 'ネイビー', '네이비', '#263248'],
+  ['terracotta', 'テラコッタ', '테라코타', '#C85A32'],
+  ['burgundy', 'ボルドー', '버건디', '#6E1F2A'],
+  ['black', 'ブラック', '블랙', '#1F1D1A']
+];
+
+const OUTFITS = [
+  ['ウェディングドレス', '웨딩드레스'],
+  ['Aライン', 'A라인 드레스'],
+  ['プリンセスライン', '프린세스 드레스'],
+  ['マーメイドライン', '머메이드 드레스'],
+  ['スレンダーライン', '슬림 드레스'],
+  ['ボールガウン', '볼가운'],
+  ['ミニドレス', '미니 드레스'],
+  ['韓服', '한복'],
+  ['白無垢', '시로무쿠'],
+  ['色打掛', '이로우치카케'],
+  ['引き振袖', '히키후리소데'],
+  ['振袖', '후리소데'],
+  ['訪問着', '방문 기모노'],
+  ['留袖', '토메소데'],
+  ['その他', '기타']
+];
+
+const SHOT_PAGES = [
+  { id: 'indoor',  jp: '室内カット',     en: 'COUPLE · INDOOR',   kr: '커플 실내 컷',     presets: 'indoor' },
+  { id: 'outdoor', jp: '屋外カット',     en: 'COUPLE · OUTDOOR',  kr: '커플 야외 컷',     presets: 'outdoor' },
+  { id: 'solo',    jp: '新婦ソロカット', en: 'BRIDE SOLO',        kr: '신부 단독 컷',     presets: 'solo' },
+  { id: 'must',    jp: '必須カット',     en: 'MUST-HAVE SHOTS',   kr: '필수 컷',          presets: 'must' },
+  { id: 'ng',      jp: 'NGカット',       en: 'AVOID',             kr: '이건 피하고 싶어요', presets: 'ng' },
+  { id: 'props',   jp: '持ち込み小物',   en: 'PROPS',             kr: '소품',             presets: 'props' }
+];
+
+const SLIDE_NAMES = {
+  cover: '表紙', bride: '新婦について', look1: 'LOOK 01', look2: 'LOOK 02', look3: 'LOOK 03', look4: 'LOOK 04',
+  indoor: '室内カット', outdoor: '屋外カット', solo: '新婦ソロカット', must: '必須カット', ng: 'NGカット', props: '持ち込み小物'
+};
+const SLIDE_ORDER = ['cover', 'bride', 'look1', 'look2', 'look3', 'look4', 'indoor', 'outdoor', 'solo', 'must', 'ng', 'props'];
+
+/* ---- translation dictionary (JP -> KR) ---- */
+const T = Object.create(null);
+Object.keys(CH).forEach(function(k){ CH[k].forEach(function(p){ T[p[0]] = p[1]; }); });
+SIL.forEach(function(s){ T[s[1]] = s[2]; });
+OUTFITS.forEach(function(p){ T[p[0]] = p[1]; });
+COLORS.forEach(function(c){ T[c[1]] = c[2]; });
+
+const EXTRA = [
+  ['自然な笑顔', '자연스러운 미소'], ['自然な', '자연스러운'], ['自然体', '자연스러운'], ['自然に', '자연스럽게'], ['自然光', '자연광'], ['自然', '자연스러운'],
+  ['柔らかい雰囲気', '부드러운 분위기'], ['柔らかい', '부드러운'], ['やわらかい', '부드러운'], ['やわらかく', '부드럽게'],
+  ['明るい雰囲気', '밝은 분위기'], ['明るい', '밝은'], ['明るく', '밝게'], ['明るめ', '밝게'],
+  ['大人っぽく', '성숙하게'], ['大人っぽい', '성숙한'], ['かわいく', '귀엽게'], ['かわいい', '귀여운'],
+  ['きれいめ', '깔끔한'], ['きれいに', '깔끔하게'], ['上品に', '우아하게'], ['上品', '우아한'],
+  ['華やかに', '화려하게'], ['華やか', '화려한'], ['シンプルに', '심플하게'], ['シンプル', '심플한'],
+  ['クラシック', '클래식한'], ['韓国風', '한국 스타일'], ['韓国の', '한국의'], ['日本の', '일본의'], ['和風', '일본풍'],
+  ['逆光', '역광'], ['順光', '순광'], ['窓際', '창가'], ['窓辺', '창가'], ['窓', '창'], ['階段', '계단'], ['鏡', '거울'],
+  ['笑顔', '미소'], ['表情', '표정'], ['目線', '시선'], ['構図', '구도'], ['角度', '각도'],
+  ['全身', '전신'], ['半身', '반신'], ['横顔', '옆모습'], ['後ろ姿', '뒷모습'], ['後ろから', '뒤에서'], ['正面', '정면'],
+  ['手元', '손'], ['足元', '발끝'], ['アップ', '클로즈업'], ['ツーショット', '투샷'], ['ソロカット', '단독 컷'], ['カット', '컷'],
+  ['ポーズ', '포즈'], ['写真', '사진'], ['撮影', '촬영'], ['衣装', '의상'], ['洋装', '웨스턴'], ['和装', '기모노'], ['着物', '기모노'],
+  ['ドレス', '드레스'], ['白無垢', '시로무쿠'], ['色打掛', '이로우치카케'], ['引き振袖', '히키후리소데'], ['振袖', '후리소데'],
+  ['留袖', '토메소데'], ['訪問着', '방문 기모노'], ['韓服', '한복'], ['袴', '하카마'],
+  ['ヘアメイク', '헤어 메이크업'], ['ヘア', '헤어'], ['メイク', '메이크업'], ['前髪', '앞머리'], ['髪型', '헤어스타일'], ['髪', '머리'],
+  ['リップ', '립'], ['アイシャドウ', '아이섀도'], ['チーク', '블러셔'], ['ベース', '베이스'], ['ナチュラル', '내추럴'],
+  ['透明感', '투명한'], ['ツヤ', '윤기'], ['マット', '매트'], ['涙袋', '애교살'], ['ボルドー', '버건디'], ['ネイビー', '네이비'],
+  ['テラコッタ', '테라코타'], ['シャンパン', '샴페인'], ['アイボリー', '아이보리'], ['ピンク', '핑크'], ['ベージュ', '베이지'],
+  ['ホワイト', '화이트'], ['ブラック', '블랙'], ['グリーン', '그린'], ['ブルー', '블루'], ['赤', '빨간색'], ['青', '파란색'],
+  ['白', '흰색'], ['黒', '검정색'], ['色', '색'], ['雰囲気', '분위기'], ['イメージ', '이미지'], ['テイスト', '느낌'], ['全体', '전체'],
+  ['小物', '소품'], ['ブーケ', '부케'], ['ベール', '베일'], ['指輪', '반지'], ['扇子', '부채'], ['和傘', '일본 우산'],
+  ['かんざし', '칸자시'], ['帯', '오비'], ['ヒール', '구두'], ['靴', '구두'], ['手袋', '장갑'], ['花冠', '꽃관'], ['リボン', '리본'],
+  ['手紙', '편지'], ['家族', '가족'], ['友人', '친구'], ['二人', '두 사람'], ['新郎', '신랑'], ['新婦', '신부'], ['姿勢', '자세'],
+  ['手', '손'], ['顔', '얼굴'], ['目', '눈'], ['口元', '입가'], ['肩', '어깨'], ['首', '목'], ['鎖骨', '쇄골'], ['背中', '등'],
+  ['袖', '소매'], ['襟', '깃'], ['裾', '자락'], ['丸顔', '둥근 얼굴'], ['卵型', '계란형'], ['面長', '긴 얼굴'], ['ベース型', '사각형 얼굴'],
+  ['逆三角形', '역삼각형'], ['ブルベ夏', '쿨톤 여름'], ['ブルベ冬', '쿨톤 겨울'], ['イエベ春', '웜톤 봄'], ['イエベ秋', '웜톤 가을'],
+  ['細身', '슬림한 편'], ['グラマー', '글래머한 편'], ['小柄', '아담한 편'], ['高身長', '키가 큰 편'],
+  ['ローアングル', '로우 앵글'], ['ジャンプ', '점프 컷'], ['過剰な演出', '과한 연출'], ['オールバック', '올백 스타일'], ['ハート指', '하트 손가락'],
+  ['ウェットヘア', '젖은 머리'], ['猫耳', '고양이 귀'], ['フィルター', '필터'], ['真顔', '무표정'], ['不自然なポーズ', '어색한 포즈'],
+  ['暗すぎる', '너무 어두운'], ['強すぎる', '너무 강한'], ['アップすぎる', '너무 붙은'],
+  ['ダウンスタイル', '다운 스타일'], ['ハーフアップ', '하프 업'], ['シニヨン', '시뉴'], ['ポニーテール', '포니테일'], ['和装アップ', '화풍 업스타일'],
+  ['アップスタイル', '업스타일'], ['編み込み', '땋은 머리'], ['ストレート', '스트레이트'], ['ボブ', '단발'], ['ロング', '롱'], ['ウェーブ', '웨이브'],
+  ['エレガント', '우아한'], ['ロマンティック', '로맨틱한'], ['レトロ', '레트로'], ['モダン', '모던한'], ['ヴィンテージ', '빈티지한'], ['ガーリー', '걸리시한'],
+  ['大好きです', '가장 좋아해요'], ['大好き', '가장 좋아해요'], ['好きです', '좋아해요'], ['好き', '좋아해요'],
+  ['苦手です', '어려워해요'], ['苦手', '어려워해요'], ['嫌い', '싫어요'], ['希望します', '희망해요'], ['希望', '희망'],
+  ['お願いします', '부탁드려요'], ['おねがいします', '부탁드려요'], ['お願い', '부탁'], ['してください', '해 주세요'],
+  ['してほしい', '해 주세요'], ['したいです', '하고 싶어요'], ['したい', '하고 싶어요'], ['撮りたいです', '찍고 싶어요'],
+  ['撮りたい', '찍고 싶어요'], ['撮って', '찍어'], ['見せたいです', '보이고 싶어요'], ['見せたい', '보이고 싶어요'], ['欲しい', '원해요'],
+  ['あります', '있어요'], ['ありません', '없어요'], ['ください', '주세요'], ['少し', '조금'], ['たくさん', '많이'],
+  ['ゆっくり', '천천히'], ['丁寧に', '꼼꼼하게'], ['早め', '빠르게'], ['淡め', '연하게'], ['薄め', '연하게'], ['濃いめ', '진하게'],
+  ['強め', '강하게'], ['弱め', '약하게'], ['一緒に', '함께'], ['中心に', '중심으로'], ['メインに', '중심으로'], ['入れて', '넣어'],
+  ['使って', '사용해서'], ['持って', '들고'], ['座って', '앉아서'], ['立って', '서서'], ['歩いて', '걸으면서'], ['笑って', '웃으면서'],
+  ['見つめて', '바라보며'], ['寄り添って', '기대어'], ['抱きしめて', '안아 주는'], ['雰囲気で', '분위기로'],
+  ['風に', '스타일로'], ['っぽく', '느낌으로'], ['っぽいです', '느낌이에요'], ['っぽい', '느낌의'], ['め', '편'], ['系', '계열'], ['感', '느낌'],
+  ['光', '빛'], ['空', '하늘'], ['花束', '부케'], ['会場', '예식장'], ['時間', '시간'], ['場所', '장소'], ['予定', '예정'], ['予約', '예약'],
+  ['当日', '당일'], ['午前', '오전'], ['午後', '오후'], ['室内', '실내'], ['屋外', '야외'], ['背景', '배경'], ['照明', '조명'], ['影', '그림자'],
+  ['色合い', '색감'], ['質感', '질감'], ['肌', '피부'], ['目元', '눈가'], ['唇', '입술'], ['眉', '눈썹'], ['髪色', '머리색'],
+  ['スタジオ', '스튜디오'], ['ロケ', '야외 촬영'], ['衣装替え', '의상 갈아입기'], ['チェンジ', '체인지'],
+  ['横', '옆'], ['右', '오른쪽'], ['左', '왼쪽'], ['上', '위'], ['下', '아래'], ['前', '앞'], ['後', '뒤'], ['中', '안'], ['外', '야외'],
+  ['春', '봄'], ['夏', '여름'], ['秋', '가을'], ['冬', '겨울'], ['雨', '비'],
+  ['です。', '예요.'], ['です', '예요'], ['ので', '거라서'], ['から', '부터 '], ['より', '보다 '], ['へ', '에 '],
+  ['の', '의 '], ['で', '에서 '], ['に', '에 '], ['を', ' '], ['が', ' '], ['は', ' '],
+  ['、', ', '], ['。', '. '], ['と', '하고 '], ['や', '나 '], ['も', '도 '], ['だけ', '만 '], ['まで', '까지 '], ['など', '등 '],
+  ['ように', '도록 '], ['ある', '있는'], ['とても', '매우 '],
+  ['韓国っぽく', '한국 느낌으로'], ['韓国っぽい', '한국 느낌의'], ['韓国', '한국'], ['暗い', '어두운'], ['二の腕', '팔뚝'], ['デコルテ', '데콜테'],
+  ['透明感のある肌', '투명한 피부'], ['薄めのシースルー', '얇은 시스루'], ['シースルー', '시스루'], ['挙式後', '예식 후'], ['挙式', '예식'],
+  ['アップにチェンジ', '올림머리로 체인지'], ['アップに', '올림머리로'], ['避けたいです', '피하고 싶어요'], ['避けたい', '피하고 싶어요'], ['避ける', '피해요'],
+  ['家族からの', '가족에게서 온'], ['からの', '에게서 온'], ['祖母', '할머니'], ['持ち込みたいです', '가져가고 싶어요'], ['持ち込む', '가져갈'],
+  ['にしたいです', '로 하고 싶어요'], ['にしたい', '로 하고 싶어요'], ['ナチュラルで', '내추럴하게'], ['でお願いします', '로 부탁드려요'], ['をお願いします', '을 부탁드려요']
+];
+
+const GLOSS_KEYS = [];
+Object.keys(T).forEach(function(k){ GLOSS_KEYS.push([k, T[k]]); });
+EXTRA.forEach(function(e){ if(T[e[0]] === undefined) GLOSS_KEYS.push(e); });
+GLOSS_KEYS.sort(function(a, b){ return b[0].length - a[0].length; });
+const GLOSS_MAP = Object.create(null);
+const NO_SPACE_KEYS = { 'の': 1, 'で': 1, 'に': 1, 'を': 1, 'が': 1, 'は': 1, 'へ': 1, 'から': 1, 'より': 1, 'ので': 1, '、': 1, '。': 1, 'です': 1, 'です。': 1, 'や': 1, 'と': 1, 'も': 1, 'だけ': 1, 'まで': 1, 'など': 1, 'ように': 1, 'から': 1 };
+GLOSS_KEYS.forEach(function(e){
+  if(GLOSS_MAP[e[0]] !== undefined) return;
+  let v = e[1];
+  if(!NO_SPACE_KEYS[e[0]] && v && v !== ' ' && !/[ ,.!?]$/.test(v)) v = v + ' ';
+  GLOSS_MAP[e[0]] = v;
+});
+function regexEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+const GLOSS_RE = new RegExp(GLOSS_KEYS.map(function(e){ return regexEsc(e[0]); }).join('|'), 'g');
+
+function glossary(text){
+  if(!text) return '';
+  let out = String(text).replace(GLOSS_RE, function(m){ return GLOSS_MAP[m] !== undefined ? GLOSS_MAP[m] : m; });
+  out = out.replace(/[ \t]+/g, ' ');
+  out = out.replace(/ (에서|에|의|은|는|이|가|을|를|로|으로|와|과|도|만|까지|부터|나|보다)(?=[ ,.!?]|$)/g, '$1');
+  out = out.replace(/ +([,.!?])/g, '$1');
+  out = out.replace(/([,.!?])(?=[^\s\d])/g, '$1 ');
+  return out.replace(/\s+/g, ' ').trim();
+}
+function tr(jp){
+  if(!jp) return '';
+  return (T[jp] !== undefined) ? T[jp] : glossary(jp);
+}
+
+/* =====================================================================
+   STATE & STORAGE
+   ===================================================================== */
+const S = { v: {}, ko: {}, photo: {}, pos: {}, heart: {}, hide: {} };
+const imgCache = new Map();
+
+function lsGet(k){ try{ return localStorage.getItem(LS + k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(LS + k, v); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(LS + k); }catch(e){} }
+
+function loadState(){
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(!k || k.indexOf(LS) !== 0) continue;
+      const sub = k.slice(LS.length);
+      const raw = localStorage.getItem(k);
+      try{
+        if(sub.indexOf('v.') === 0) S.v[sub.slice(2)] = JSON.parse(raw);
+        else if(sub.indexOf('ko.') === 0) S.ko[sub.slice(3)] = raw;
+        else if(sub.indexOf('p.') === 0) S.photo[sub.slice(2)] = raw;
+        else if(sub.indexOf('pp.') === 0) S.pos[sub.slice(3)] = JSON.parse(raw);
+        else if(sub.indexOf('ph.') === 0){ if(raw === '1') S.heart[sub.slice(3)] = true; }
+        else if(sub.indexOf('hide.') === 0){ if(raw === '1') S.hide[sub.slice(5)] = true; }
+      }catch(e){}
+    }
+  }catch(e){}
+}
+
+function getArr(name){ const v = S.v[name]; return Array.isArray(v) ? v : []; }
+function getStr(name){ const v = S.v[name]; return typeof v === 'string' ? v : ''; }
+function saveV(name, val){ S.v[name] = val; return lsSet('v.' + name, JSON.stringify(val)); }
+function saveKo(key, val){
+  if(val === undefined || val === null || val === ''){ delete S.ko[key]; lsDel('ko.' + key); }
+  else { S.ko[key] = val; lsSet('ko.' + key, val); }
+}
+function koOf(key, jp){
+  const ov = S.ko[key];
+  if(ov !== undefined && ov !== null && ov !== '') return ov;
+  return tr(jp || '');
+}
+function photoOf(slotId){
+  const src = S.photo[slotId];
+  if(!src) return null;
+  const pos = S.pos[slotId] || { x: 50, y: 50 };
+  return { slot: slotId, src: src, x: pos.x, y: pos.y };
+}
+
+/* =====================================================================
+   UTILS
+   ===================================================================== */
+const $ = function(id){ return document.getElementById(id); };
+const editorView = $('editorView');
+const previewView = $('previewView');
+const helperText = $('helperText');
+const resetBtn = $('resetBtn');
+const jpToggle = $('jpToggle');
+const pdfBtn = $('pdfBtn');
+const modeJp = $('modeJp');
+const modeKr = $('modeKr');
+const resetModal = $('resetModal');
+const resetTitle = $('resetTitle');
+const resetDesc = $('resetDesc');
+const resetCancel = $('resetCancel');
+const resetConfirm = $('resetConfirm');
+const fileModal = $('fileModal');
+const fmKicker = $('fmKicker');
+const fmTitle = $('fmTitle');
+const fmInfo = $('fmInfo');
+const fmSave = $('fmSave');
+const fmClose = $('fmClose');
+const progressEl = $('progress');
+const progText = $('progText');
+const progBar = $('progBar');
+const toastEl = $('toast');
+const fileInput = $('fileInput');
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function tick(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+
+function fmtDateKo(iso){
+  if(!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if(!m) return iso;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ')';
+}
+
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2700);
+}
+
+function showProgress(text, cur, total){
+  progText.textContent = text;
+  progBar.style.width = (total ? Math.round(cur / total * 100) : 0) + '%';
+  progressEl.hidden = false;
+}
+function hideProgress(){ progressEl.hidden = true; }
+
+/* =====================================================================
+   EDITOR
+   ===================================================================== */
+const SLOT_CFG = {};
+
+function cardHead(id, titleJp, sub){
+  return '<header class="card-head">'
+    + '<span class="card-no" data-no></span>'
+    + '<div class="card-titles"><h2 class="card-title">' + esc(titleJp) + '</h2><div class="card-sub">' + esc(sub) + '</div></div>'
+    + '<button type="button" class="card-off-btn" data-hide="' + id + '">このページを外す</button>'
+    + '</header>';
+}
+
+function chipField(field, list, opt){
+  opt = opt || {};
+  const cur = opt.single ? (getStr(field) ? [getStr(field)] : []) : getArr(field);
+  const attrs = 'data-chips="' + field + '" data-single="' + (opt.single ? 1 : 0) + '"' + (opt.max ? ' data-max="' + opt.max + '"' : '');
+  const chips = list.map(function(p){
+    const on = cur.indexOf(p[0]) >= 0;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(p[0]) + '" aria-pressed="' + on + '">' + esc(p[0]) + '</button>';
+  }).join('');
+  return '<div class="chips" ' + attrs + '>' + chips + '</div>';
+}
+
+function colorField(){
+  const sel = getArr('bride.colors');
+  const custom = getArr('bride.colorsCustom');
+  let html = '<div class="chips">';
+  COLORS.forEach(function(c){
+    const on = sel.indexOf(c[0]) >= 0;
+    html += '<button type="button" class="chip swatch-chip' + (on ? ' on' : '') + '" data-color="' + c[0] + '" aria-pressed="' + on + '">'
+      + '<span class="swatch-dot" style="background:' + c[3] + '"></span>' + esc(c[1]) + '</button>';
+  });
+  custom.forEach(function(hex){
+    html += '<span class="chip swatch-chip on" style="cursor:default"><span class="swatch-dot" style="background:' + esc(hex) + '"></span>' + esc(String(hex).toUpperCase())
+      + '<button type="button" class="swatch-x" data-colorx="' + esc(hex) + '" aria-label="この色を削除">×</button></span>';
+  });
+  html += '<label class="color-add">＋ その他の色<input type="color" data-coloradd value="#C85A32" aria-label="その他の色を追加"></label>';
+  html += '</div>';
+  return html;
+}
+
+function silList(){
+  return SIL.map(function(s, i){
+    const cur = getStr('bride.sil.' + i);
+    function btn(r, label){
+      const on = cur === r;
+      return '<button type="button" class="sil-opt' + (on ? ' on' : '') + '" data-r="' + r + '" data-sil="' + i + '" aria-pressed="' + on + '">' + label + '</button>';
+    }
+    return '<div class="sil-row"><span class="sil-name">' + esc(s[1]) + '</span><div class="sil-opts">'
+      + btn('love', '大好き') + btn('like', '好き') + btn('ng', 'NG') + '</div></div>';
+  }).join('');
+}
+
+function slotHTML(slotId, cfg){
+  SLOT_CFG[slotId] = cfg;
+  const ph = S.photo[slotId];
+  const pos = S.pos[slotId] || { x: 50, y: 50 };
+  const on = !!S.heart[slotId];
+  const aspectStyle = cfg.aspect ? ' style="aspect-ratio:' + cfg.aspect + '"' : '';
+  let inner;
+  if(ph){
+    inner = '<img src="' + ph + '" alt="" draggable="false" style="object-position:' + pos.x + '% ' + pos.y + '%">'
+      + '<span class="slot-drag">ドラッグで位置調整</span>';
+  } else {
+    inner = '<span class="slot-plus" aria-hidden="true">＋</span><span class="slot-add">写真を選ぶ</span>';
+  }
+  return '<div class="slot' + (ph ? ' filled' : '') + '" data-slot="' + slotId + '">'
+    + '<div class="slot-frame' + (ph ? ' has-img' : '') + '" data-role="frame"' + aspectStyle + '>'
+    + inner
+    + (cfg.heart ? '<button type="button" class="slot-heart' + (on ? ' on' : '') + '" data-act="heart" aria-pressed="' + on + '" aria-label="1番にしたい写真">' + (on ? '♥' : '♡') + '</button>' : '')
+    + (ph ? '<button type="button" class="slot-x" data-act="remove" aria-label="写真を削除">×</button>' : '')
+    + '</div>'
+    + (cfg.bodyHTML ? '<div class="slot-body">' + cfg.bodyHTML() + '</div>' : '')
+    + '</div>';
+}
+
+function captionHTML(slotId, presetKey){
+  const presets = CH[presetKey] || [];
+  const sel = getStr('caps.sel.' + slotId);
+  const txt = getStr('caps.txt.' + slotId);
+  const opts = ['<option value="">キャプションなし</option>'].concat(presets.map(function(p, i){
+    return '<option value="' + i + '"' + (sel === String(i) ? ' selected' : '') + '>' + esc(p[0]) + '</option>';
+  })).concat('<option value="custom"' + (sel === 'custom' ? ' selected' : '') + '>その他（自由記入）</option>');
+  return '<select class="cap-sel" data-capsel="' + slotId + '" aria-label="キャプションの種類">' + opts.join('') + '</select>'
+    + '<input type="text" class="cap-input" data-captxt="' + slotId + '" placeholder="キャプションを入力" value="' + esc(txt) + '"' + (sel === 'custom' ? '' : ' hidden') + '>';
+}
+
+function hairBody(fieldBase){
+  return chipField(fieldBase + '.styles', CH.hair, { max: 3 })
+    + '<textarea class="textarea" data-field="' + fieldBase + '.memo" rows="2" placeholder="例：前髪は薄めのシースルーでお願いします" style="margin-top:8px">' + esc(getStr(fieldBase + '.memo')) + '</textarea>';
+}
+
+function introHTML(){
+  return '<section class="intro">'
+    + '<div class="intro-kicker">KIMONO &amp; KOREA · WEDDING SHOOT PLAN</div>'
+    + '<h1 class="intro-title">韓国ウェディング撮影 指示書</h1>'
+    + '<p class="intro-lead">韓国で撮影するお客様が、日本語で記入して、そのまま韓国のスタジオへ送れる撮影指示書です。入力は韓国語に自動で翻訳され、<b>PDF</b> で保存できます。</p>'
+    + '<p class="intro-note">写真はタップして選び、ドラッグで位置を調整できます。使わないページは「このページを外す」でPDFから除けます。</p>'
+    + '</section>';
+}
+
+function buildEditor(){
+  const parts = [];
+  parts.push(introHTML());
+
+  /* --- Cover --- */
+  parts.push('<article class="card' + (S.hide.cover ? ' off' : '') + '" data-card="cover">'
+    + cardHead('cover', '表紙', 'COVER')
+    + '<div class="sec">'
+    + slotHTML('cover.0', { heart: false })
+    + '<p class="hint">表紙に大きく使う写真です。</p>'
+    + '</div>'
+    + '<div class="sec"><span class="lbl">基本情報</span><div class="field-grid">'
+    + '<div class="field"><label for="f-date">撮影日</label><input class="input" id="f-date" type="date" data-field="cover.date" value="' + esc(getStr('cover.date')) + '"></div>'
+    + '<div class="field"><label for="f-time">撮影時間</label><input class="input" id="f-time" type="time" data-field="cover.time" value="' + esc(getStr('cover.time')) + '"></div>'
+    + '<div class="field span2"><label for="f-studio">スタジオ</label><input class="input" id="f-studio" type="text" data-field="cover.studio" placeholder="例：清潭洞 ○○ STUDIO" value="' + esc(getStr('cover.studio')) + '"></div>'
+    + '<div class="field span2"><label for="f-bride">新婦様お名前</label><input class="input" id="f-bride" type="text" data-field="cover.bride" placeholder="例：佐藤 美咲" value="' + esc(getStr('cover.bride')) + '"></div>'
+    + '</div><p class="hint">記入するのは、この4項目だけです。電話番号やご住所などは記入しません。</p></div>'
+    + '<div class="sec"><span class="lbl accent">カメラマンへの一言</span>'
+    + chipField('cover.msg', CH.coverMsg)
+    + '<textarea class="textarea" data-field="cover.memo" rows="3" placeholder="例：自然な笑顔で、明るい雰囲気でお願いします" style="margin-top:10px">' + esc(getStr('cover.memo')) + '</textarea>'
+    + '</div>'
+    + '</article>');
+
+  /* --- Bride --- */
+  parts.push('<article class="card' + (S.hide.bride ? ' off' : '') + '" data-card="bride">'
+    + cardHead('bride', '新婦について', 'ABOUT THE BRIDE')
+    + '<div class="sec">' + slotHTML('bride.0', { heart: false, aspect: '3/4' }) + '<p class="hint">メイクや雰囲気の参考写真です。</p></div>'
+    + '<div class="sec"><span class="lbl accent">メイクの雰囲気</span>'
+    + chipField('bride.makeup', CH.makeup)
+    + '<textarea class="textarea" data-field="bride.memo" rows="3" placeholder="例：ナチュラルで透明感のある肌にしたいです" style="margin-top:10px">' + esc(getStr('bride.memo')) + '</textarea></div>'
+    + '<div class="sec"><span class="lbl">顔立ち</span>' + chipField('bride.face', CH.face, { single: true }) + '</div>'
+    + '<div class="sec"><span class="lbl">パーソナルカラー</span>' + chipField('bride.pc', CH.pc, { single: true }) + '</div>'
+    + '<div class="sec"><span class="lbl">好きな色<span class="opt">最大4色</span></span><div data-colorswrap>' + colorField() + '</div></div>'
+    + '<div class="sec"><span class="lbl">体型</span>' + chipField('bride.body', CH.body) + '</div>'
+    + '<div class="sec"><span class="lbl">襟元の希望</span>' + chipField('bride.neck', CH.neck) + '</div>'
+    + '<div class="sec"><span class="lbl">体型・襟元のメモ</span><textarea class="textarea" data-field="bride.bodyNote" rows="2" placeholder="例：二の腕とデコルテをきれいに見せたいです">' + esc(getStr('bride.bodyNote')) + '</textarea></div>'
+    + '<div class="sec"><span class="lbl">ドレス・着物のシルエット<span class="opt">大好き / 好き / NG</span></span><div class="sil-list">' + silList() + '</div></div>'
+    + '</article>');
+
+  /* --- Looks --- */
+  for(let i = 1; i <= 4; i++){
+    const pre = 'look' + i;
+    const mode = getStr(pre + '.hairMode') === '2' ? '2' : '1';
+    const curOutfit = getStr(pre + '.outfit');
+    const outfitOpts = ['<option value="">選択してください</option>'].concat(OUTFITS.map(function(p){
+      return '<option value="' + esc(p[0]) + '"' + (curOutfit === p[0] ? ' selected' : '') + '>' + esc(p[0]) + '</option>';
+    }));
+    parts.push('<article class="card' + (S.hide[pre] ? ' off' : '') + '" data-card="' + pre + '">'
+      + cardHead(pre, 'LOOK 0' + i, '衣装・ヘアメイク')
+      + '<div class="sec"><span class="lbl accent">衣装</span><div class="field-grid">'
+      + '<div class="field"><label>衣装の種類</label><select class="select" data-field="' + pre + '.outfit">' + outfitOpts.join('') + '</select></div>'
+      + '<div class="field"><label>衣装名（自由記入）</label><input class="input" type="text" data-field="' + pre + '.name" placeholder="例：リブノーブル オフショルダー" value="' + esc(getStr(pre + '.name')) + '"></div>'
+      + '</div></div>'
+      + '<div class="sec"><span class="lbl">衣装の写真</span><div class="photo-pair">'
+      + '<div><div class="slot-cap"><span class="tag-x">OUTFIT</span>メイン</div>' + slotHTML(pre + '.o1', { heart: false }) + '</div>'
+      + '<div><div class="slot-cap"><span class="tag-x">DETAIL</span>ディテール・後ろ姿</div>' + slotHTML(pre + '.o2', { heart: false }) + '</div>'
+      + '</div></div>'
+      + '<div class="sec"><span class="lbl accent">このLOOKの雰囲気</span>'
+      + chipField(pre + '.mood', CH.mood)
+      + '<textarea class="textarea" data-field="' + pre + '.memo" rows="2" placeholder="例：韓国っぽく、少し大人っぽい雰囲気が好きです" style="margin-top:10px">' + esc(getStr(pre + '.memo')) + '</textarea></div>'
+      + '<div class="sec"><span class="lbl accent">ヘアスタイル</span>'
+      + '<div class="mini-seg" role="group" aria-label="ヘアチェンジ">'
+      + '<button type="button" data-hairmode="' + pre + '" data-val="1" class="' + (mode === '1' ? 'on' : '') + '" aria-pressed="' + (mode === '1') + '">1スタイル</button>'
+      + '<button type="button" data-hairmode="' + pre + '" data-val="2" class="' + (mode === '2' ? 'on' : '') + '" aria-pressed="' + (mode === '2') + '">2段階チェンジ</button>'
+      + '</div>'
+      + '<div style="margin-top:14px"><div class="slot-cap"><span class="tag-x" data-hairatag="' + pre + '">' + (mode === '2' ? '1st STYLE' : 'STYLE') + '</span><span data-hairatext="' + pre + '">' + (mode === '2' ? '最初のスタイル' : 'ヘアスタイル') + '</span></div>'
+      + slotHTML(pre + '.hA', { heart: false, aspect: '4/3', bodyHTML: function(){ return hairBody(pre + '.hairA'); } })
+      + '</div>'
+      + '<div data-hairb="' + pre + '"' + (mode === '2' ? '' : ' hidden') + ' style="margin-top:16px"><div class="slot-cap"><span class="tag-x">2nd STYLE</span><span>チェンジ後のスタイル</span></div>'
+      + slotHTML(pre + '.hB', { heart: false, aspect: '4/3', bodyHTML: function(){ return hairBody(pre + '.hairB'); } })
+      + '</div></div>'
+      + '</article>');
+  }
+
+  /* --- Shot pages --- */
+  SHOT_PAGES.forEach(function(sp){
+    let extra = '';
+    let memo = '';
+    if(sp.id === 'ng'){
+      extra = '<div class="sec"><span class="lbl accent">避けたいカット・演出</span>' + chipField('ng.avoid', CH.ng) + '</div>';
+      memo = '<div class="sec"><span class="lbl">その他の希望<span class="opt">任意</span></span><textarea class="textarea" data-field="ng.memo" rows="2" placeholder="例：暗い雰囲気や真顔のカットは避けたいです">' + esc(getStr('ng.memo')) + '</textarea></div>';
+    } else if(sp.id === 'props'){
+      extra = '<div class="sec"><span class="lbl accent">持ち込む小物</span>' + chipField('props.items', CH.props) + '</div>';
+      memo = '<div class="sec"><span class="lbl">その他の希望<span class="opt">任意</span></span><textarea class="textarea" data-field="props.memo" rows="2" placeholder="例：家族からの手紙と、祖母の扇子を持ち込みたいです">' + esc(getStr('props.memo')) + '</textarea></div>';
+    }
+    const slots = [0, 1, 2, 3].map(function(i){
+      const slotId = sp.id + '.' + i;
+      return slotHTML(slotId, { heart: true, aspect: '4/3', bodyHTML: function(){ return captionHTML(slotId, sp.presets); } });
+    }).join('');
+    const gridLabel = sp.id === 'props' ? '小物の写真' : sp.id === 'ng' ? '避けたい例の写真' : '撮りたいカット';
+    parts.push('<article class="card' + (S.hide[sp.id] ? ' off' : '') + '" data-card="' + sp.id + '">'
+      + cardHead(sp.id, sp.jp, sp.en)
+      + extra
+      + '<div class="sec"><span class="lbl">' + gridLabel + '<span class="opt">♥ で1番の優先</span></span><div class="shot-grid">' + slots + '</div></div>'
+      + memo
+      + '</article>');
+  });
+
+  parts.push('<div class="restore" id="restoreBox" hidden><h3>外したページ</h3><div class="restore-list" id="restoreList"></div></div>');
+  return parts.join('');
+}
+
+function renderEditor(){
+  editorView.innerHTML = buildEditor();
+  updateNumbers();
+  renderRestore();
+}
+
+function updateNumbers(){
+  let n = 0;
+  editorView.querySelectorAll('.card').forEach(function(card){
+    if(card.classList.contains('off')) return;
+    n++;
+    const no = card.querySelector('[data-no]');
+    if(no) no.textContent = pad2(n);
+  });
+}
+
+function renderRestore(){
+  const box = editorView.querySelector('#restoreBox');
+  const list = editorView.querySelector('#restoreList');
+  if(!box || !list) return;
+  const hidden = SLIDE_ORDER.filter(function(id){ return !!S.hide[id]; });
+  box.hidden = hidden.length === 0;
+  list.innerHTML = hidden.map(function(id){
+    return '<button type="button" class="restore-chip" data-unhide="' + id + '">＋ ' + esc(SLIDE_NAMES[id]) + ' を戻す</button>';
+  }).join('');
+}
+
+function hideSlide(id, hide){
+  if(hide){ S.hide[id] = true; lsSet('hide.' + id, '1'); }
+  else { delete S.hide[id]; lsDel('hide.' + id); }
+  const card = editorView.querySelector('.card[data-card="' + id + '"]');
+  if(card) card.classList.toggle('off', hide);
+  updateNumbers();
+  renderRestore();
+  if(hide) toast('ページを外しました（下の「外したページ」から戻せます）');
+}
+
+function refreshSlot(slotId){
+  const el = editorView.querySelector('.slot[data-slot="' + slotId + '"]');
+  if(!el) return;
+  const cfg = SLOT_CFG[slotId];
+  if(!cfg) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = slotHTML(slotId, cfg);
+  el.replaceWith(tmp.firstElementChild);
+}
+
+function refreshColors(){
+  const wrap = editorView.querySelector('[data-colorswrap]');
+  if(wrap) wrap.innerHTML = colorField();
+}
+
+function toggleChip(btn){
+  const box = btn.closest('.chips');
+  if(!box) return;
+  const field = box.dataset.chips;
+  const single = box.dataset.single === '1';
+  const max = parseInt(box.dataset.max || '0', 10);
+  const val = btn.dataset.val;
+  if(single){
+    const cur = getStr(field) === val ? '' : val;
+    saveV(field, cur);
+    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(c){
+      const on = c.dataset.val === cur;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  } else {
+    const arr = getArr(field).slice();
+    const idx = arr.indexOf(val);
+    if(idx >= 0) arr.splice(idx, 1);
+    else {
+      if(max && arr.length >= max){ toast('最大' + max + '個まで選べます'); return; }
+      arr.push(val);
+    }
+    saveV(field, arr);
+    const on = idx < 0;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+function toggleColor(id){
+  const sel = getArr('bride.colors').slice();
+  const custom = getArr('bride.colorsCustom').slice();
+  const idx = sel.indexOf(id);
+  if(idx >= 0) sel.splice(idx, 1);
+  else {
+    if(sel.length + custom.length >= 4){ toast('色は4色まで選べます'); return; }
+    sel.push(id);
+  }
+  saveV('bride.colors', sel);
+  refreshColors();
+}
+
+function addCustomColor(hex){
+  const sel = getArr('bride.colors').slice();
+  const custom = getArr('bride.colorsCustom').slice();
+  hex = String(hex || '').toUpperCase();
+  if(!/^#[0-9A-F]{6}$/.test(hex)) return;
+  if(custom.indexOf(hex) >= 0) return;
+  if(sel.length + custom.length >= 4){ toast('色は4色まで選べます'); return; }
+  custom.push(hex);
+  saveV('bride.colorsCustom', custom);
+  refreshColors();
+}
+
+function removeCustomColor(hex){
+  const custom = getArr('bride.colorsCustom').filter(function(h){ return h !== hex; });
+  saveV('bride.colorsCustom', custom);
+  refreshColors();
+}
+
+function toggleSil(btn){
+  const i = btn.dataset.sil;
+  const r = btn.dataset.r;
+  const field = 'bride.sil.' + i;
+  const cur = getStr(field);
+  const next = cur === r ? '' : r;
+  saveV(field, next);
+  const row = btn.closest('.sil-list');
+  if(row){
+    Array.prototype.forEach.call(row.querySelectorAll('.sil-opt[data-sil="' + i + '"]'), function(b){
+      const on = next !== '' && b.dataset.r === next;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+
+function setHairMode(pre, val){
+  saveV(pre + '.hairMode', val);
+  Array.prototype.forEach.call(editorView.querySelectorAll('[data-hairmode="' + pre + '"]'), function(b){
+    const on = b.dataset.val === val;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const box = editorView.querySelector('[data-hairb="' + pre + '"]');
+  if(box) box.hidden = val !== '2';
+  const tag = editorView.querySelector('[data-hairatag="' + pre + '"]');
+  const txt = editorView.querySelector('[data-hairatext="' + pre + '"]');
+  if(tag) tag.textContent = val === '2' ? '1st STYLE' : 'STYLE';
+  if(txt) txt.textContent = val === '2' ? '最初のスタイル' : 'ヘアスタイル';
+}
+
+function toggleHeart(slotId){
+  if(S.heart[slotId]){ delete S.heart[slotId]; lsDel('ph.' + slotId); }
+  else { S.heart[slotId] = true; lsSet('ph.' + slotId, '1'); }
+  refreshSlot(slotId);
+}
+
+function removePhoto(slotId){
+  delete S.photo[slotId]; lsDel('p.' + slotId);
+  delete S.pos[slotId]; lsDel('pp.' + slotId);
+  delete S.heart[slotId]; lsDel('ph.' + slotId);
+  imgCache.delete(slotId);
+  refreshSlot(slotId);
+}
+
+/* ---- photo picker & compression ---- */
+let pendingSlot = null;
+function openPicker(slotId){
+  pendingSlot = slotId;
+  try{ fileInput.value = ''; }catch(e){}
+  fileInput.click();
+}
+
+function compressImage(file){
+  return new Promise(function(resolve, reject){
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){
+      try{
+        URL.revokeObjectURL(url);
+        const w0 = img.naturalWidth || img.width;
+        const h0 = img.naturalHeight || img.height;
+        if(!w0 || !h0){ reject(new Error('empty')); return; }
+        const cv = document.createElement('canvas');
+        const ctx = cv.getContext('2d');
+        let s = Math.min(1, 800 / Math.max(w0, h0));
+        let q = 0.70;
+        let dataUrl = '';
+        for(let attempt = 0; attempt < 9; attempt++){
+          cv.width = Math.max(1, Math.round(w0 * s));
+          cv.height = Math.max(1, Math.round(h0 * s));
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          dataUrl = cv.toDataURL('image/jpeg', q);
+          if(dataUrl.length <= 88000) break;
+          if(q > 0.52) q -= 0.08;
+          else { s *= 0.82; q = Math.max(0.45, q - 0.05); }
+        }
+        resolve(dataUrl);
+      }catch(err){ reject(err); }
+    };
+    img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+
+fileInput.addEventListener('change', function(){
+  const file = fileInput.files && fileInput.files[0];
+  const slotId = pendingSlot;
+  pendingSlot = null;
+  try{ fileInput.value = ''; }catch(e){}
+  if(!file || !slotId) return;
+  if(file.type && file.type.indexOf('image/') !== 0){ toast('画像ファイルを選んでください'); return; }
+  const frame = editorView.querySelector('.slot[data-slot="' + slotId + '"] .slot-frame');
+  if(frame){
+    frame.style.opacity = '.55';
+    const add = frame.querySelector('.slot-add');
+    if(add) add.textContent = '読み込み中…';
+  }
+  compressImage(file).then(function(dataUrl){
+    if(lsSet('p.' + slotId, dataUrl)){
+      S.photo[slotId] = dataUrl;
+      refreshSlot(slotId);
+    } else {
+      toast('保存容量がいっぱいです。使わない写真を削除してから追加してください。');
+      refreshSlot(slotId);
+    }
+  }).catch(function(){
+    toast('写真を読み込めませんでした');
+    refreshSlot(slotId);
+  });
+});
+
+/* ---- drag to reposition ---- */
+let drag = null;
+editorView.addEventListener('pointerdown', function(e){
+  const frame = e.target.closest('.slot-frame.has-img');
+  if(!frame || e.target.closest('button')) return;
+  const slotEl = frame.closest('.slot');
+  const slotId = slotEl.dataset.slot;
+  const img = frame.querySelector('img');
+  if(!img) return;
+  const pos = S.pos[slotId] || { x: 50, y: 50 };
+  const rect = frame.getBoundingClientRect();
+  drag = { slotId: slotId, frame: frame, img: img, startX: e.clientX, startY: e.clientY, px: pos.x, py: pos.y, rect: rect, moved: false, nx: pos.x, ny: pos.y };
+  try{ frame.setPointerCapture(e.pointerId); }catch(err){}
+  frame.classList.add('dragging');
+  e.preventDefault();
+});
+editorView.addEventListener('pointermove', function(e){
+  if(!drag) return;
+  const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+  if(Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+  drag.nx = clamp(drag.px - (dx / drag.rect.width) * 100, 0, 100);
+  drag.ny = clamp(drag.py - (dy / drag.rect.height) * 100, 0, 100);
+  drag.img.style.objectPosition = drag.nx.toFixed(1) + '% ' + drag.ny.toFixed(1) + '%';
+});
+function endDrag(){
+  if(!drag) return;
+  const d = drag; drag = null;
+  d.frame.classList.remove('dragging');
+  if(d.moved){
+    const pos = { x: Math.round(d.nx * 10) / 10, y: Math.round(d.ny * 10) / 10 };
+    S.pos[d.slotId] = pos;
+    lsSet('pp.' + d.slotId, JSON.stringify(pos));
+  }
+}
+editorView.addEventListener('pointerup', endDrag);
+editorView.addEventListener('pointercancel', endDrag);
+
+/* ---- editor delegated events ---- */
+editorView.addEventListener('click', function(e){
+  const hideBtn = e.target.closest('[data-hide]');
+  if(hideBtn){ hideSlide(hideBtn.dataset.hide, true); return; }
+  const un = e.target.closest('[data-unhide]');
+  if(un){ hideSlide(un.dataset.unhide, false); return; }
+  const act = e.target.closest('[data-act]');
+  if(act){
+    const slotEl = act.closest('.slot');
+    if(!slotEl) return;
+    const slotId = slotEl.dataset.slot;
+    if(act.dataset.act === 'heart') toggleHeart(slotId);
+    else if(act.dataset.act === 'remove') removePhoto(slotId);
+    return;
+  }
+  const chip = e.target.closest('.chips .chip[data-val]');
+  if(chip){ toggleChip(chip); return; }
+  const colorBtn = e.target.closest('[data-color]');
+  if(colorBtn){ toggleColor(colorBtn.dataset.color); return; }
+  const colorX = e.target.closest('[data-colorx]');
+  if(colorX){ removeCustomColor(colorX.dataset.colorx); return; }
+  const sil = e.target.closest('.sil-opt');
+  if(sil){ toggleSil(sil); return; }
+  const hm = e.target.closest('[data-hairmode]');
+  if(hm){ setHairMode(hm.dataset.hairmode, hm.dataset.val); return; }
+  const frame = e.target.closest('.slot-frame');
+  if(frame && !frame.classList.contains('has-img')){
+    const slotEl = frame.closest('.slot');
+    if(slotEl) openPicker(slotEl.dataset.slot);
+    return;
+  }
+});
+
+function onFieldValue(el){
+  if(el.matches('[data-field]')){
+    const f = el.dataset.field;
+    saveV(f, el.value);
+    return;
+  }
+  if(el.matches('[data-captxt]')){
+    const slotId = el.dataset.captxt;
+    saveV('caps.txt.' + slotId, el.value);
+    return;
+  }
+  if(el.matches('[data-coloradd]')){
+    addCustomColor(el.value);
+    return;
+  }
+}
+editorView.addEventListener('input', function(e){
+  const el = e.target;
+  if(el.matches('select[data-field]') || el.matches('select[data-capsel]')) return;
+  onFieldValue(el);
+});
+editorView.addEventListener('change', function(e){
+  const el = e.target;
+  if(el.matches('select[data-field]') || el.matches('input[type=date][data-field]') || el.matches('input[type=time][data-field]') || el.matches('[data-coloradd]')){
+    onFieldValue(el);
+    return;
+  }
+  if(el.matches('select[data-capsel]')){
+    const slotId = el.dataset.capsel;
+    const val = el.value;
+    saveV('caps.sel.' + slotId, val);
+    const input = editorView.querySelector('[data-captxt="' + slotId + '"]');
+    if(input){
+      input.hidden = val !== 'custom';
+      if(val === 'custom') input.focus();
+    }
+    return;
+  }
+});
+
+/* =====================================================================
+   PAGE MODELS (Korean, vendor-ready)
+   ===================================================================== */
+function buildCover(){
+  return {
+    kind: 'cover', id: 'cover', no: 0, total: 0,
+    kicker: 'WEDDING SHOOT PLAN', title: '웨딩촬영 시안서', sub: '촬영 지시서 · 한국어판',
+    photo: photoOf('cover.0'),
+    fields: [
+      { label: '촬영일', value: fmtDateKo(getStr('cover.date')) },
+      { label: '촬영 시간', value: getStr('cover.time') },
+      { label: '스튜디오', value: getStr('cover.studio').trim() },
+      { label: '신부님 성함', value: getStr('cover.bride').trim() }
+    ],
+    message: {
+      label: '작가님께 한마디',
+      chips: getArr('cover.msg').map(function(jp){ return tr(jp); }),
+      memo: { jp: getStr('cover.memo').trim(), key: 'cover.memo' }
+    }
+  };
+}
+
+function buildBride(){
+  const makeupJp = getArr('bride.makeup');
+  const memoJp = getStr('bride.memo').trim();
+  const faceJp = getStr('bride.face');
+  const pcJp = getStr('bride.pc');
+  const colorIds = getArr('bride.colors');
+  const customColors = getArr('bride.colorsCustom');
+  const bodyJp = getArr('bride.body');
+  const neckJp = getArr('bride.neck');
+  const noteJp = getStr('bride.bodyNote').trim();
+  const silGroups = { love: [], like: [], ng: [] };
+  SIL.forEach(function(s, i){
+    const r = getStr('bride.sil.' + i);
+    if(r && silGroups[r]) silGroups[r].push(s[2]);
+  });
+  const photo = photoOf('bride.0');
+  const colors = [];
+  colorIds.forEach(function(id){
+    const c = COLORS.filter(function(x){ return x[0] === id; })[0];
+    if(c) colors.push({ name: c[2], hex: c[3] });
+  });
+  customColors.forEach(function(hex){ colors.push({ name: String(hex).toUpperCase(), hex: hex }); });
+  const empty = !photo && !makeupJp.length && !memoJp && !faceJp && !pcJp && !colors.length && !bodyJp.length && !neckJp.length && !noteJp
+    && !silGroups.love.length && !silGroups.like.length && !silGroups.ng.length;
+  return {
+    kind: 'bride', id: 'bride', no: 0, total: 0, kicker: 'ABOUT THE BRIDE', title: '신부님 스타일', empty: empty,
+    photo: photo,
+    makeup: { label: '메이크업 무드', chips: makeupJp.map(function(jp){ return tr(jp); }), memo: { jp: memoJp, key: 'bride.memo' } },
+    kv: [
+      { label: '얼굴형', value: tr(faceJp) },
+      { label: '퍼스널 컬러', value: tr(pcJp) }
+    ],
+    colors: { label: '좋아하는 컬러', items: colors },
+    body: {
+      label: '체형 · 네크라인', bodyLabel: '체형', bodyChips: bodyJp.map(function(jp){ return tr(jp); }),
+      neckLabel: '선호 네크라인', neckChips: neckJp.map(function(jp){ return tr(jp); }),
+      note: { jp: noteJp, key: 'bride.bodyNote' }
+    },
+    sil: {
+      label: '드레스 · 기모노 실루엣',
+      groups: [
+        { key: 'love', label: '가장 좋아해요', items: silGroups.love },
+        { key: 'like', label: '좋아해요', items: silGroups.like },
+        { key: 'ng', label: '피하고 싶어요', items: silGroups.ng }
+      ]
+    }
+  };
+}
+
+function buildLook(i){
+  const pre = 'look' + i;
+  const outfitJp = getStr(pre + '.outfit');
+  const nameJp = getStr(pre + '.name').trim();
+  const moodJp = getArr(pre + '.mood');
+  const memoJp = getStr(pre + '.memo').trim();
+  const hairMode = getStr(pre + '.hairMode') === '2' ? '2' : '1';
+  const aStyles = getArr(pre + '.hairA.styles');
+  const aMemo = getStr(pre + '.hairA.memo').trim();
+  const bStyles = getArr(pre + '.hairB.styles');
+  const bMemo = getStr(pre + '.hairB.memo').trim();
+  const photos = {
+    o1: photoOf(pre + '.o1'), o2: photoOf(pre + '.o2'),
+    hA: photoOf(pre + '.hA'), hB: hairMode === '2' ? photoOf(pre + '.hB') : null
+  };
+  const outfitKo = outfitJp ? tr(outfitJp) : '';
+  const nameKey = pre + '.name';
+  const nameText = nameJp ? koOf(nameKey, nameJp) : '';
+  const a = { tag: hairMode === '2' ? '1st STYLE' : 'STYLE', photo: photos.hA, styles: aStyles.map(function(jp){ return tr(jp); }), memo: { jp: aMemo, key: pre + '.hairA.memo' } };
+  const b = hairMode === '2' ? { tag: '2nd STYLE', photo: photos.hB, styles: bStyles.map(function(jp){ return tr(jp); }), memo: { jp: bMemo, key: pre + '.hairB.memo' } } : null;
+  const bHas = b && (b.photo || b.styles.length || koOf(b.memo.key, b.memo.jp));
+  const empty = !photos.o1 && !photos.o2 && !photos.hA && !bHas && !outfitJp && !nameJp && !moodJp.length && !memoJp
+    && !aStyles.length && !aMemo && !bStyles.length && !bMemo;
+  return {
+    kind: 'look', id: pre, index: i, no: 0, total: 0,
+    kicker: 'LOOK 0' + i, outfitKo: outfitKo, nameJp: nameJp, nameKey: nameKey, nameText: nameText,
+    title: outfitKo || '스타일링', subName: nameText, empty: empty,
+    photos: { o1: photos.o1, o2: photos.o2 },
+    mood: { label: '분위기', chips: moodJp.map(function(jp){ return tr(jp); }), memo: { jp: memoJp, key: pre + '.memo' } },
+    hair: { mode: hairMode, label: '헤어 스타일', a: a, b: bHas ? b : null }
+  };
+}
+
+function buildShots(sp){
+  const slots = [];
+  for(let i = 0; i < 4; i++){
+    const slotId = sp.id + '.' + i;
+    const photo = photoOf(slotId);
+    const heart = !!S.heart[slotId];
+    const sel = getStr('caps.sel.' + slotId);
+    const txt = getStr('caps.txt.' + slotId).trim();
+    let capJp = '';
+    if(sel === 'custom') capJp = txt;
+    else if(sel !== ''){
+      const p = (CH[sp.presets] || [])[parseInt(sel, 10)];
+      if(p) capJp = p[0];
+    }
+    if(photo || capJp) slots.push({ key: slotId, photo: photo, heart: heart, capJp: capJp, capKey: 'cap.' + slotId });
+  }
+  let chipsBlock = null;
+  let memo = null;
+  if(sp.id === 'ng'){
+    const avoid = getArr('ng.avoid');
+    const m = getStr('ng.memo').trim();
+    if(avoid.length) chipsBlock = { label: '피하고 싶어요', items: avoid.map(function(jp){ return tr(jp); }) };
+    if(m) memo = { jp: m, key: 'ng.memo' };
+  } else if(sp.id === 'props'){
+    const items = getArr('props.items');
+    const m = getStr('props.memo').trim();
+    if(items.length) chipsBlock = { label: '준비물 · 소품', items: items.map(function(jp){ return tr(jp); }) };
+    if(m) memo = { jp: m, key: 'props.memo' };
+  }
+  const empty = !slots.length && !chipsBlock && !memo;
+  return { kind: 'shots', id: sp.id, no: 0, total: 0, kicker: sp.en, title: sp.kr, slots: slots, chipsBlock: chipsBlock, memo: memo, empty: empty };
+}
+
+function buildPages(){
+  const pages = [];
+  if(!S.hide.cover) pages.push(buildCover());
+  if(!S.hide.bride){ const p = buildBride(); if(!p.empty) pages.push(p); }
+  for(let i = 1; i <= 4; i++){
+    if(S.hide['look' + i]) continue;
+    const p = buildLook(i);
+    if(!p.empty) pages.push(p);
+  }
+  SHOT_PAGES.forEach(function(sp){
+    if(S.hide[sp.id]) return;
+    const p = buildShots(sp);
+    if(!p.empty) pages.push(p);
+  });
+  pages.forEach(function(p, i){ p.no = i + 1; p.total = pages.length; });
+  return pages;
+}
+
+/* =====================================================================
+   KOREAN PREVIEW (HTML)
+   ===================================================================== */
+function koEdit(key, jp, opt){
+  opt = opt || {};
+  const val = koOf(key, jp || '');
+  const orig = (jp || S.ko[key] !== undefined) ? '<div class="jp-orig">' + esc(jp || '') + '</div>' : '';
+  const cls = 'ko-edit' + (opt.cls ? ' ' + opt.cls : '');
+  if(opt.multiline){
+    return '<textarea class="' + cls + '" data-ko="' + esc(key) + '" rows="1" placeholder="' + esc(opt.placeholder || '') + '">' + esc(val) + '</textarea>' + orig;
+  }
+  return '<input type="text" class="' + cls + '" data-ko="' + esc(key) + '" value="' + esc(val) + '" placeholder="' + esc(opt.placeholder || '') + '">' + orig;
+}
+
+function sheetHead(p){
+  return '<div class="sh-head">'
+    + '<span class="sh-brand">KIMONO &amp; KOREA</span>'
+    + '<button type="button" class="png-btn" data-png="' + p.no + '">이 장을 이미지로</button>'
+    + '<span class="sh-no">' + pad2(p.no) + ' / ' + pad2(p.total) + '</span>'
+    + '</div>';
+}
+function sheetFoot(p){
+  return '<div class="sheet-foot"><span>WEDDING SHOOT PLAN · 한국어판</span><span>' + pad2(p.no) + ' / ' + pad2(p.total) + '</span></div>';
+}
+
+function coverHTML(p){
+  const fields = p.fields.map(function(f){
+    return '<div><div class="cf-label">' + esc(f.label) + '</div><div class="cf-value' + (f.value ? '' : ' is-empty') + '">' + (f.value ? esc(f.value) : '—') + '</div></div>';
+  }).join('');
+  const chips = p.message.chips.length ? '<div class="tag-list">' + p.message.chips.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>' : '';
+  const memoVal = koOf(p.message.memo.key, p.message.memo.jp);
+  const memo = (memoVal || S.ko[p.message.memo.key] !== undefined)
+    ? '<div class="memo-blk">' + koEdit(p.message.memo.key, p.message.memo.jp, { multiline: true, cls: 'memo' }) + '</div>' : '';
+  const photo = p.photo ? '<div class="cover-photo"><img src="' + p.photo.src + '" alt="" style="object-position:' + p.photo.x + '% ' + p.photo.y + '%"></div>' : '';
+  return '<article class="sheet sheet-cover" data-page="' + p.no + '">'
+    + sheetHead(p) + photo
+    + '<div class="cover-kicker">' + esc(p.kicker) + '</div>'
+    + '<h2 class="cover-title">' + esc(p.title) + '</h2>'
+    + '<div class="cover-sub">' + esc(p.sub) + '</div>'
+    + '<div class="cover-fields">' + fields + '</div>'
+    + '<div class="blk"><div class="blk-label">' + esc(p.message.label) + '</div>' + chips + memo + '</div>'
+    + sheetFoot(p) + '</article>';
+}
+
+function brideHTML(p){
+  const photo = p.photo ? '<div class="bride-photo"><img src="' + p.photo.src + '" alt="" style="object-position:' + p.photo.x + '% ' + p.photo.y + '%"></div>' : '';
+  const makeupChips = p.makeup.chips.length ? '<div class="tag-list">' + p.makeup.chips.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>' : '';
+  const makeupMemoVal = koOf(p.makeup.memo.key, p.makeup.memo.jp);
+  const makeupMemo = (makeupMemoVal || S.ko[p.makeup.memo.key] !== undefined)
+    ? '<div class="memo-blk">' + koEdit(p.makeup.memo.key, p.makeup.memo.jp, { multiline: true, cls: 'memo' }) + '</div>' : '';
+  const makeupBlock = (p.makeup.chips.length || makeupMemoVal || S.ko[p.makeup.memo.key] !== undefined)
+    ? '<div class="blk"><div class="blk-label">' + esc(p.makeup.label) + '</div>' + makeupChips + makeupMemo + '</div>' : '';
+  const kv = p.kv.filter(function(k){ return k.value; }).map(function(k){
+    return '<div><div class="kv-label">' + esc(k.label) + '</div><div class="kv-value">' + esc(k.value) + '</div></div>';
+  }).join('');
+  const kvBlock = kv ? '<div class="kv-grid">' + kv + '</div>' : '';
+  const colors = p.colors.items.length
+    ? '<div class="blk"><div class="blk-label muted">' + esc(p.colors.label) + '</div><div class="swatches">'
+      + p.colors.items.map(function(c){ return '<span class="swatch"><i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + '</span>'; }).join('') + '</div></div>' : '';
+
+  let body = '';
+  if(p.body.bodyChips.length || p.body.neckChips.length || p.body.note.jp || S.ko[p.body.note.key] !== undefined){
+    body += '<div class="blk"><div class="blk-label">' + esc(p.body.label) + '</div>';
+    if(p.body.bodyChips.length) body += '<div class="blk-label muted" style="letter-spacing:.06em">' + esc(p.body.bodyLabel) + '</div><div class="tag-list">' + p.body.bodyChips.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>';
+    if(p.body.neckChips.length) body += '<div class="blk-label muted" style="letter-spacing:.06em;margin-top:10px">' + esc(p.body.neckLabel) + '</div><div class="tag-list">' + p.body.neckChips.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>';
+    const noteVal = koOf(p.body.note.key, p.body.note.jp);
+    if(noteVal || S.ko[p.body.note.key] !== undefined) body += '<div class="memo-blk">' + koEdit(p.body.note.key, p.body.note.jp, { multiline: true, cls: 'memo' }) + '</div>';
+    body += '</div>';
+  }
+  let sil = '';
+  const groups = p.sil.groups.filter(function(g){ return g.items.length; });
+  if(groups.length){
+    sil = '<div class="blk"><div class="blk-label">' + esc(p.sil.label) + '</div>'
+      + groups.map(function(g){
+        return '<div class="sil-group ' + g.key + '"><div class="sil-glabel">' + esc(g.label) + '</div><div class="tag-list">'
+          + g.items.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+      }).join('') + '</div>';
+  }
+  return '<article class="sheet sheet-bride" data-page="' + p.no + '">'
+    + sheetHead(p)
+    + '<div class="blk"><div class="sh-kicker">' + esc(p.kicker) + '</div><h2 class="sh-title">' + esc(p.title) + '</h2></div>'
+    + '<div class="bride-top">' + photo + '<div>' + makeupBlock + kvBlock + colors + '</div></div>'
+    + body + sil
+    + sheetFoot(p) + '</article>';
+}
+
+function hairText(c){
+  return koOf(c.memo.key, c.memo.jp);
+}
+function hairHas(c){
+  return !!(c && (c.photo || c.styles.length || hairText(c)));
+}
+
+function lookHTML(p){
+  const sub = p.subName ? '<div class="blk" style="margin-top:4px">' + koEdit(p.nameKey, p.nameJp, { cls: 'name-edit' }) + '</div>' : '';
+  const phs = [];
+  if(p.photos.o1) phs.push({ ph: p.photos.o1, tag: 'OUTFIT' });
+  if(p.photos.o2) phs.push({ ph: p.photos.o2, tag: 'DETAIL · BACK' });
+  const grid = phs.length ? '<div class="photo-grid' + (phs.length === 1 ? ' single' : '') + '">' + phs.map(function(x){
+    return '<div class="ph"><img src="' + x.ph.src + '" alt="" style="object-position:' + x.ph.x + '% ' + x.ph.y + '%"><span class="ph-tag">' + x.tag + '</span></div>';
+  }).join('') + '</div>' : '';
+  const moodMemoVal = koOf(p.mood.memo.key, p.mood.memo.jp);
+  const mood = (p.mood.chips.length || moodMemoVal || S.ko[p.mood.memo.key] !== undefined)
+    ? '<div class="blk"><div class="blk-label">' + esc(p.mood.label) + '</div>'
+      + (p.mood.chips.length ? '<div class="tag-list">' + p.mood.chips.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>' : '')
+      + ((moodMemoVal || S.ko[p.mood.memo.key] !== undefined) ? '<div class="memo-blk">' + koEdit(p.mood.memo.key, p.mood.memo.jp, { multiline: true, cls: 'memo' }) + '</div>' : '')
+      + '</div>' : '';
+  const cards = [p.hair.a].concat(p.hair.b ? [p.hair.b] : []).filter(hairHas);
+  const hair = cards.length
+    ? '<div class="blk"><div class="blk-label">' + esc(p.hair.label) + (p.hair.mode === '2' ? ' · 1차 → 2차 체인지' : '') + '</div>'
+      + '<div class="hair-grid' + (cards.length === 1 ? ' single' : '') + '">' + cards.map(function(c){
+        const mt = hairText(c);
+        return '<div class="hair-card"><div class="hair-tag">' + esc(c.tag) + '</div>'
+          + (c.photo ? '<div class="ph"><img src="' + c.photo.src + '" alt="" style="object-position:' + c.photo.x + '% ' + c.photo.y + '%"></div>' : '')
+          + (c.styles.length ? '<div class="tag-list">' + c.styles.map(function(s){ return '<span class="tag">' + esc(s) + '</span>'; }).join('') + '</div>' : '')
+          + ((mt || S.ko[c.memo.key] !== undefined) ? '<div class="memo-blk">' + koEdit(c.memo.key, c.memo.jp, { multiline: true, cls: 'memo small' }) + '</div>' : '')
+          + '</div>';
+      }).join('') + '</div></div>' : '';
+  return '<article class="sheet sheet-look" data-page="' + p.no + '">'
+    + sheetHead(p)
+    + '<div class="look-kicker">' + esc(p.kicker) + '</div>'
+    + '<h2 class="sh-title look-title">' + esc(p.title) + '</h2>'
+    + sub + grid + mood + hair
+    + sheetFoot(p) + '</article>';
+}
+
+function shotsHTML(p){
+  const chips = p.chipsBlock ? '<div class="blk"><div class="blk-label">' + esc(p.chipsBlock.label) + '</div><div class="tag-list">'
+    + p.chipsBlock.items.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div></div>' : '';
+  let memo = '';
+  if(p.memo){
+    const mt = koOf(p.memo.key, p.memo.jp);
+    if(mt || S.ko[p.memo.key] !== undefined) memo = '<div class="blk memo-blk">' + koEdit(p.memo.key, p.memo.jp, { multiline: true, cls: 'memo' }) + '</div>';
+  }
+  let grid = '';
+  if(p.slots.length){
+    grid = '<div class="shots-grid' + (p.slots.length === 1 ? ' one' : '') + '">' + p.slots.map(function(s, i){
+      const capVal = koOf(s.capKey, s.capJp);
+      const showCap = !!(capVal || s.capJp || S.ko[s.capKey] !== undefined);
+      return '<div class="shot">'
+        + (s.photo ? '<div class="shot-ph"><img src="' + s.photo.src + '" alt="" style="object-position:' + s.photo.x + '% ' + s.photo.y + '%">' + (s.heart ? '<span class="ph-heart">♥ 1순위</span>' : '') + '</div>' : '')
+        + ((showCap || (!s.photo && s.heart)) ? '<div class="shot-cap"><span class="shot-no">' + pad2(i + 1) + '</span>'
+          + ((!s.photo && s.heart) ? '<span class="ph-heart inline">♥ 1순위</span>' : '')
+          + '<div class="shot-cap-in">' + (showCap ? koEdit(s.capKey, s.capJp, { cls: 'cap' }) : '') + '</div></div>' : '')
+        + '</div>';
+    }).join('') + '</div>';
+  }
+  return '<article class="sheet sheet-shots" data-page="' + p.no + '">'
+    + sheetHead(p)
+    + '<div class="sh-kicker">' + esc(p.kicker) + '</div>'
+    + '<h2 class="sh-title">' + esc(p.title) + '</h2>'
+    + chips + memo + grid
+    + sheetFoot(p) + '</article>';
+}
+
+function pageHTML(p){
+  if(p.kind === 'cover') return coverHTML(p);
+  if(p.kind === 'bride') return brideHTML(p);
+  if(p.kind === 'look') return lookHTML(p);
+  return shotsHTML(p);
+}
+
+function autoGrow(el){
+  el.style.height = 'auto';
+  el.style.height = Math.max(24, el.scrollHeight + 2) + 'px';
+}
+
+function renderPreview(){
+  const pages = buildPages();
+  if(!pages.length){
+    previewView.innerHTML = '<div class="empty-pv">まだ内容がありません。<br>「日本語で入力」に戻って、写真や希望を入れてください。</div>';
+    return;
+  }
+  previewView.innerHTML = '<div class="sheet-wrap">' + pages.map(pageHTML).join('') + '</div>';
+  Array.prototype.forEach.call(previewView.querySelectorAll('textarea.ko-edit'), autoGrow);
+}
+
+previewView.addEventListener('input', function(e){
+  const el = e.target.closest('[data-ko]');
+  if(!el) return;
+  const key = el.dataset.ko;
+  const val = el.value;
+  saveKo(key, val.trim() === '' ? '' : val);
+  if(el.tagName === 'TEXTAREA') autoGrow(el);
+});
+previewView.addEventListener('click', function(e){
+  const b = e.target.closest('[data-png]');
+  if(b) exportPagePNG(parseInt(b.dataset.png, 10));
+});
+
+/* =====================================================================
+   CANVAS RENDERER (print, A4 portrait)
+   ===================================================================== */
+const PW = 1100;
+const PH = 1556;
+const M = 76;
+const CW = PW - M * 2;
+const TOP = 150;
+const BOT = 1434;
+
+const C = {
+  paper: '#FFFDF9', card: '#FAF6EE', ink: '#1F1D1A', ink2: '#4D4842', muted: '#7A7268',
+  line: '#E3DCD2', accent: '#C85A32'
+};
+const F = {
+  serif: '"Hahmlet","Noto Serif CJK KR","Noto Serif CJK JP","Hiragino Mincho ProN",serif',
+  sans: '"Pretendard","Noto Sans CJK KR","Noto Sans CJK JP","Hiragino Sans",sans-serif',
+  disp: '"Bodoni Moda","Didot","Times New Roman",serif'
+};
+
+function rr(ctx, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function spacedWidth(ctx, text, sp){
+  const chars = Array.from(String(text));
+  let w = 0;
+  for(let i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width + sp;
+  return Math.max(0, w - sp);
+}
+
+function spacedText(ctx, text, x, y, sp, align, fam, weight, size, color){
+  ctx.save();
+  ctx.font = weight + ' ' + size + 'px ' + fam;
+  ctx.fillStyle = color;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  const chars = Array.from(String(text));
+  const total = spacedWidth(ctx, text, sp);
+  let cx = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+  for(let i = 0; i < chars.length; i++){
+    ctx.fillText(chars[i], cx, y);
+    cx += ctx.measureText(chars[i]).width + sp;
+  }
+  ctx.restore();
+  return total;
+}
+
+function fitText(ctx, text, maxW){
+  text = String(text == null ? '' : text);
+  if(ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while(t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+function wrapLines(ctx, text, maxW){
+  const out = [];
+  const paras = String(text).split('\n');
+  for(let pi = 0; pi < paras.length; pi++){
+    const para = paras[pi];
+    if(!para.trim()){ out.push(''); continue; }
+    const words = para.trim().split(/\s+/);
+    let line = '';
+    for(let wi = 0; wi < words.length; wi++){
+      let word = words[wi];
+      if(ctx.measureText(word).width > maxW){
+        if(line){ out.push(line); line = ''; }
+        let cur = '';
+        const chars = Array.from(word);
+        for(let ci = 0; ci < chars.length; ci++){
+          const ch = chars[ci];
+          if(cur && ctx.measureText(cur + ch).width > maxW){ out.push(cur); cur = ch; }
+          else cur += ch;
+        }
+        line = cur;
+        continue;
+      }
+      const test = line ? line + ' ' + word : word;
+      if(ctx.measureText(test).width <= maxW) line = test;
+      else { out.push(line); line = word; }
+    }
+    if(line) out.push(line);
+  }
+  return out;
+}
+
+function drawPara(ctx, text, x, yTop, w, o){
+  o = o || {};
+  const size = o.size || 26;
+  const lh = o.lh || Math.round(size * 1.6);
+  const weight = o.weight || 500;
+  const fam = o.fam || F.sans;
+  const color = o.color || C.ink2;
+  const maxLines = o.maxLines || 99;
+  ctx.save();
+  ctx.font = weight + ' ' + size + 'px ' + fam;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  let lines = wrapLines(ctx, text, w);
+  if(lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    let last = lines[maxLines - 1];
+    while(last.length > 1 && ctx.measureText(last + '…').width > w) last = last.slice(0, -1);
+    lines[maxLines - 1] = last + '…';
+  }
+  for(let i = 0; i < lines.length; i++){
+    ctx.fillText(lines[i], x, yTop + i * lh + size * 0.86);
+  }
+  ctx.restore();
+  return yTop + lines.length * lh;
+}
+
+function drawChips(ctx, items, x, yTop, maxW, o){
+  o = o || {};
+  const size = o.size || 21;
+  const h = o.h || 46;
+  const padX = o.padX || 18;
+  const gap = o.gap || 10;
+  const gapY = o.gapY || 10;
+  ctx.save();
+  ctx.font = (o.weight || 500) + ' ' + size + 'px ' + (o.fam || F.sans);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  let cx = x;
+  let cy = yTop;
+  for(let i = 0; i < items.length; i++){
+    let label = String(items[i]);
+    let tw = ctx.measureText(label).width;
+    if(tw + padX * 2 > maxW){
+      while(label.length > 1 && ctx.measureText(label + '…').width + padX * 2 > maxW) label = label.slice(0, -1);
+      label += '…';
+      tw = ctx.measureText(label).width;
+    }
+    const w = tw + padX * 2;
+    if(cx + w > x + maxW && cx > x){ cx = x; cy += h + gapY; }
+    rr(ctx, cx, cy, w, h, h / 2);
+    ctx.fillStyle = o.bg || C.card;
+    ctx.fill();
+    ctx.strokeStyle = o.border || C.line;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = o.color || C.ink2;
+    ctx.fillText(label, cx + padX, cy + h / 2 + 1);
+    cx += w + gap;
+  }
+  ctx.restore();
+  return cy + h;
+}
+
+function drawPhotoBox(ctx, img, x, y, w, h, px, py){
+  if(px === undefined) px = 50;
+  if(py === undefined) py = 50;
+  ctx.save();
+  rr(ctx, x, y, w, h, 3);
+  ctx.clip();
+  ctx.fillStyle = C.card;
+  ctx.fillRect(x, y, w, h);
+  if(img && img.naturalWidth){
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
+    const dx = x + (w - dw) * (px / 100);
+    const dy = y + (h - dh) * (py / 100);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+  ctx.restore();
+  ctx.save();
+  rr(ctx, x, y, w, h, 3);
+  ctx.strokeStyle = 'rgba(31,29,26,.10)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHeartBadge(ctx, x, y){
+  const txt = '♥ 1순위';
+  ctx.save();
+  ctx.font = '700 19px ' + F.sans;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  const tw = ctx.measureText(txt).width;
+  const h = 38, w = tw + 26;
+  rr(ctx, x, y, w, h, h / 2);
+  ctx.fillStyle = C.accent;
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(txt, x + 13, y + h / 2 + 1);
+  ctx.restore();
+  return w;
+}
+
+function drawPhotoTag(ctx, text, x, yBottom){
+  ctx.save();
+  ctx.font = '600 15px ' + F.disp;
+  const sp = 2.2;
+  const tw = spacedWidth(ctx, text, sp);
+  const w = tw + 20, h = 28;
+  const yy = yBottom - h;
+  rr(ctx, x, yy, w, h, 2);
+  ctx.fillStyle = 'rgba(255,253,249,.92)';
+  ctx.fill();
+  spacedText(ctx, text, x + 10, yy + h / 2 + 5, sp, 'left', F.disp, 600, 15, C.ink);
+  ctx.restore();
+}
+
+function drawChrome(ctx, p){
+  ctx.fillStyle = C.paper;
+  ctx.fillRect(0, 0, PW, PH);
+  spacedText(ctx, 'KIMONO & KOREA', M, 66, 3.5, 'left', F.disp, 600, 19, C.ink);
+  spacedText(ctx, 'WEDDING SHOOT PLAN', PW - M, 66, 3.5, 'right', F.disp, 500, 17, C.muted);
+  ctx.fillStyle = C.line;
+  ctx.fillRect(M, 92, CW, 1.5);
+  ctx.fillRect(M, 1486, CW, 1.5);
+  ctx.save();
+  ctx.font = '500 17px ' + F.sans;
+  ctx.fillStyle = C.muted;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillText('WEDDING SHOOT PLAN · 한국어판', M, 1524);
+  ctx.restore();
+  spacedText(ctx, pad2(p.no) + ' / ' + pad2(p.total), PW - M, 1524, 2.5, 'right', F.disp, 600, 19, C.ink);
+}
+
+function drawCover(ctx, p, imgs){
+  drawChrome(ctx, p);
+  let y = TOP;
+  if(p.photo){
+    drawPhotoBox(ctx, imgs[p.photo.slot], M, y, CW, 540, p.photo.x, p.photo.y);
+    y += 540 + 48;
+  } else {
+    y += 26;
+  }
+  spacedText(ctx, p.kicker, M, y + 20, 6, 'left', F.disp, 600, 23, C.accent);
+  y += 44;
+  ctx.save();
+  ctx.font = '700 70px ' + F.serif;
+  ctx.fillStyle = C.ink;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillText(fitText(ctx, p.title, CW), M, y + 62);
+  ctx.restore();
+  y += 84;
+  ctx.save();
+  ctx.font = '500 24px ' + F.sans;
+  ctx.fillStyle = C.muted;
+  ctx.fillText(p.sub, M, y + 20);
+  ctx.restore();
+  y += 42;
+  ctx.fillStyle = C.line;
+  ctx.fillRect(M, y + 8, CW, 1.5);
+  y += 32;
+
+  const present = p.fields.filter(function(f){ return f.value; });
+  const gapX = 44, colW = (CW - gapX) / 2;
+  const rows = Math.ceil(present.length / 2);
+  for(let r = 0; r < rows; r++){
+    let rowH = 0;
+    for(let c = 0; c < 2; c++){
+      const f = present[r * 2 + c];
+      if(!f) continue;
+      const fx = M + c * (colW + gapX);
+      spacedText(ctx, f.label, fx, y + 18, 2.5, 'left', F.sans, 600, 18, C.muted);
+      const end = drawPara(ctx, f.value, fx, y + 30, colW, { size: 32, lh: 44, weight: 600, fam: F.serif, color: C.ink, maxLines: 2 });
+      rowH = Math.max(rowH, end - y);
+    }
+    y += rowH + 20;
+  }
+  ctx.fillStyle = C.line;
+  ctx.fillRect(M, y + 4, CW, 1.5);
+  y += 30;
+
+  const memoText = koOf(p.message.memo.key, p.message.memo.jp);
+  if(p.message.chips.length || memoText){
+    spacedText(ctx, p.message.label, M, y + 18, 2, 'left', F.sans, 600, 20, C.accent);
+    y += 34;
+    if(p.message.chips.length){
+      y = drawChips(ctx, p.message.chips, M, y, CW, { size: 21, h: 44, padX: 16, gap: 9, gapY: 9 }) + 14;
+    }
+    if(memoText){
+      const lh = 44;
+      const room = Math.max(1, Math.floor((BOT - y) / lh));
+      drawPara(ctx, memoText, M, y, CW, { size: 27, lh: lh, weight: 500, color: C.ink2, maxLines: Math.min(5, room) });
+    }
+  }
+}
+
+function drawBride(ctx, p, imgs){
+  drawChrome(ctx, p);
+  let y = TOP;
+  spacedText(ctx, p.kicker, M, y + 18, 4.5, 'left', F.disp, 600, 22, C.accent);
+  y += 38;
+  ctx.save();
+  ctx.font = '700 56px ' + F.serif;
+  ctx.fillStyle = C.ink;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(p.title, M, y + 50);
+  ctx.restore();
+  y += 74;
+
+  const hasPhoto = !!p.photo;
+  const photoW = 360, gap = 40;
+  const rightX = hasPhoto ? M + photoW + gap : M;
+  const rightW = hasPhoto ? CW - photoW - gap : CW;
+  let ry = y;
+
+  const makeupMemo = koOf(p.makeup.memo.key, p.makeup.memo.jp);
+  if(p.makeup.chips.length || makeupMemo){
+    spacedText(ctx, p.makeup.label, rightX, ry + 16, 2, 'left', F.sans, 600, 18, C.accent);
+    ry += 30;
+    if(p.makeup.chips.length) ry = drawChips(ctx, p.makeup.chips, rightX, ry, rightW, { size: 19, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+    if(makeupMemo) ry = drawPara(ctx, makeupMemo, rightX, ry, rightW, { size: 23, lh: 35, color: C.ink2, maxLines: 3 }) + 10;
+  }
+  p.kv.forEach(function(item){
+    if(!item.value) return;
+    spacedText(ctx, item.label, rightX, ry + 15, 2, 'left', F.sans, 600, 17, C.muted);
+    ry += 24;
+    ctx.save();
+    ctx.font = '600 31px ' + F.serif;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(item.value, rightX, ry + 30);
+    ctx.restore();
+    ry += 46;
+  });
+  if(p.colors.items.length){
+    spacedText(ctx, p.colors.label, rightX, ry + 15, 2, 'left', F.sans, 600, 17, C.muted);
+    ry += 26;
+    let cx = rightX;
+    const sw = 28, itemH = 42;
+    ctx.save();
+    ctx.font = '500 20px ' + F.sans;
+    p.colors.items.forEach(function(it){
+      const nameW = ctx.measureText(it.name).width;
+      const itemW = sw + 8 + nameW + 18;
+      if(cx + itemW > rightX + rightW && cx > rightX){ cx = rightX; ry += itemH; }
+      ctx.beginPath();
+      ctx.arc(cx + sw / 2, ry + 21, sw / 2, 0, Math.PI * 2);
+      ctx.fillStyle = it.hex;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(31,29,26,.18)';
+      ctx.stroke();
+      ctx.fillStyle = C.ink2;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(it.name, cx + sw + 8, ry + 22);
+      ctx.textBaseline = 'alphabetic';
+      cx += itemW;
+    });
+    ctx.restore();
+    ry += itemH + 8;
+  }
+
+  const topBottom = Math.max(hasPhoto ? y + 420 : y, ry);
+  if(hasPhoto) drawPhotoBox(ctx, imgs[p.photo.slot], M, y, photoW, topBottom - y, p.photo.x, p.photo.y);
+  y = topBottom + 28;
+
+  const noteText = koOf(p.body.note.key, p.body.note.jp);
+  if(p.body.bodyChips.length || p.body.neckChips.length || noteText){
+    spacedText(ctx, p.body.label, M, y + 16, 2, 'left', F.sans, 600, 18, C.accent);
+    y += 30;
+    if(p.body.bodyChips.length){
+      ctx.save();
+      ctx.font = '600 16px ' + F.sans;
+      ctx.fillStyle = C.muted;
+      ctx.fillText(p.body.bodyLabel, M, y + 14);
+      ctx.restore();
+      y += 22;
+      y = drawChips(ctx, p.body.bodyChips, M, y, CW, { size: 19, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+    }
+    if(p.body.neckChips.length){
+      ctx.save();
+      ctx.font = '600 16px ' + F.sans;
+      ctx.fillStyle = C.muted;
+      ctx.fillText(p.body.neckLabel, M, y + 14);
+      ctx.restore();
+      y += 22;
+      y = drawChips(ctx, p.body.neckChips, M, y, CW, { size: 19, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+    }
+    if(noteText){
+      const room = Math.max(1, Math.floor((BOT - y) / 35));
+      y = drawPara(ctx, noteText, M, y, CW, { size: 23, lh: 35, color: C.ink2, maxLines: Math.min(2, room) }) + 6;
+    }
+  }
+
+  const groups = p.sil.groups.filter(function(g){ return g.items.length; });
+  if(groups.length){
+    spacedText(ctx, p.sil.label, M, y + 18, 2, 'left', F.sans, 600, 18, C.accent);
+    y += 30;
+    groups.forEach(function(g){
+      const gcol = g.key === 'love' ? C.accent : g.key === 'ng' ? C.muted : C.ink2;
+      ctx.save();
+      ctx.font = '600 20px ' + F.sans;
+      ctx.fillStyle = gcol;
+      ctx.fillText(g.label, M, y + 27);
+      ctx.restore();
+      const col = g.key === 'ng' ? C.muted : C.ink;
+      const room = Math.max(1, Math.floor((BOT - y) / 34));
+      y = drawPara(ctx, g.items.join('  ·  '), M + 160, y, CW - 160, { size: 23, lh: 34, weight: 500, color: col, maxLines: Math.min(2, room) }) + 8;
+    });
+  }
+}
+
+function drawLook(ctx, p, imgs){
+  drawChrome(ctx, p);
+  let y = TOP;
+  spacedText(ctx, p.kicker, M, y + 36, 3, 'left', F.disp, 600, 44, C.accent);
+  y += 58;
+  ctx.save();
+  ctx.font = '700 50px ' + F.serif;
+  ctx.fillStyle = C.ink;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(fitText(ctx, p.title, CW), M, y + 44);
+  ctx.restore();
+  y += 60;
+  if(p.subName){
+    ctx.save();
+    ctx.font = '500 25px ' + F.sans;
+    ctx.fillStyle = C.muted;
+    ctx.fillText(fitText(ctx, p.subName, CW), M, y + 22);
+    ctx.restore();
+    y += 36;
+  }
+  y += 12;
+
+  const phs = [];
+  if(p.photos.o1) phs.push({ ph: p.photos.o1, tag: 'OUTFIT' });
+  if(p.photos.o2) phs.push({ ph: p.photos.o2, tag: 'DETAIL · BACK' });
+  if(phs.length === 2){
+    const w = (CW - 22) / 2, h = 400;
+    phs.forEach(function(x, i){
+      const px = M + i * (w + 22);
+      drawPhotoBox(ctx, imgs[x.ph.slot], px, y, w, h, x.ph.x, x.ph.y);
+      drawPhotoTag(ctx, x.tag, px + 14, y + h - 14);
+    });
+    y += h + 22;
+  } else if(phs.length === 1){
+    const h = 430;
+    drawPhotoBox(ctx, imgs[phs[0].ph.slot], M, y, CW, h, phs[0].ph.x, phs[0].ph.y);
+    drawPhotoTag(ctx, phs[0].tag, M + 14, y + h - 14);
+    y += h + 22;
+  }
+
+  const moodMemo = koOf(p.mood.memo.key, p.mood.memo.jp);
+  if(p.mood.chips.length || moodMemo){
+    spacedText(ctx, p.mood.label, M, y + 16, 2, 'left', F.sans, 600, 18, C.accent);
+    y += 28;
+    if(p.mood.chips.length) y = drawChips(ctx, p.mood.chips, M, y, CW, { size: 20, h: 42, padX: 14, gap: 8, gapY: 8 }) + 8;
+    if(moodMemo) y = drawPara(ctx, moodMemo, M, y, CW, { size: 23, lh: 35, color: C.ink2, maxLines: 2 }) + 8;
+    y += 8;
+  }
+
+  const cards = [p.hair.a].concat(p.hair.b ? [p.hair.b] : []).filter(hairHas);
+  if(cards.length){
+    spacedText(ctx, p.hair.label + (p.hair.mode === '2' ? '  ·  1차 → 2차 체인지' : ''), M, y + 16, 2, 'left', F.sans, 600, 18, C.accent);
+    y += 28;
+    if(cards.length === 2){
+      const gap = 20, w = (CW - gap) / 2, ph = 250;
+      cards.forEach(function(c, i){
+        const x = M + i * (w + gap);
+        let cy = y;
+        spacedText(ctx, c.tag, x, cy + 13, 2.5, 'left', F.disp, 600, 14, C.muted);
+        cy += 22;
+        if(c.photo){ drawPhotoBox(ctx, imgs[c.photo.slot], x, cy, w, ph, c.photo.x, c.photo.y); cy += ph + 10; }
+        if(c.styles.length) cy = drawChips(ctx, c.styles, x, cy, w, { size: 19, h: 40, padX: 13, gap: 7, gapY: 7 }) + 8;
+        const mt = hairText(c);
+        if(mt){
+          const room = Math.max(1, Math.floor((BOT - cy) / 34));
+          drawPara(ctx, mt, x, cy, w, { size: 22, lh: 34, color: C.ink2, maxLines: Math.min(2, room) });
+        }
+      });
+    } else {
+      const c = cards[0];
+      let cy = y;
+      spacedText(ctx, c.tag, M, cy + 13, 2.5, 'left', F.disp, 600, 14, C.muted);
+      cy += 24;
+      const photoW = 430, photoH = 280;
+      const mt = hairText(c);
+      if(c.photo){
+        drawPhotoBox(ctx, imgs[c.photo.slot], M, cy, photoW, photoH, c.photo.x, c.photo.y);
+        let ty = cy;
+        const tx = M + photoW + 30, tw = CW - photoW - 30;
+        if(c.styles.length) ty = drawChips(ctx, c.styles, tx, ty, tw, { size: 20, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+        if(mt){
+          const room = Math.max(1, Math.floor((BOT - ty) / 35));
+          drawPara(ctx, mt, tx, ty, tw, { size: 23, lh: 35, color: C.ink2, maxLines: Math.min(5, room) });
+        }
+      } else {
+        if(c.styles.length) cy = drawChips(ctx, c.styles, M, cy, CW, { size: 20, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+        if(mt){
+          const room = Math.max(1, Math.floor((BOT - cy) / 35));
+          drawPara(ctx, mt, M, cy, CW, { size: 24, lh: 36, color: C.ink2, maxLines: Math.min(4, room) });
+        }
+      }
+    }
+  }
+}
+
+function drawShotCell(ctx, s, x, y, w, h, imgs, i){
+  if(s.photo){
+    drawPhotoBox(ctx, imgs[s.photo.slot], x, y, w, h, s.photo.x, s.photo.y);
+    if(s.heart) drawHeartBadge(ctx, x + 12, y + 12);
+  }
+  let ty = y + (s.photo ? h + 18 : 0);
+  if(!s.photo && s.heart){ drawHeartBadge(ctx, x, ty); ty += 46; }
+  ctx.save();
+  ctx.font = '600 19px ' + F.disp;
+  ctx.fillStyle = C.accent;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillText(pad2(i + 1), x, ty + 22);
+  ctx.restore();
+  const capText = koOf(s.capKey, s.capJp);
+  if(capText){
+    drawPara(ctx, capText, x + 34, ty, w - 34, { size: 23, lh: 32, weight: 500, color: C.ink, maxLines: 2 });
+  }
+}
+
+function drawShots(ctx, p, imgs){
+  drawChrome(ctx, p);
+  let y = TOP;
+  spacedText(ctx, p.kicker, M, y + 18, 4.5, 'left', F.disp, 600, 22, C.accent);
+  y += 38;
+  ctx.save();
+  ctx.font = '700 54px ' + F.serif;
+  ctx.fillStyle = C.ink;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(p.title, M, y + 48);
+  ctx.restore();
+  y += 68;
+  if(p.chipsBlock){
+    spacedText(ctx, p.chipsBlock.label, M, y + 16, 2, 'left', F.sans, 600, 18, C.accent);
+    y += 28;
+    y = drawChips(ctx, p.chipsBlock.items, M, y, CW, { size: 20, h: 42, padX: 14, gap: 8, gapY: 8 }) + 10;
+  }
+  if(p.memo){
+    const t = koOf(p.memo.key, p.memo.jp);
+    if(t) y = drawPara(ctx, t, M, y, CW, { size: 23, lh: 35, color: C.ink2, maxLines: 2 }) + 8;
+  }
+  if(!p.slots.length) return;
+  y += 14;
+  const slots = p.slots, n = slots.length;
+  if(n === 1){
+    const s = slots[0];
+    const w = Math.min(680, CW), x = (PW - w) / 2;
+    const h = Math.max(220, Math.min(500, BOT - y - 70));
+    drawShotCell(ctx, s, x, y, w, h, imgs, 0);
+    return;
+  }
+  const gapX = 22, gapY = 20, cols = 2;
+  const colW = (CW - gapX) / 2;
+  const rows = Math.ceil(n / cols);
+  const capH = 64;
+  let photoH = Math.floor((BOT - y - gapY * (rows - 1)) / rows) - capH;
+  photoH = Math.max(190, Math.min(430, photoH));
+  slots.forEach(function(s, i){
+    const r = Math.floor(i / cols), c = i % cols;
+    const x = M + c * (colW + gapX);
+    const yy = y + r * (photoH + capH + gapY);
+    drawShotCell(ctx, s, x, yy, colW, photoH, imgs, i);
+  });
+}
+
+function drawPage(ctx, p, imgs){
+  if(p.kind === 'cover') drawCover(ctx, p, imgs);
+  else if(p.kind === 'bride') drawBride(ctx, p, imgs);
+  else if(p.kind === 'look') drawLook(ctx, p, imgs);
+  else drawShots(ctx, p, imgs);
+}
+
+function loadImg(slotId){
+  const src = S.photo[slotId];
+  if(!src) return Promise.resolve(null);
+  const cached = imgCache.get(slotId);
+  if(cached && cached.src === src && cached.img.complete && cached.img.naturalWidth) return Promise.resolve(cached.img);
+  return new Promise(function(resolve){
+    const img = new Image();
+    img.onload = function(){ imgCache.set(slotId, { src: src, img: img }); resolve(img); };
+    img.onerror = function(){ resolve(null); };
+    img.src = src;
+  });
+}
+
+async function loadPageImages(pages){
+  const ids = new Set();
+  function addPh(ph){ if(ph && ph.slot) ids.add(ph.slot); }
+  pages.forEach(function(p){
+    addPh(p.photo);
+    if(p.kind === 'look'){
+      addPh(p.photos.o1); addPh(p.photos.o2); addPh(p.hair.a.photo); if(p.hair.b) addPh(p.hair.b.photo);
+    }
+    if(p.kind === 'shots') p.slots.forEach(function(s){ addPh(s.photo); });
+  });
+  const imgs = {};
+  const list = Array.from(ids);
+  for(let i = 0; i < list.length; i++){
+    imgs[list[i]] = await loadImg(list[i]);
+  }
+  return imgs;
+}
+
+function canvasToBlob(cv, type, q){
+  return new Promise(function(resolve, reject){
+    cv.toBlob(function(b){ b ? resolve(b) : reject(new Error('toBlob')); }, type, q);
+  });
+}
+
+/* =====================================================================
+   PDF BUILDER (pure JS, offline)
+   ===================================================================== */
+function utf16Hex(s){
+  let h = 'FEFF';
+  for(let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0');
+  return '<' + h + '>';
+}
+
+function buildPDF(jpegs, W, H, title){
+  const enc = function(s){
+    const a = new Uint8Array(s.length);
+    for(let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 0xFF;
+    return a;
+  };
+  const parts = [];
+  let len = 0;
+  function push(u8){ parts.push(u8); len += u8.length; }
+  function pushS(s){ push(enc(s)); }
+
+  const n = jpegs.length;
+  const infoNum = 3 + 3 * n;
+  const size = infoNum + 1;
+  const offsets = new Array(size).fill(0);
+  function startObj(num){ offsets[num] = len; pushS(num + ' 0 obj\n'); }
+  function endObj(){ pushS('endobj\n'); }
+
+  pushS('%PDF-1.4\n');
+  push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+  startObj(1);
+  pushS('<< /Type /Catalog /Pages 2 0 R >>\n');
+  endObj();
+
+  startObj(2);
+  let kids = '';
+  for(let i = 0; i < n; i++) kids += (3 + 3 * i) + ' 0 R ';
+  pushS('<< /Type /Pages /Kids [ ' + kids + '] /Count ' + n + ' >>\n');
+  endObj();
+
+  const PWpt = 595.28, PHpt = 841.89;
+  for(let i = 0; i < n; i++){
+    const pg = 3 + 3 * i, ct = 4 + 3 * i, im = 5 + 3 * i;
+    startObj(pg);
+    pushS('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PWpt + ' ' + PHpt + '] /Resources << /XObject << /Im0 ' + im + ' 0 R >> /ProcSet [/PDF /ImageC] >> /Contents ' + ct + ' 0 R >>\n');
+    endObj();
+
+    const stream = 'q\n' + PWpt + ' 0 0 ' + PHpt + ' 0 0 cm\n/Im0 Do\nQ\n';
+    startObj(ct);
+    pushS('<< /Length ' + stream.length + ' >>\nstream\n');
+    pushS(stream);
+    pushS('endstream\n');
+    endObj();
+
+    const jpg = jpegs[i];
+    startObj(im);
+    pushS('<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+    push(jpg);
+    pushS('\nendstream\n');
+    endObj();
+  }
+
+  startObj(infoNum);
+  pushS('<< /Title ' + utf16Hex(title || 'Wedding Shoot Plan') + ' /Creator ' + utf16Hex('KIMONO & KOREA') + ' /Producer (KIMONO & KOREA Wedding Shoot Plan) >>\n');
+  endObj();
+
+  const xrefPos = len;
+  let xref = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+  for(let i = 1; i < size; i++) xref += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  pushS(xref);
+  pushS('trailer\n<< /Size ' + size + ' /Root 1 0 R /Info ' + infoNum + ' 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+/* =====================================================================
+   EXPORT / DELIVERY
+   ===================================================================== */
+let busy = false;
+let lastFileUrl = null;
+
+function dateStamp(){
+  const d = getStr('cover.date');
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return d.replace(/-/g, '');
+  const t = new Date();
+  return '' + t.getFullYear() + pad2(t.getMonth() + 1) + pad2(t.getDate());
+}
+
+function deliverFile(blob, name, kind){
+  if(lastFileUrl){ try{ URL.revokeObjectURL(lastFileUrl); }catch(e){} }
+  lastFileUrl = URL.createObjectURL(blob);
+  fmSave.href = lastFileUrl;
+  fmSave.setAttribute('download', name);
+  fmTitle.textContent = mode === 'kr'
+    ? (kind === 'PDF' ? '한국어 PDF가 준비되었어요' : '이미지가 준비되었어요')
+    : (kind === 'PDF' ? 'PDFの準備ができました' : '画像の準備ができました');
+  fmSave.textContent = mode === 'kr' ? '저장하기' : '保存する';
+  fmClose.textContent = mode === 'kr' ? '닫기' : '閉じる';
+  const mb = (blob.size / 1024 / 1024).toFixed(1);
+  const pageCount = buildPages().length;
+  fmInfo.textContent = name + ' · ' + mb + ' MB' + (kind === 'PDF' ? (mode === 'kr' ? ' · ' + pageCount + '페이지' : ' · ' + pageCount + 'ページ') : '');
+  fileModal.hidden = false;
+  /* Try the download at once; the button in the sheet stays as the reliable tap target. */
+  try{ fmSave.click(); }catch(e){}
+}
+
+async function generatePDF(){
+  if(busy) return;
+  busy = true;
+  pdfBtn.disabled = true;
+  const pages = buildPages();
+  if(!pages.length){
+    busy = false; pdfBtn.disabled = false;
+    toast('PDFにするページがありません');
+    return;
+  }
+  showProgress('PDFを作成しています… 0 / ' + pages.length, 0, pages.length);
+  try{
+    const imgs = await loadPageImages(pages);
+    const jpegs = [];
+    for(let i = 0; i < pages.length; i++){
+      showProgress('PDFを作成しています… ' + (i + 1) + ' / ' + pages.length, i, pages.length);
+      await tick();
+      const cv = document.createElement('canvas');
+      cv.width = PW;
+      cv.height = PH;
+      const ctx = cv.getContext('2d');
+      drawPage(ctx, pages[i], imgs);
+      const blob = await canvasToBlob(cv, 'image/jpeg', 0.9);
+      jpegs.push(new Uint8Array(await blob.arrayBuffer()));
+    }
+    showProgress('PDFをまとめています…', pages.length, pages.length);
+    await tick();
+    const pdfBlob = buildPDF(jpegs, PW, PH, '웨딩촬영 시안서');
+    hideProgress();
+    deliverFile(pdfBlob, '웨딩촬영_시안서_' + dateStamp() + '.pdf', 'PDF');
+    toast('PDFを作成しました');
+  } catch(err){
+    hideProgress();
+    toast('PDFを作成できませんでした');
+  } finally {
+    hideProgress();
+    busy = false;
+    pdfBtn.disabled = false;
+  }
+}
+
+async function exportPagePNG(no){
+  if(busy) return;
+  const pages = buildPages();
+  const p = pages.filter(function(x){ return x.no === no; })[0];
+  if(!p) return;
+  busy = true;
+  showProgress('画像を作成しています…', 0, 1);
+  try{
+    const imgs = await loadPageImages([p]);
+    const cv = document.createElement('canvas');
+    cv.width = PW;
+    cv.height = PH;
+    drawPage(cv.getContext('2d'), p, imgs);
+    await tick();
+    const blob = await canvasToBlob(cv, 'image/png');
+    hideProgress();
+    deliverFile(blob, '웨딩촬영_시안서_' + dateStamp() + '_' + pad2(no) + '.png', 'PNG');
+  } catch(err){
+    hideProgress();
+    toast('画像を作成できませんでした');
+  } finally {
+    busy = false;
+  }
+}
+
+/* =====================================================================
+   MODE, RESET, INIT
+   ===================================================================== */
+let mode = 'jp';
+let showJp = false;
+
+const TEXT = {
+  helperJp: '日本語で入力すると、韓国語の完成版に自動で翻訳されます。自由メモは韓国語プレビューで直接直せます。',
+  helperKr: '스튜디오에 그대로 보낼 수 있는 한국어 완성본이에요. 문구를 눌러 직접 고칠 수 있어요.',
+  toggleKr: '일본어 원문 보기', toggleJp: '日本語原文を見る',
+  resetJp: 'リセット', resetKr: '초기화',
+  rmTitleJp: 'すべての入力をリセットしますか？', rmTitleKr: '모든 입력을 초기화할까요?',
+  rmDescJp: '入力した内容や写真はすべて消え、元に戻せません。', rmDescKr: '입력한 내용과 사진이 모두 사라지며 되돌릴 수 없어요.',
+  rmCancelJp: 'キャンセル', rmCancelKr: '취소',
+  rmConfirmJp: 'リセットする', rmConfirmKr: '초기화',
+  pdfJp: '韓国語PDFを保存', pdfKr: '한국어 PDF 저장'
+};
+
+function setMode(next, initial){
+  mode = next;
+  document.body.dataset.mode = mode;
+  document.documentElement.lang = mode === 'kr' ? 'ko' : 'ja';
+  modeJp.classList.toggle('on', mode === 'jp');
+  modeJp.setAttribute('aria-selected', mode === 'jp');
+  modeKr.classList.toggle('on', mode === 'kr');
+  modeKr.setAttribute('aria-selected', mode === 'kr');
+  helperText.textContent = mode === 'kr' ? TEXT.helperKr : TEXT.helperJp;
+  resetBtn.textContent = mode === 'kr' ? TEXT.resetKr : TEXT.resetJp;
+  pdfBtn.setAttribute('aria-label', mode === 'kr' ? TEXT.pdfKr : TEXT.pdfJp);
+  jpToggle.hidden = mode !== 'kr';
+  jpToggle.textContent = mode === 'kr' ? TEXT.toggleKr : TEXT.toggleJp;
+  document.body.classList.toggle('show-jp', mode === 'kr' && showJp);
+  jpToggle.setAttribute('aria-pressed', showJp ? 'true' : 'false');
+  editorView.hidden = mode === 'kr';
+  previewView.hidden = mode === 'jp';
+  if(mode === 'kr') renderPreview();
+  if(!initial) window.scrollTo(0, 0);
+}
+
+function openResetModal(){
+  if(mode === 'kr'){
+    resetTitle.textContent = TEXT.rmTitleKr; resetDesc.textContent = TEXT.rmDescKr;
+    resetCancel.textContent = TEXT.rmCancelKr; resetConfirm.textContent = TEXT.rmConfirmKr;
+  } else {
+    resetTitle.textContent = TEXT.rmTitleJp; resetDesc.textContent = TEXT.rmDescJp;
+    resetCancel.textContent = TEXT.rmCancelJp; resetConfirm.textContent = TEXT.rmConfirmJp;
+  }
+  resetModal.hidden = false;
+}
+
+function resetAll(){
+  const keys = [];
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf(LS) === 0) keys.push(k);
+    }
+  }catch(e){}
+  keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+  S.v = {}; S.ko = {}; S.photo = {}; S.pos = {}; S.heart = {}; S.hide = {};
+  imgCache.clear();
+  resetModal.hidden = true;
+  renderEditor();
+  if(mode === 'kr') renderPreview();
+  window.scrollTo(0, 0);
+  toast(mode === 'kr' ? '초기화했어요' : 'リセットしました');
+}
+
+function bindStaticEvents(){
+  modeJp.addEventListener('click', function(){ if(mode !== 'jp') setMode('jp'); });
+  modeKr.addEventListener('click', function(){ if(mode !== 'kr') setMode('kr'); });
+  pdfBtn.addEventListener('click', generatePDF);
+  resetBtn.addEventListener('click', openResetModal);
+  resetCancel.addEventListener('click', function(){ resetModal.hidden = true; });
+  resetConfirm.addEventListener('click', resetAll);
+  resetModal.addEventListener('click', function(e){ if(e.target.closest('[data-close="reset"]')) resetModal.hidden = true; });
+  fmClose.addEventListener('click', function(){ fileModal.hidden = true; });
+  fileModal.addEventListener('click', function(e){ if(e.target.closest('[data-close="file"]')) fileModal.hidden = true; });
+  jpToggle.addEventListener('click', function(){
+    showJp = !showJp;
+    document.body.classList.toggle('show-jp', showJp);
+    jpToggle.setAttribute('aria-pressed', showJp ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ resetModal.hidden = true; fileModal.hidden = true; }
+  });
+}
+
+loadState();
+bindStaticEvents();
+renderEditor();
+setMode('jp', true);
+
+})();
+
+</script>
+</body>
+</html>
