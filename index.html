@@ -267,6 +267,7 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .chip.static{cursor:default}
 .chip:active{transform:scale(.97)}
 .slot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .slot-row .slot{width:auto;min-width:0;aspect-ratio:4/3.1;min-height:92px;flex-direction:row;gap:6px;font-size:10.5px}
 .none{font-size:12.5px;color:var(--muted)}
 
@@ -485,7 +486,7 @@ const CH = {
   ]
 };
 
-/* Hair plan (v8): bride + groom hair chips, memo and bride reference photos (max 4). */
+/* Hair plan (v8/v10): bride + groom hair chips, memo and reference photos (bride max 4, groom max 2). */
 const HAIR = {
   bride: {
     id: 'bride', field: 'hair.bride.style', memoField: 'hair.bride.memo', photoCat: 'hair.bride', cap: 4,
@@ -502,7 +503,7 @@ const HAIR = {
     ]
   },
   groom: {
-    id: 'groom', field: 'hair.groom.style', memoField: 'hair.groom.memo', photoCat: null, cap: 0,
+    id: 'groom', field: 'hair.groom.style', memoField: 'hair.groom.memo', photoCat: 'hair.groom', cap: 2,
     ic: 'scissors', jpLabel: '新郎様のヘア', krLabel: '신랑님 헤어',
     jpPh: '例：すっきり短めに、おでこを出すスタイル希望 など',
     chips: [
@@ -615,11 +616,14 @@ const GT_TAB_BUDGET = 10000;  // ms total wait when the Korean preview is opened
 const GT_PDF_BUDGET = 6000;   // ms total wait before the PDF is generated
 const GT_MAX_ENTRIES = 300;
 const GT_FIELDS = [
+  'cover.studio', 'cover.bride',
   'outfit.dress.memo', 'outfit.tux.memo',
   'makeup.skin.other', 'makeup.eye', 'makeup.cheek', 'makeup.lip',
   'hair.bride.memo', 'hair.groom.memo', 'makeup.memo',
   'shot.want.memo', 'shot.props', 'shot.msg'
 ];
+// Proper nouns (bride's name): no glossary fallback — keep as typed until Google answers.
+const GT_RAW_FALLBACK = ['cover.bride'];
 const GT_LABEL = { loading: 'Google 자동 번역 중…', done: 'Google 자동 번역 적용됨', offline: '오프라인 번역 적용됨' };
 let gtCache = Object.create(null);   // jpText -> koText
 let gtState = 'idle';                  // idle | loading | done | offline
@@ -879,6 +883,7 @@ function koOf(key, jp){
   const ov = S.ko[key];
   if(ov !== undefined && ov !== null) return ov;
   if(GT_FIELDS.indexOf(key) >= 0){ const g = gtGet(jp); if(g !== undefined) return g; }
+  if(GT_RAW_FALLBACK.indexOf(key) >= 0) return jp || '';
   return tr(jp || '');
 }
 function koRaw(key, jp){
@@ -938,15 +943,16 @@ function idbReq(mode, fn){
 function idbGet(key){ return idbReq('readonly', function(st){ return st.get(key); }); }
 function idbPut(key, val){ return idbReq('readwrite', function(st){ return st.put(val, key); }).then(function(r){ return r !== null && r !== false; }); }
 function idbDel(key){ return idbReq('readwrite', function(st){ return st.delete(key); }).then(function(r){ return r !== null && r !== false; }); }
-const HAIR_PHOTO_CAT = 'hair.bride';
+/* Hair reference photos (v10): one IndexedDB category per hair card — hair.bride (max 4), hair.groom (max 2). */
+const HAIR_PHOTO_CATS = ['hair.bride', 'hair.groom'];
 const SHOT_PHOTO_CAT = 'shot.must';
 const SHOT_CAP = 12;
 function photoCapOf(id){
-  if(id === HAIR_PHOTO_CAT) return HAIR.bride.cap;
+  for(let i = 0; i < HAIR_ORDER.length; i++){ const h = HAIR[HAIR_ORDER[i]]; if(h.photoCat === id) return h.cap; }
   if(id === SHOT_PHOTO_CAT) return SHOT_CAP;
   return OCAP;
 }
-function photoCatIds(){ return OUTFIT.map(function(c){ return c.id; }).concat([HAIR_PHOTO_CAT, SHOT_PHOTO_CAT]); }
+function photoCatIds(){ return OUTFIT.map(function(c){ return c.id; }).concat(HAIR_PHOTO_CATS, [SHOT_PHOTO_CAT]); }
 function loadOutfitPhotos(){
   return idbOpen().then(function(db){
     const cats = photoCatIds();
@@ -1204,25 +1210,25 @@ function textRow(ic, label, sub, field, ph){
     + '<div class="sub-line"><span class="slbl">' + sub + '</span><input class="uinput" type="text" data-field="' + field + '" placeholder="' + ph + '" value="' + esc(getStr(field)) + '"></div>'
     + '</div></div>';
 }
-function hairSlotHTML(i){
-  const list = photosOf(HAIR_PHOTO_CAT);
+function hairSlotHTML(kind, i){
+  const list = photosOf(HAIR[kind].photoCat);
   const p = list[i];
   if(p){
     return '<div class="slot has" data-hair="' + i + '"><img src="' + p.src + '" alt="" draggable="false">'
-      + '<button type="button" class="slot-x" data-hact="del" data-idx="' + i + '" aria-label="写真を削除">×</button></div>';
+      + '<button type="button" class="slot-x" data-hact="del" data-hair-kind="' + kind + '" data-idx="' + i + '" aria-label="写真を削除">×</button></div>';
   }
-  return '<button type="button" class="slot empty" data-hact="add" aria-label="写真を追加">' + icon('cam', 'slot-ic') + '<span class="slot-t">参考写真を<br>添付（任意）</span></button>';
+  return '<button type="button" class="slot empty" data-hact="add" data-hair-kind="' + kind + '" aria-label="写真を追加">' + icon('cam', 'slot-ic') + '<span class="slot-t">参考写真を<br>添付（任意）</span></button>';
 }
-function hairSlotsHTML(){
+function hairSlotsHTML(kind){
   let h = '';
-  for(let i = 0; i < HAIR.bride.cap; i++) h += hairSlotHTML(i);
+  for(let i = 0; i < HAIR[kind].cap; i++) h += hairSlotHTML(kind, i);
   return h;
 }
 function editorHairCard(kind){
   const h = HAIR[kind];
   let inner = chipsHTML(h.field, h.chips)
     + '<input class="uinput" type="text" data-field="' + h.memoField + '" placeholder="' + esc(h.jpPh) + '" aria-label="' + esc(h.jpLabel) + ' メモ" value="' + esc(getStr(h.memoField)) + '">';
-  if(h.photoCat) inner += '<div class="slot-row" data-hair-slots>' + hairSlotsHTML() + '</div>';
+  if(h.photoCat) inner += '<div class="slot-row' + (h.cap <= 2 ? ' two' : '') + '" data-hair-slots="' + kind + '">' + hairSlotsHTML(kind) + '</div>';
   return '<div class="scard hair-card"><span class="mpill">' + icon(h.ic) + '<span>' + h.jpLabel + '</span></span><div class="sbody">' + inner + '</div></div>';
 }
 function editorMakeupDetail(){
@@ -1236,7 +1242,7 @@ function editorMakeupDetail(){
     + '</div>'
     + editorHairCard('bride')
     + editorHairCard('groom')
-    + '<div class="memo-card"><span class="mpill"><span>その他<small>(新郎様のメイクのご要望やメモ等)</small></span></span>'
+    + '<div class="memo-card"><span class="mpill"><span>その他</span></span>'
     + '<textarea class="memo-lines" data-field="makeup.memo" rows="3" placeholder="例：涙袋は自然に、全体的にやわらかい印象に">' + esc(getStr('makeup.memo')) + '</textarea>'
     + slotHTML('makeup.0', { text: '参考写真を<br>添付（任意）' })
     + '</div>';
@@ -1297,7 +1303,7 @@ function previewCover(){
     + '<div class="cover-fields">'
     + '<div class="cf-row"><span class="pill-label">' + icon('cal') + '<span>촬영일</span></span><div class="cf-box"><div class="cf-static">' + (dateKo ? esc(dateKo) : '') + '</div></div></div>'
     + '<div class="cf-row"><span class="pill-label">' + icon('cam') + '<span>촬영 스튜디오</span></span><div class="cf-box">' + koIn('cover.studio', getStr('cover.studio').trim(), { cls: 'cf', label: '촬영 스튜디오' }) + '</div></div>'
-    + '<div class="cf-row"><span class="pill-label">' + icon('bride') + '<span>신부님 성함</span></span><div class="cf-box">' + koIn('cover.bride', getStr('cover.bride').trim(), { cls: 'cf', raw: true, label: '신부님 성함' }) + '<span class="cf-suffix">님</span></div></div>'
+    + '<div class="cf-row"><span class="pill-label">' + icon('bride') + '<span>신부님 성함</span></span><div class="cf-box">' + koIn('cover.bride', getStr('cover.bride').trim(), { cls: 'cf', label: '신부님 성함' }) + '<span class="cf-suffix">님</span></div></div>'
     + '</div></div></article>';
 }
 
@@ -1392,7 +1398,7 @@ function previewHairCard(kind){
   if(h.photoCat){
     const list = photosOf(h.photoCat);
     if(list.length){
-      out += '<div class="slot-row">' + list.map(function(p){
+      out += '<div class="slot-row' + (h.cap <= 2 ? ' two' : '') + '">' + list.map(function(p){
         const px = (p.x === undefined || p.x === null) ? 50 : p.x;
         const py = (p.y === undefined || p.y === null) ? 50 : p.y;
         return '<div class="slot has static"><img src="' + p.src + '" alt="" style="object-position:' + px + '% ' + py + '%"></div>';
@@ -1416,8 +1422,8 @@ function previewMakeupDetail(){
     + '</div>'
     + previewHairCard('bride')
     + previewHairCard('groom')
-    + '<div class="memo-card' + (ph ? '' : ' nophoto') + '"><span class="mpill"><span>기타<small>(신랑님 메이크업 희망 사항·메모 등)</small></span></span>'
-    + '<textarea class="ko-in memo-lines" data-ko="makeup.memo" rows="3" aria-label="기타(신랑님 메이크업 희망 사항·메모 등)">' + esc(koOf('makeup.memo', getStr('makeup.memo'))) + '</textarea>'
+    + '<div class="memo-card' + (ph ? '' : ' nophoto') + '"><span class="mpill"><span>기타</span></span>'
+    + '<textarea class="ko-in memo-lines" data-ko="makeup.memo" rows="3" aria-label="기타">' + esc(koOf('makeup.memo', getStr('makeup.memo'))) + '</textarea>'
     + (ph ? '<div class="slot has static"><img src="' + ph.src + '" alt="" style="object-position:' + ph.x + '% ' + ph.y + '%"></div>' : '')
     + '</div>';
 }
@@ -1525,10 +1531,10 @@ function openOutfitPicker(catId, replaceIdx){
   try{ fileInput.multiple = pendingOutfit.replace === null; }catch(e){}
   fileInput.click();
 }
-function openHairPicker(){
+function openHairPicker(kind){
   pendingSlot = null;
   pendingOutfit = null;
-  pendingHair = true;
+  pendingHair = kind || 'bride';
   try{ fileInput.value = ''; }catch(e){}
   try{ fileInput.multiple = true; }catch(e){}
   fileInput.click();
@@ -1631,15 +1637,18 @@ function outfitDelete(catId, idx){
   saveOutfitCat(catId);
   refreshPhotoBoards();
 }
-function refreshHairSlots(){
-  const row = editorView.querySelector('[data-hair-slots]');
-  if(row) row.innerHTML = hairSlotsHTML();
+function refreshHairSlots(kind){
+  const rows = kind ? editorView.querySelectorAll('[data-hair-slots="' + kind + '"]') : editorView.querySelectorAll('[data-hair-slots]');
+  Array.prototype.forEach.call(rows, function(row){
+    row.innerHTML = hairSlotsHTML(row.dataset.hairSlots);
+  });
 }
-async function handleHairFiles(files){
+async function handleHairFiles(kind, files){
+  const h = HAIR[kind], cat = h.photoCat;
   const imgs = files.filter(function(f){ return !f.type || f.type.indexOf('image/') === 0; });
   if(!imgs.length){ if(files.length) toast(ot('画像ファイルを選んでください', '이미지 파일을 선택해 주세요')); return; }
-  const list = photosOf(HAIR_PHOTO_CAT).slice();
-  const cap = HAIR.bride.cap;
+  const list = photosOf(cat).slice();
+  const cap = h.cap;
   const room = cap - list.length;
   if(room <= 0){ toast(ot('写真は最大' + cap + '枚までです。', '사진은 최대 ' + cap + '장까지 첨부할 수 있어요.')); return; }
   const take = imgs.slice(0, room);
@@ -1649,21 +1658,22 @@ async function handleHairFiles(files){
     try{ const src = await compressPhoto(take[i]); list.push({ src: src, x: 50, y: 50 }); added++; }catch(e){}
   }
   if(!added){ toast(ot('写真を読み込めませんでした', '사진을 불러오지 못했어요')); return; }
-  OPH[HAIR_PHOTO_CAT] = list;
-  const ok = await saveOutfitCat(HAIR_PHOTO_CAT);
+  OPH[cat] = list;
+  const ok = await saveOutfitCat(cat);
   if(!ok){
-    OPH[HAIR_PHOTO_CAT] = list.slice(0, list.length - added);
+    OPH[cat] = list.slice(0, list.length - added);
     toast(ot('保存容量がいっぱいです。使わない写真を削除してから追加してください。', '저장 공간이 가득 찼어요. 사용하지 않는 사진을 삭제한 뒤 다시 추가해 주세요.'));
   }
-  refreshHairSlots();
+  refreshHairSlots(kind);
 }
-function hairDelete(idx){
-  const list = photosOf(HAIR_PHOTO_CAT).slice();
+function hairDelete(kind, idx){
+  const cat = HAIR[kind].photoCat;
+  const list = photosOf(cat).slice();
   if(idx < 0 || idx >= list.length) return;
   list.splice(idx, 1);
-  OPH[HAIR_PHOTO_CAT] = list;
-  saveOutfitCat(HAIR_PHOTO_CAT);
-  refreshHairSlots();
+  OPH[cat] = list;
+  saveOutfitCat(cat);
+  refreshHairSlots(kind);
 }
 function openPhotoViewer(catId, idx){
   const list = photosOf(catId);
@@ -1715,10 +1725,11 @@ function compressImage(file){
 fileInput.addEventListener('change', function(){
   const files = fileInput.files ? Array.prototype.slice.call(fileInput.files) : [];
   if(pendingHair){
+    const hkind = pendingHair;
     pendingHair = false;
     try{ fileInput.value = ''; }catch(e){}
     try{ fileInput.multiple = false; }catch(e){}
-    if(files.length) handleHairFiles(files);
+    if(files.length) handleHairFiles(hkind, files);
     return;
   }
   if(pendingOutfit){
@@ -1794,9 +1805,9 @@ editorView.addEventListener('click', function(e){
   const act = e.target.closest('[data-act="remove"]');
   if(act){ const s = act.closest('.slot'); if(s) removePhoto(s.dataset.slot); return; }
   const hDel = e.target.closest('[data-hact="del"]');
-  if(hDel){ hairDelete(+hDel.dataset.idx); return; }
+  if(hDel){ hairDelete(hDel.dataset.hairKind, +hDel.dataset.idx); return; }
   const hAdd = e.target.closest('[data-hact="add"]');
-  if(hAdd){ openHairPicker(); return; }
+  if(hAdd){ openHairPicker(hAdd.dataset.hairKind); return; }
   const slot = e.target.closest('.slot.empty');
   if(slot){ openPicker(slot.dataset.slot); return; }
   const oDel = e.target.closest('[data-oact="del"]');
@@ -2075,7 +2086,7 @@ function drawCover(ctx, art){
   const rows = [
     { ic: 'cal', label: '촬영일', val: fmtDateKo(getStr('cover.date')) },
     { ic: 'cam', label: '촬영 스튜디오', val: koOf('cover.studio', getStr('cover.studio').trim()) },
-    { ic: 'bride', label: '신부님 성함', val: koRaw('cover.bride', getStr('cover.bride').trim()), suffix: '님' }
+    { ic: 'bride', label: '신부님 성함', val: koOf('cover.bride', getStr('cover.bride').trim()), suffix: '님' }
   ];
   let y = 846;
   rows.forEach(function(r){ drawCoverRow(ctx, r, y); y += 150; });
@@ -2463,14 +2474,11 @@ function drawMakeupMemoCard(ctx, y, imgs){
   const my = y, mh = 208;
   const ph = photoOf('makeup.0');
   rr(ctx, M, my, CW, mh, 16); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.border; ctx.lineWidth = 1.6; ctx.stroke();
-  const pillW = 180, pillH = 92, py = my + 20;
-  rr(ctx, M + g.padX, py, pillW, pillH, 18); ctx.fillStyle = C.pill; ctx.fill();
+  const pillW = g.labelW, pillH = 46, py = my + MPDF.PAD;
+  rr(ctx, M + g.padX, py, pillW, pillH, 23); ctx.fillStyle = C.pill; ctx.fill();
   ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink;
-  ctx.fillText('기타', M + g.padX + pillW / 2, py + 26);
-  ctx.font = '500 14px ' + F.sans; ctx.fillStyle = C.muted;
-  ctx.fillText('(신랑님 메이크업', M + g.padX + pillW / 2, py + 50);
-  ctx.fillText('희망 사항·메모 등)', M + g.padX + pillW / 2, py + 72);
+  ctx.fillText('기타', M + g.padX + pillW / 2, py + pillH / 2 + 1);
   ctx.restore();
   const tx = g.cx0;
   const tw = ph ? g.cw - 190 : g.cw;
@@ -2809,10 +2817,14 @@ async function loadPageImages(){
     for(let i = 0; i < list.length; i++) arr.push(await loadImg(list[i].src));
     imgs['o:' + cat] = arr;
   }
-  const hlist = photosOf(HAIR_PHOTO_CAT);
-  const harr = [];
-  for(let i = 0; i < hlist.length; i++) harr.push(await loadImg(hlist[i].src));
-  imgs['h:' + HAIR_PHOTO_CAT] = harr;
+  for(let k = 0; k < HAIR_ORDER.length; k++){
+    const hcat = HAIR[HAIR_ORDER[k]].photoCat;
+    if(!hcat) continue;
+    const hlist = photosOf(hcat);
+    const harr = [];
+    for(let i = 0; i < hlist.length; i++) harr.push(await loadImg(hlist[i].src));
+    imgs['h:' + hcat] = harr;
+  }
   const slist = photosOf(SHOT_PHOTO_CAT);
   const sarr = [];
   for(let i = 0; i < slist.length; i++) sarr.push(await loadImg(slist[i].src));
