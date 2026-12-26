@@ -199,6 +199,15 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
 .ogrid.tux{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .ogrid.tux.prev{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ogrid.shot{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:0}
+.ogrid.shot .ocell{border-radius:9px}
+.sboard-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.sboard-lead{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0;flex:1 1 auto;min-width:0}
+.sboard-top .ocount{font-size:11.5px;padding:3px 9px;margin-left:0}
+.shot-memo{margin-top:11px}
+.shot-msg{margin-top:14px;margin-bottom:0}
+.shot-msg .mpill{line-height:1.45}
+.shot-msg .memo-lines,.shot-msg .ko-in.memo-lines{min-height:132px}
 .ocell{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:0;padding:0;background:#f1e8dc;display:flex;align-items:center;justify-content:center;color:#a9947c;cursor:pointer;min-width:0;width:100%;font:inherit}
 .ocell.empty{border:1.2px dashed #d9cbbb;background:rgba(243,235,226,.5)}
 .ocell.empty:hover{background:#ece2d4}
@@ -328,6 +337,9 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
   .olbl{font-size:12.5px}
   .ocats{grid-template-columns:1fr}
   .ogrid.tux,.ogrid.tux.prev{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ogrid.shot{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ogrid.shot .ocell-x{width:26px;height:26px;font-size:15px}
+  .sboard-lead{font-size:12px}
   .omemo{grid-template-columns:1fr;gap:6px}
   .omemo-lbl{justify-content:flex-start;text-align:left;min-height:36px;padding:7px 12px}
   .ocell-x{width:26px;height:26px;font-size:15px}
@@ -433,11 +445,9 @@ const IC = {
   eye: 'M6 32 C14 21 24 17 32 17 C40 17 50 21 58 32 C50 43 40 47 32 47 C24 47 14 43 6 32 Z M39 32 A7 7 0 1 0 25 32 A7 7 0 1 0 39 32 Z',
   cheek: 'M11 55 L26 38 M24 33 L32 41 M29 36 C29 27 35 18 48 15 C48 27 42 36 32 40 Z',
   lips: 'M8 32 C14 23 24 21 32 28 C40 21 50 23 56 32 C50 42 42 47 32 40 C22 47 14 42 8 32 Z M11 33 C22 37 42 37 53 33',
-  lashes: 'M8 26 C18 42 46 42 56 26 M17 34 L13 45 M26 39 L24 51 M38 39 L40 51 M47 34 L51 45',
   camheart: 'M10 22 H20 L24 14 H40 L44 22 H54 V54 H10 Z M32 47 C26 42 22 38 22 34 C22 30 25 28 28 28 C30 28 31 29 32 31 C33 29 34 28 36 28 C39 28 42 30 42 34 C42 38 38 42 32 47 Z',
   bow: 'M29 32 L10 20 V44 Z M35 32 L54 20 V44 Z M29 28 H35 V36 H29 Z',
   heart: 'M32 54 C18 44 8 35 8 24 C8 16 14 10 21 10 C26 10 30 13 32 17 C34 13 38 10 43 10 C50 10 56 16 56 24 C56 35 46 44 32 54 Z',
-  avoid: 'M49 32 A17 17 0 1 0 15 32 A17 17 0 1 0 49 32 Z M20 20 L44 44',
   arrow: 'M12 18 H52 L32 46 Z',
   plus: 'M32 17 V47 M17 32 H47',
   dressSlim: 'M26 9 L28 17 M38 9 L36 17 M28 17 C26 22 26 27 28 32 C30 38 30 44 28 50 C24 54 20 57 17 61 C25 63.5 39 63.5 47 61 C44 57 40 54 36 50 C34 44 34 38 36 32 C38 27 38 22 36 17 M28 17 C30 21 34 21 36 17 M32 35 V60 M28 50 C30 52.5 34 52.5 36 50',
@@ -456,38 +466,9 @@ function icon(name, cls){
 const LS = 'ws.';
 
 const CH = {
-  want: [
-    ['正面', '정면'],
-    ['ベールショット', '베일 컷'],
-    ['後ろ姿', '뒷모습'],
-    ['見つめ合い', '서로 바라보기'],
-    ['自然な笑顔', '자연스러운 미소'],
-    ['手元・指輪', '손·반지'],
-    ['モノクロ', '흑백'],
-    ['室内・背景活かしたカット', '실내·배경 활용 컷'],
-    ['屋外・自然光', '야외·자연광'],
-    ['並んで歩く', '나란히 걷는 컷'],
-    ['寄り添い・ハグ', '기대기·포옹'],
-    ['全身ショット', '전신 컷']
-  ],
-  avoid: [
-    ['真顔・クールすぎ', '무표정·너무 쿨한 표정'],
-    ['暗い雰囲気', '어두운 분위기'],
-    ['ドアップ', '초근접 샷'],
-    ['ローアングル', '로우 앵글'],
-    ['キス・ハグなどスキンシップ', '키스·허그 등 스킨십'],
-    ['フィルター加工', '필터 가공'],
-    ['歯の見える笑顔', '치아가 보이는 미소']
-  ],
   skin: [
     ['tsuya', '艶感（ツヤ肌）', '윤기 (광택 피부)'],
     ['matte', 'マットめ（セミマット・マット肌）', '매트한 편 (세미매트·매트 피부)'],
-    ['other', 'その他', '기타']
-  ],
-  lashes: [
-    ['long', '長めでナチュラル', '길고 내추럴'],
-    ['volume', 'ボリューム感', '볼륨감'],
-    ['bundle', '束感', '가닥감(결감)'],
     ['other', 'その他', '기타']
   ]
 };
@@ -569,13 +550,16 @@ const EXTRA = [
   ['の', '의 '], ['で', '에서 '], ['に', '에 '], ['を', ' '], ['が', ' '], ['は', ' '],
   ['、', ', '], ['。', '. '], ['と', '하고 '], ['や', '나 '], ['も', '도 '], ['だけ', '만 '], ['まで', '까지 '], ['など', '등 '], ['ように', '도록 '], ['ある', '있는'], ['とても', '매우 '],
   ['二の腕', '팔뚝'], ['デコルテ', '데콜테'], ['シースルー', '시스루'], ['挙式後', '예식 후'], ['挙式', '예식'], ['避けたいです', '피하고 싶어요'], ['避けたい', '피하고 싶어요'], ['避ける', '피해요'], ['持ち込みたいです', '가져가고 싶어요'], ['持ち込む', '가져갈'],
-  ['肌なじみのいい', '피부에 잘 어울리는'], ['肌なじみ', '피부에 잘 어울리는'], ['いい', '좋은'], ['細身', '슬림한'], ['シルエット', '실루엣'], ['オフショルダー', '오프숄더'], ['黒の', '검정 '], ['淡い', '연한'], ['薄い', '연한'], ['濃い', '진한'], ['まつげ', '속눈썹'], ['目尻', '눈꼬리'], ['多めに', '넉넉히'], ['長めに', '길게'], ['少なめに', '적게'], ['控えめに', '은은하게'], ['自然な感じ', '자연스러운 느낌'], ['上品に', '우아하게'],
-  ['にしたいです', '로 하고 싶어요'], ['にしたい', '로 하고 싶어요'], ['ナチュラルで', '내추럴하게'], ['でお願いします', '로 부탁드려요'], ['をお願いします', '을 부탁드려요'], ['がいいです', '가 좋아요'], ['が好きです', '을 좋아해요']
+  ['肌なじみのいい', '피부에 잘 어울리는'], ['肌なじみ', '피부에 잘 어울리는'], ['いい', '좋은'], ['細身', '슬림한'], ['シルエット', '실루엣'], ['オフショルダー', '오프숄더'], ['黒の', '검정 '], ['淡い', '연한'], ['薄い', '연한'], ['濃い', '진한'], ['目尻', '눈꼬리'], ['多めに', '넉넉히'], ['長めに', '길게'], ['少なめに', '적게'], ['控えめに', '은은하게'], ['自然な感じ', '자연스러운 느낌'], ['上品に', '우아하게'],
+  ['にしたいです', '로 하고 싶어요'], ['にしたい', '로 하고 싶어요'], ['ナチュラルで', '내추럴하게'], ['でお願いします', '로 부탁드려요'], ['をお願いします', '을 부탁드려요'], ['がいいです', '가 좋아요'], ['が好きです', '을 좋아해요'],
+  ['緊張しやすいので', '긴장을 잘 하는 편이라'], ['緊張しやすい', '긴장을 잘 하는 편'], ['緊張', '긴장'],
+  ['リラックスできる雰囲気で', '편안한 분위기로'], ['リラックスできる', '편안한'], ['リラックス', '편안한'],
+  ['お願いしたいです', '부탁드려요'], ['お願いしたい', '부탁드려요'],
+  ['自然な笑顔で', '자연스러운 미소로'], ['楽しみながら', '즐기면서'], ['楽しく', '즐겁게'], ['安心できる', '안심할 수 있는'], ['優しく', '다정하게'], ['明るく', '밝게'], ['笑顔で', '미소로'], ['撮ってもらいたいです', '촬영해 주셨으면 해요'], ['撮ってほしいです', '촬영해 주셨으면 해요']
 ];
 
 const T = Object.create(null);
-CH.want.concat(CH.avoid).forEach(function(p){ T[p[0]] = p[1]; });
-CH.skin.concat(CH.lashes).forEach(function(p){ T[p[1]] = p[2]; });
+CH.skin.forEach(function(p){ T[p[1]] = p[2]; });
 
 const GLOSS_KEYS = [];
 Object.keys(T).forEach(function(k){ GLOSS_KEYS.push([k, T[k]]); });
@@ -636,14 +620,14 @@ const SECS = [
   },
   {
     key: 'shot', icons: ['cam', 'camheart'],
-    jp: { title: '撮影カットについて', en: 'SHOT PLAN', lead: '撮りたいカットや避けたいカットなど、ご希望を下記よりお選びください。',
+    jp: { title: '撮影カットについて', en: 'SHOT PLAN', lead: '撮りたいカットのサンプル写真や小道具など、ご希望をお選びください。',
           recDesc: 'スタジオとザデイにおまかせで、全体のバランスをご提案してほしいです。',
-          kodDesc: '撮りたいカットや避けたいカット、小物などの希望があります。',
+          kodDesc: '撮りたいカットのサンプル写真や小物などの希望があります。',
           dMain: 'ご希望の撮影カット詳細', dNote: '（「こだわりたい！」を選んだ方のみご記入ください）' },
-    kr: { title: '촬영 컷에 대하여', lead: '찍고 싶은 컷과 피하고 싶은 컷 등 희망 사항을 아래에서 선택해 주세요.',
+    kr: { title: '촬영 컷에 대하여', lead: '원하시는 촬영 샘플 사진과 소품 등 희망 사항을 선택해 주세요.',
           recTitle: '추천!', recDesc: '스튜디오와 더데이에 맡기고 전체 밸런스를 제안받고 싶어요.',
           recShort: '(스튜디오와 더데이에 맡김)',
-          kodTitle: '직접 정하고 싶어요!', kodDesc: '찍고 싶은 컷과 피하고 싶은 컷, 소품 희망이 있어요.',
+          kodTitle: '직접 정하고 싶어요!', kodDesc: '찍고 싶은 컷 샘플 사진이나 소품 희망이 있어요.',
           dMain: '희망 촬영 컷 상세', dNote: '("직접 정하고 싶어요!"를 선택한 분만 기재)' }
   }
 ];
@@ -742,8 +726,14 @@ function idbGet(key){ return idbReq('readonly', function(st){ return st.get(key)
 function idbPut(key, val){ return idbReq('readwrite', function(st){ return st.put(val, key); }).then(function(r){ return r !== null && r !== false; }); }
 function idbDel(key){ return idbReq('readwrite', function(st){ return st.delete(key); }).then(function(r){ return r !== null && r !== false; }); }
 const HAIR_PHOTO_CAT = 'hair.bride';
-function photoCapOf(id){ return id === HAIR_PHOTO_CAT ? HAIR.bride.cap : OCAP; }
-function photoCatIds(){ return OUTFIT.map(function(c){ return c.id; }).concat([HAIR_PHOTO_CAT]); }
+const SHOT_PHOTO_CAT = 'shot.must';
+const SHOT_CAP = 10;
+function photoCapOf(id){
+  if(id === HAIR_PHOTO_CAT) return HAIR.bride.cap;
+  if(id === SHOT_PHOTO_CAT) return SHOT_CAP;
+  return OCAP;
+}
+function photoCatIds(){ return OUTFIT.map(function(c){ return c.id; }).concat([HAIR_PHOTO_CAT, SHOT_PHOTO_CAT]); }
 function loadOutfitPhotos(){
   return idbOpen().then(function(db){
     const cats = photoCatIds();
@@ -928,7 +918,9 @@ function editorSection(sec){
     + '<div class="dzone' + (cur === 'rec' ? ' is-rec' : '') + '" data-dzone="' + sec.key + '">'
     + '<div class="recnote"><b>「おすすめ！」でお願いします。</b><span>詳しいご希望は「こだわりたい！」を選ぶとご記入いただけます。</span></div>'
     + '<div class="reveal"><div class="reveal-in"><div class="reveal-pad">' + editorDetail(sec.key) + '</div></div></div>'
-    + '</div></div></article>';
+    + '</div>'
+    + (sec.key === 'shot' ? editorShotMessage() : '')
+    + '</div></article>';
 }
 
 function editorDetail(key){
@@ -955,8 +947,9 @@ function outfitCell(catId, i, ph){
 }
 function outfitGrid(catId, cls){
   const list = photosOf(catId);
+  const cap = photoCapOf(catId);
   let h = '<div class="ogrid' + (cls ? ' ' + cls : '') + '">';
-  for(let i = 0; i < OCAP; i++) h += outfitCell(catId, i, list[i]);
+  for(let i = 0; i < cap; i++) h += outfitCell(catId, i, list[i]);
   return h + '</div>';
 }
 function editorOutfitDetail(){
@@ -1021,20 +1014,17 @@ function editorHairCard(kind){
 }
 function editorMakeupDetail(){
   const skin = getArr('makeup.skin');
-  const lash = getArr('makeup.lashes');
   const skinOpts = CH.skin.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return checkItem('makeup.skin', o[0], o[1], skin.indexOf(o[0]) >= 0); }).join('');
-  const lashOpts = CH.lashes.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return checkItem('makeup.lashes', o[0], o[1], lash.indexOf(o[0]) >= 0); }).join('');
   return '<div class="mcard">'
     + '<div class="mrow"><span class="mpill">' + icon('sparkle') + '<span>肌の質感</span></span><div class="mcontent"><div class="checks">' + skinOpts + otherItem('makeup.skin', 'makeup.skin.other', 'その他') + '</div></div></div>'
     + textRow('eye', 'アイメイク', 'ご希望の色味・イメージ', 'makeup.eye', '例：やわらかいブラウン系')
     + textRow('cheek', 'チーク', 'ご希望の色味・イメージ', 'makeup.cheek', '例：淡いピンク・コーラル系')
     + textRow('lips', 'リップ', 'ご希望の色味・イメージ', 'makeup.lip', '例：肌なじみのいいローズ系')
-    + '<div class="mrow"><span class="mpill">' + icon('lashes') + '<span>まつげ</span></span><div class="mcontent"><div class="checks">' + lashOpts + otherItem('makeup.lashes', 'makeup.lashes.other', 'その他') + '</div></div></div>'
     + '</div>'
     + editorHairCard('bride')
     + editorHairCard('groom')
     + '<div class="memo-card"><span class="mpill"><span>その他<small>(新郎様のメイクのご要望やメモ等)</small></span></span>'
-    + '<textarea class="memo-lines" data-field="makeup.memo" rows="3" placeholder="例：涙袋は自然に、まつげは目尻を長めに">' + esc(getStr('makeup.memo')) + '</textarea>'
+    + '<textarea class="memo-lines" data-field="makeup.memo" rows="3" placeholder="例：涙袋は自然に、全体的にやわらかい印象に">' + esc(getStr('makeup.memo')) + '</textarea>'
     + slotHTML('makeup.0', { text: '参考写真を<br>添付（任意）' })
     + '</div>';
 }
@@ -1048,14 +1038,19 @@ function chipsHTML(field, list){
 }
 
 function editorShotDetail(){
-  return '<div class="scard"><span class="mpill">' + icon('heart') + '<span>撮りたいカット<small>必須カット</small></span></span>'
-    + '<div class="sbody">' + chipsHTML('shot.want', CH.want)
-    + '<input class="uinput" type="text" data-field="shot.want.memo" placeholder="例：自然な笑顔のカットを多めに" value="' + esc(getStr('shot.want.memo')) + '">'
-    + '<div class="slot-row">' + slotHTML('shot.want.0', { text: '参考写真を<br>添付（任意）' }) + slotHTML('shot.want.1', { text: '参考写真を<br>添付（任意）' }) + '</div>'
+  const list = photosOf(SHOT_PHOTO_CAT);
+  return '<div class="scard shot-board"><span class="mpill">' + icon('heart') + '<span>撮りたいカット<small>スタジオサンプル</small></span></span>'
+    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">スタジオサンプル写真からお選びください（最大10枚）</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
+    + outfitGrid(SHOT_PHOTO_CAT, 'shot')
+    + '<input class="uinput shot-memo" type="text" data-field="shot.want.memo" placeholder="例：自然な笑顔のカットを多めに" aria-label="撮りたいカットのメモ" value="' + esc(getStr('shot.want.memo')) + '">'
     + '</div></div>'
-    + '<div class="scard"><span class="mpill">' + icon('avoid') + '<span>避けたいカット</span></span><div class="sbody">' + chipsHTML('shot.avoid', CH.avoid) + '</div></div>'
     + '<div class="scard"><span class="mpill">' + icon('sparkle') + '<span class="mpill-nw">小道具・その他<br>のご希望</span></span><div class="sbody">'
     + '<textarea class="memo-lines single" data-field="shot.props" rows="2" placeholder="例：シャボン玉・リングケース・コンフェッティなど">' + esc(getStr('shot.props')) + '</textarea>'
+    + '</div></div>';
+}
+function editorShotMessage(){
+  return '<div class="scard shot-msg"><span class="mpill">' + icon('camheart') + '<span>カメラマンへの<br>メッセージ</span></span><div class="sbody">'
+    + '<textarea class="memo-lines" data-field="shot.msg" rows="4" placeholder="例：緊張しやすいのでリラックスできる雰囲気でお願いしたいです" aria-label="カメラマンへのメッセージ">' + esc(getStr('shot.msg')) + '</textarea>'
     + '</div></div>';
 }
 
@@ -1119,6 +1114,7 @@ function previewSection(sec){
     h += '<div class="dhead"><i></i><span class="dpill">' + k.dMain + '<small>' + k.dNote + '</small></span><i></i></div>';
     h += '<div class="reveal-pad">' + previewDetail(sec.key) + '</div>';
   }
+  if(sec.key === 'shot') h += previewShotMessage();
   return h + '</div></article>';
 }
 
@@ -1193,9 +1189,8 @@ function previewHairCard(kind){
   return out + '</div></div>';
 }
 function previewMakeupDetail(){
-  const skin = getArr('makeup.skin'), lash = getArr('makeup.lashes');
+  const skin = getArr('makeup.skin');
   const skinChecks = CH.skin.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return pCheck(skin.indexOf(o[0]) >= 0, o[2]); }).join('');
-  const lashChecks = CH.lashes.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return pCheck(lash.indexOf(o[0]) >= 0, o[2]); }).join('');
   const ph = photoOf('makeup.0');
   return '<div class="mcard">'
     + '<div class="mrow"><span class="mpill">' + icon('sparkle') + '<span>피부 질감</span></span><div class="mcontent"><div class="checks">'
@@ -1205,10 +1200,6 @@ function previewMakeupDetail(){
     + pTextRow('eye', '아이 메이크업', '원하는 색감·이미지', 'makeup.eye')
     + pTextRow('cheek', '블러셔', '원하는 색감·이미지', 'makeup.cheek')
     + pTextRow('lips', '립', '원하는 색감·이미지', 'makeup.lip')
-    + '<div class="mrow"><span class="mpill">' + icon('lashes') + '<span>속눈썹</span></span><div class="mcontent"><div class="checks">'
-    + lashChecks
-    + '<span class="other-wrap">' + pCheck(lash.indexOf('other') >= 0, '기타 (') + koIn('makeup.lashes.other', getStr('makeup.lashes.other'), { cls: 'other', label: '기타 속눈썹' }) + '<span>)</span></span>'
-    + '</div></div></div>'
     + '</div>'
     + previewHairCard('bride')
     + previewHairCard('groom')
@@ -1219,21 +1210,19 @@ function previewMakeupDetail(){
 }
 
 function previewShotDetail(){
-  const want = getArr('shot.want'), avoid = getArr('shot.avoid');
-  const wantTags = want.map(function(jp){ return '<span class="chip on static">' + esc(tr(jp)) + '</span>'; }).join('');
-  const avoidTags = avoid.map(function(jp){ return '<span class="chip on static">' + esc(tr(jp)) + '</span>'; }).join('');
-  const phs = [photoOf('shot.want.0'), photoOf('shot.want.1')].filter(Boolean);
-  const photos = phs.length ? '<div class="slot-row">' + phs.map(function(ph){
-    return '<div class="slot has static"><img src="' + ph.src + '" alt="" style="object-position:' + ph.x + '% ' + ph.y + '%"></div>';
-  }).join('') + '</div>' : '';
-  return '<div class="scard"><span class="mpill">' + icon('heart') + '<span>찍고 싶은 컷<small>필수 컷</small></span></span>'
-    + '<div class="sbody">' + (wantTags ? '<div class="chips">' + wantTags + '</div>' : '<div class="none">선택 없음</div>')
-    + koIn('shot.want.memo', getStr('shot.want.memo'), { label: '찍고 싶은 컷 메모' })
-    + photos + '</div></div>'
-    + '<div class="scard"><span class="mpill">' + icon('avoid') + '<span>피하고 싶은 컷</span></span><div class="sbody">'
-    + (avoidTags ? '<div class="chips">' + avoidTags + '</div>' : '<div class="none">선택 없음</div>') + '</div></div>'
+  const list = photosOf(SHOT_PHOTO_CAT);
+  return '<div class="scard shot-board"><span class="mpill">' + icon('heart') + '<span>찍고 싶은 컷<small>스튜디오 샘플</small></span></span>'
+    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 10장)</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
+    + (list.length ? '<div class="ogrid shot">' + previewOutfitPhotos(SHOT_PHOTO_CAT) + '</div>' : '<p class="onone">첨부된 사진 없음</p>')
+    + koIn('shot.want.memo', getStr('shot.want.memo'), { cls: 'shot-memo', ph: '예: 자연스러운 미소가 담긴 컷을 넉넉히', label: '찍고 싶은 컷 메모' })
+    + '</div></div>'
     + '<div class="scard"><span class="mpill">' + icon('sparkle') + '<span>소품·기타 요청</span></span><div class="sbody">'
     + '<textarea class="ko-in memo-lines single" data-ko="shot.props" rows="2" aria-label="소품·기타 요청">' + esc(koOf('shot.props', getStr('shot.props'))) + '</textarea>'
+    + '</div></div>';
+}
+function previewShotMessage(){
+  return '<div class="scard shot-msg"><span class="mpill">' + icon('camheart') + '<span>스튜디오 작가님께<br>전하고 싶은 말</span></span><div class="sbody">'
+    + '<textarea class="ko-in memo-lines" data-ko="shot.msg" rows="4" aria-label="스튜디오 작가님께 전하고 싶은 말" placeholder="예: 긴장을 잘 하는 편이라 편안한 분위기로 부탁드려요">' + esc(koOf('shot.msg', getStr('shot.msg'))) + '</textarea>'
     + '</div></div>';
 }
 
@@ -1364,15 +1353,26 @@ function compressPhoto(file){
     img.src = url;
   });
 }
-function refreshOutfitBoard(){
+function refreshPhotoBoards(){
   if(mode === 'jp'){
-    const host = editorView.querySelector('.dzone[data-dzone="outfit"] .reveal-pad');
-    if(host) host.innerHTML = editorOutfitDetail();
-  } else if(choiceOf('outfit') === 'detail'){
-    const host = previewView.querySelector('.sheet-outfit .reveal-pad');
-    if(host){
-      host.innerHTML = previewOutfitDetail();
-      Array.prototype.forEach.call(host.querySelectorAll('textarea.ko-in'), autoGrow);
+    const oh = editorView.querySelector('.dzone[data-dzone="outfit"] .reveal-pad');
+    if(oh) oh.innerHTML = editorOutfitDetail();
+    const sh = editorView.querySelector('.dzone[data-dzone="shot"] .reveal-pad');
+    if(sh) sh.innerHTML = editorShotDetail();
+  } else {
+    if(choiceOf('outfit') === 'detail'){
+      const host = previewView.querySelector('.sheet-outfit .reveal-pad');
+      if(host){
+        host.innerHTML = previewOutfitDetail();
+        Array.prototype.forEach.call(host.querySelectorAll('textarea.ko-in'), autoGrow);
+      }
+    }
+    if(choiceOf('shot') === 'detail'){
+      const host = previewView.querySelector('.sheet-shot .reveal-pad');
+      if(host){
+        host.innerHTML = previewShotDetail();
+        Array.prototype.forEach.call(host.querySelectorAll('textarea.ko-in'), autoGrow);
+      }
     }
   }
 }
@@ -1380,6 +1380,7 @@ async function handleOutfitFiles(catId, files, replaceIdx){
   const imgs = files.filter(function(f){ return !f.type || f.type.indexOf('image/') === 0; });
   if(!imgs.length){ if(files.length) toast(ot('画像ファイルを選んでください', '이미지 파일을 선택해 주세요')); return; }
   const list = photosOf(catId).slice();
+  const cap = photoCapOf(catId);
   if(replaceIdx !== null && replaceIdx !== undefined){
     if(replaceIdx < 0 || replaceIdx >= list.length) return;
     try{
@@ -1389,13 +1390,13 @@ async function handleOutfitFiles(catId, files, replaceIdx){
       const ok = await saveOutfitCat(catId);
       if(!ok) toast(ot('保存できませんでした。もう一度お試しください。', '저장하지 못했어요. 다시 한번 시도해 주세요.'));
     }catch(e){ toast(ot('写真を読み込めませんでした', '사진을 불러오지 못했어요')); }
-    refreshOutfitBoard();
+    refreshPhotoBoards();
     return;
   }
-  const room = OCAP - list.length;
-  if(room <= 0){ toast(ot('写真は最大6枚までです。', '사진은 최대 6장까지 첨부할 수 있어요.')); return; }
+  const room = cap - list.length;
+  if(room <= 0){ toast(ot('写真は最大' + cap + '枚までです。', '사진은 최대 ' + cap + '장까지 첨부할 수 있어요.')); return; }
   const take = imgs.slice(0, room);
-  if(imgs.length > room) toast(ot('最大6枚まで。' + room + '枚を追加しました。', '최대 6장까지예요. ' + room + '장을 추가했어요.'));
+  if(imgs.length > room) toast(ot('最大' + cap + '枚まで。' + room + '枚を追加しました。', '최대 ' + cap + '장까지예요. ' + room + '장을 추가했어요.'));
   let added = 0;
   for(let i = 0; i < take.length; i++){
     try{ const src = await compressPhoto(take[i]); list.push({ src: src, x: 50, y: 50 }); added++; }catch(e){}
@@ -1407,7 +1408,7 @@ async function handleOutfitFiles(catId, files, replaceIdx){
     OPH[catId] = list.slice(0, list.length - added);
     toast(ot('保存容量がいっぱいです。使わない写真を削除してから追加してください。', '저장 공간이 가득 찼어요. 사용하지 않는 사진을 삭제한 뒤 다시 추가해 주세요.'));
   }
-  refreshOutfitBoard();
+  refreshPhotoBoards();
 }
 function outfitDelete(catId, idx){
   const list = photosOf(catId).slice();
@@ -1415,7 +1416,7 @@ function outfitDelete(catId, idx){
   list.splice(idx, 1);
   OPH[catId] = list;
   saveOutfitCat(catId);
-  refreshOutfitBoard();
+  refreshPhotoBoards();
 }
 function refreshHairSlots(){
   const row = editorView.querySelector('[data-hair-slots]');
@@ -1455,7 +1456,8 @@ function openPhotoViewer(catId, idx){
   const p = list[idx];
   if(!p) return;
   viewer = { cat: catId, idx: idx };
-  const meta = OUTFIT.filter(function(c){ return c.id === catId; })[0];
+  const meta = OUTFIT.filter(function(c){ return c.id === catId; })[0]
+    || (catId === SHOT_PHOTO_CAT ? { jpName: '撮りたいカット', krName: '찍고 싶은 컷' } : null);
   pvImg.src = p.src;
   pvImg.style.objectPosition = ((p.x === undefined || p.x === null) ? 50 : p.x) + '% ' + ((p.y === undefined || p.y === null) ? 50 : p.y) + '%';
   pvKicker.textContent = (meta ? (mode === 'kr' ? meta.krName : meta.jpName) : '') + ' · ' + (idx + 1) + ' / ' + list.length;
@@ -2108,19 +2110,15 @@ function makeupGeom(){
 function makeupRowDefs(ctx){
   const g = makeupGeom();
   const cx0 = g.cx0, cw = g.cw;
-  const skin = getArr('makeup.skin'), lash = getArr('makeup.lashes');
+  const skin = getArr('makeup.skin');
   const skinOther = koOf('makeup.skin.other', getStr('makeup.skin.other').trim());
-  const lashOther = koOf('makeup.lashes.other', getStr('makeup.lashes.other').trim());
   const skinItems = CH.skin.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return { label: o[2], on: skin.indexOf(o[0]) >= 0 }; });
   skinItems.push({ label: '기타' + (skinOther ? ' (' + skinOther + ')' : ''), on: skin.indexOf('other') >= 0 });
-  const lashItems = CH.lashes.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return { label: o[2], on: lash.indexOf(o[0]) >= 0 }; });
-  lashItems.push({ label: '기타' + (lashOther ? ' (' + lashOther + ')' : ''), on: lash.indexOf('other') >= 0 });
   const rows = [
     { ic: 'sparkle', label: '피부 질감', type: 'check', items: skinItems },
     { ic: 'eye', label: '아이 메이크업', type: 'text', sub: '원하는 색감·이미지', val: koOf('makeup.eye', getStr('makeup.eye').trim()) },
     { ic: 'cheek', label: '블러셔', type: 'text', sub: '원하는 색감·이미지', val: koOf('makeup.cheek', getStr('makeup.cheek').trim()) },
-    { ic: 'lips', label: '립', type: 'text', sub: '원하는 색감·이미지', val: koOf('makeup.lip', getStr('makeup.lip').trim()) },
-    { ic: 'lashes', label: '속눈썹', type: 'check', items: lashItems }
+    { ic: 'lips', label: '립', type: 'text', sub: '원하는 색감·이미지', val: koOf('makeup.lip', getStr('makeup.lip').trim()) }
   ];
   const CHK = 22, CHK_GAP = 10, ITEM_GAP = 26, LINE_H = 38;
   rows.forEach(function(r){
@@ -2357,81 +2355,173 @@ function drawPill(ctx, x, y, w, h, ic, label, small){
   }
   ctx.restore();
 }
-function drawShotDetail(ctx, y, imgs){
-  const padX = 22, labelW = 196, gapX = 22;
-  const cx0 = M + padX + labelW + gapX;
-  const cwFull = CW - padX * 2 - labelW - gapX;
-  const CH_H = 42, CH_GAP = 8, CH_PAD = 15;
-
-  /* A: want */
-  const want = getArr('shot.want').map(function(jp){ return tr(jp); });
-  const memo = koOf('shot.want.memo', getStr('shot.want.memo').trim());
-  const phList = [];
-  [0, 1].forEach(function(i){
-    const ph = photoOf('shot.want.' + i);
-    if(ph) phList.push({ slot: 'shot.want.' + i, ph: ph });
-  });
-  const phW = 170, phH = 136, phGap = 14;
-  const leftW = phList.length ? cwFull - (phList.length * phW + (phList.length - 1) * phGap) - 22 : cwFull;
-  let wLines = null, wH = 26;
-  if(want.length){
-    wLines = layoutChips(ctx, want, leftW, 20, CH_PAD, 9);
-    wH = wLines.length * CH_H + (wLines.length - 1) * CH_GAP;
-  }
-  let memoLines = [];
-  if(memo){
-    ctx.save(); ctx.font = '500 20px ' + F.sans;
-    memoLines = wrapLines(ctx, memo, leftW).slice(0, 2);
+/* ---- 04 shot detail (v7: studio samples max 10, props, photographer message) ---- */
+const SPDF = { FIRST_Y: 734, CONT_Y: 166, LIMIT: 1466, GX: 18, GY: 14, CH: 284, PADX: 22, LABELW: 196, GAPX: 22, BOARD_H: 88, REC_MSG_Y: 954 };
+const SHOT_MSG_KO = '스튜디오 작가님께 전하고 싶은 말';
+const SHOT_BOARD_LEAD_KO = '스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 10장)';
+function shotMemoKo(){
+  const raw = getStr('shot.want.memo').trim();
+  return String(koOf('shot.want.memo', raw) || '').trim();
+}
+function shotPropsKo(){
+  const raw = getStr('shot.props').trim();
+  return String(koOf('shot.props', raw) || '').trim();
+}
+function shotMsgKo(){
+  const raw = getStr('shot.msg').trim();
+  return String(koOf('shot.msg', raw) || '').trim();
+}
+function shotBoardGeom(){
+  const padX = SPDF.PADX, labelW = SPDF.LABELW, gapX = SPDF.GAPX;
+  return { padX: padX, labelW: labelW, gapX: gapX, cx0: M + padX + labelW + gapX, cw: CW - padX * 2 - labelW - gapX };
+}
+function shotTextCardLayout(ctx, text){
+  const g = shotBoardGeom();
+  let lines = [];
+  if(text){
+    ctx.save(); ctx.font = '500 21px ' + F.sans;
+    lines = wrapLines(ctx, text, g.cw);
     ctx.restore();
   }
-  const leftH = wH + (memoLines.length ? 10 + memoLines.length * 30 : 0);
-  const cardAH = Math.max(leftH, phList.length ? phH : 0) + 42;
-  drawCardBg(ctx, y, cardAH);
-  drawPill(ctx, M + padX, y + 21, labelW, 46, 'heart', '찍고 싶은 컷', '필수 컷');
-  if(wLines) drawChipLines(ctx, wLines, cx0, y + 21, 20, CH_PAD);
-  else {
-    ctx.save(); ctx.font = '500 20px ' + F.sans; ctx.fillStyle = C.muted; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillText('선택 없음', cx0 + 2, y + 21 + 21); ctx.restore();
-  }
-  if(memoLines.length){
-    ctx.save(); ctx.font = '500 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    memoLines.forEach(function(l, i){ ctx.fillText(l, cx0 + 2, y + 21 + wH + 26 + i * 30); });
-    ctx.restore();
-  }
-  phList.forEach(function(item, i){
-    const x = M + CW - padX - (phList.length - i) * phW - (phList.length - 1 - i) * phGap;
-    drawPhotoBox(ctx, imgs[item.slot], x, y + 21, phW, phH, item.ph.x, item.ph.y);
-  });
-  y += cardAH + 13;
-
-  /* B: avoid */
-  const avoid = getArr('shot.avoid').map(function(jp){ return tr(jp); });
-  let aLines = null, aH = 26;
-  if(avoid.length){
-    aLines = layoutChips(ctx, avoid, cwFull, 20, CH_PAD, 9);
-    aH = aLines.length * CH_H + (aLines.length - 1) * CH_GAP;
-  }
-  const cardBH = aH + 42;
-  drawCardBg(ctx, y, cardBH);
-  drawPill(ctx, M + padX, y + 21, labelW, 46, 'avoid', '피하고 싶은 컷', '');
-  if(aLines) drawChipLines(ctx, aLines, cx0, y + 21, 20, CH_PAD);
-  else {
-    ctx.save(); ctx.font = '500 20px ' + F.sans; ctx.fillStyle = C.muted; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillText('선택 없음', cx0 + 2, y + 21 + 21); ctx.restore();
-  }
-  y += cardBH + 13;
-
-  /* C: props */
-  const props = koOf('shot.props', getStr('shot.props').trim());
-  let pLines = [];
-  if(props){ ctx.save(); ctx.font = '500 21px ' + F.sans; pLines = wrapLines(ctx, props, cwFull).slice(0, 3); ctx.restore(); }
-  const cardCH = Math.max(72, 24 + Math.max(1, pLines.length) * 32 + 22);
-  drawCardBg(ctx, y, cardCH);
-  drawPill(ctx, M + padX, y + 21, labelW, 46, 'sparkle', '소품·기타 요청', '');
-  ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = props ? C.ink : C.muted; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  if(props) pLines.forEach(function(l, i){ ctx.fillText(l, cx0 + 2, y + 42 + i * 32); });
-  else ctx.fillText('없음', cx0 + 2, y + 42);
+  return { g: g, lines: lines, h: Math.max(74, 26 + Math.max(1, lines.length) * 32 + 20) };
+}
+function shotMsgLayout(ctx){
+  const text = shotMsgKo();
+  if(!text) return null;
+  ctx.save(); ctx.font = '500 21px ' + F.sans;
+  const lines = wrapLines(ctx, text, CW - 52);
   ctx.restore();
+  return { text: text, lines: lines, h: 20 + 44 + 16 + Math.max(1, lines.length) * 34 + 22 };
+}
+function buildShotOps(){
+  const ops = [];
+  const list = photosOf(SHOT_PHOTO_CAT);
+  ops.push({ t: 'shotHead' });
+  if(list.length){
+    for(let i = 0; i < list.length; i += 3) ops.push({ t: 'shotRow', start: i });
+  } else {
+    ops.push({ t: 'shotEmpty' });
+  }
+  if(shotMemoKo()) ops.push({ t: 'shotMemo' });
+  ops.push({ t: 'shotProps' });
+  if(shotMsgKo()) ops.push({ t: 'shotMsg' });
+  return ops;
+}
+function shotOpHeight(ctx, op){
+  if(op.t === 'shotHead') return SPDF.BOARD_H;
+  if(op.t === 'shotCont') return 58;
+  if(op.t === 'shotRow') return SPDF.CH + SPDF.GY;
+  if(op.t === 'shotEmpty') return 98;
+  if(op.t === 'shotMemo') return shotTextCardLayout(ctx, shotMemoKo()).h + 12;
+  if(op.t === 'shotProps') return shotTextCardLayout(ctx, shotPropsKo()).h + 12;
+  if(op.t === 'shotMsg'){ const L = shotMsgLayout(ctx); return L ? L.h : 0; }
+  return 0;
+}
+function paginateShotOps(ops){
+  const ctx = measureCtx();
+  const pages = [];
+  let i = 0, first = true;
+  while(i < ops.length){
+    let y = first ? SPDF.FIRST_Y : SPDF.CONT_Y;
+    const slice = [];
+    if(!first && ops[i] && ops[i].t === 'shotRow'){
+      slice.push({ t: 'shotCont' });
+      y += shotOpHeight(ctx, { t: 'shotCont' });
+    }
+    while(i < ops.length){
+      const h = shotOpHeight(ctx, ops[i]);
+      if(slice.length && y + h > SPDF.LIMIT) break;
+      slice.push(ops[i]); y += h; i++;
+    }
+    pages.push({ kind: 'shot', cont: !first, ops: slice });
+    first = false;
+  }
+  return pages;
+}
+function drawShotCont(ctx, y){
+  drawPill(ctx, M, y, 224, 46, 'heart', '찍고 싶은 컷', '스튜디오 샘플');
+  return y + 58;
+}
+function drawShotHead(ctx, y){
+  const n = photosOf(SHOT_PHOTO_CAT).length;
+  drawPill(ctx, M, y, 224, 46, 'heart', '찍고 싶은 컷', '스튜디오 샘플');
+  rr(ctx, M + CW - 96, y + 7, 96, 32, 16); ctx.fillStyle = C.pill; ctx.fill();
+  ctx.save(); ctx.font = '600 18px ' + F.sans; ctx.fillStyle = C.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(n + ' / ' + SHOT_CAP, M + CW - 48, y + 24); ctx.restore();
+  ctx.save(); ctx.font = '500 19px ' + F.sans; ctx.fillStyle = C.ink2; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(SHOT_BOARD_LEAD_KO, M + 4, y + 76); ctx.restore();
+  return y + SPDF.BOARD_H;
+}
+function drawShotRow(ctx, start, y, imgs){
+  const list = photosOf(SHOT_PHOTO_CAT);
+  const arr = imgs['s:' + SHOT_PHOTO_CAT] || [];
+  const cw = (CW - SPDF.GX * 2) / 3;
+  for(let k = 0; k < 3; k++){
+    const idx = start + k;
+    if(idx >= list.length) break;
+    const x = M + k * (cw + SPDF.GX);
+    const p = list[idx];
+    drawPhotoBox(ctx, arr[idx], x, y, cw, SPDF.CH, (p.x === undefined || p.x === null) ? 50 : p.x, (p.y === undefined || p.y === null) ? 50 : p.y);
+  }
+  return y + SPDF.CH + SPDF.GY;
+}
+function drawShotEmpty(ctx, y){
+  drawCardBg(ctx, y, 86);
+  ctx.save(); ctx.font = '500 20px ' + F.sans; ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('첨부된 샘플 사진이 없습니다.', M + 24, y + 43); ctx.restore();
+  return y + 98;
+}
+function drawShotTextCard(ctx, y, ic, label, text, emptyText){
+  const L = shotTextCardLayout(ctx, text), g = L.g;
+  drawCardBg(ctx, y, L.h);
+  drawPill(ctx, M + g.padX, y + 14, g.labelW, 46, ic, label, '');
+  ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = text ? C.ink : C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const lines = L.lines.length ? L.lines : [emptyText];
+  lines.forEach(function(ln, i){ ctx.fillText(ln, g.cx0 + 2, y + 40 + i * 32); });
+  ctx.restore();
+  return y + L.h + 12;
+}
+function drawShotMsgCard(ctx, y){
+  const L = shotMsgLayout(ctx);
+  if(!L) return y;
+  drawCardBg(ctx, y, L.h);
+  const px = M + 24, py = y + 18, ph = 44;
+  ctx.save(); ctx.font = '600 20px ' + F.sans;
+  const tw = ctx.measureText(SHOT_MSG_KO).width;
+  ctx.restore();
+  const pw = Math.min(CW - 48, tw + 44 + 24);
+  rr(ctx, px, py, pw, ph, ph / 2); ctx.fillStyle = C.pill; ctx.fill();
+  drawIcon(ctx, 'camheart', px + 26, py + ph / 2, 22, C.icon, 4.0);
+  ctx.save(); ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(SHOT_MSG_KO, px + 44, py + ph / 2 + 1); ctx.restore();
+  const tx = M + 26;
+  ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  L.lines.forEach(function(ln, i){ ctx.fillText(ln, tx, py + ph + 16 + 21 + i * 34); });
+  ctx.restore();
+  return y + L.h;
+}
+function drawShotOps(ctx, ops, y, imgs){
+  ops = ops || [];
+  for(let i = 0; i < ops.length; i++){
+    const op = ops[i];
+    if(op.t === 'shotHead') y = drawShotHead(ctx, y);
+    else if(op.t === 'shotCont') y = drawShotCont(ctx, y);
+    else if(op.t === 'shotRow') y = drawShotRow(ctx, op.start, y, imgs);
+    else if(op.t === 'shotEmpty') y = drawShotEmpty(ctx, y);
+    else if(op.t === 'shotMemo') y = drawShotTextCard(ctx, y, 'heart', '촬영 메모', shotMemoKo(), '');
+    else if(op.t === 'shotProps') y = drawShotTextCard(ctx, y, 'sparkle', '소품·기타 요청', shotPropsKo(), '없음');
+    else if(op.t === 'shotMsg') y = drawShotMsgCard(ctx, y);
+  }
+  return y;
+}
+function buildShotPages(){
+  if(choiceOf('shot') === 'rec'){
+    if(!shotMsgKo()) return [{ kind: 'shot' }];
+    const L = shotMsgLayout(measureCtx());
+    if(SPDF.REC_MSG_Y + L.h <= SPDF.LIMIT) return [{ kind: 'shot', recMsg: true }];
+    return [{ kind: 'shot' }, { kind: 'shot', cont: true, ops: [{ t: 'shotMsg' }] }];
+  }
+  return paginateShotOps(buildShotOps());
 }
 
 /* ---- page dispatch ---- */
@@ -2443,6 +2533,7 @@ function drawPage(ctx, p, imgs, art){
     drawContBase(ctx, k.title, sec.jp.en);
     if(p.kind === 'outfit') drawOutfitOps(ctx, p.ops, OPDF.CONT_Y, imgs);
     else if(p.kind === 'makeup') drawMakeupOps(ctx, p.ops, MPDF.CONT_Y, imgs);
+    else if(p.kind === 'shot') drawShotOps(ctx, p.ops, SPDF.CONT_Y, imgs);
     return;
   }
   let y = drawSecBase(ctx, k, sec.jp.en, art[sec.key]);
@@ -2453,11 +2544,12 @@ function drawPage(ctx, p, imgs, art){
   ctx.restore();
   if(cur === 'rec'){
     drawRecPanel(ctx, y + 58, k);
+    if(p.kind === 'shot' && p.recMsg) drawShotMsgCard(ctx, SPDF.REC_MSG_Y);
   } else {
     y = drawDetailHead(ctx, k.dMain, k.dNote, y + 58) + 22;
     if(p.kind === 'outfit') drawOutfitOps(ctx, p.ops, y, imgs);
     else if(p.kind === 'makeup') drawMakeupOps(ctx, p.ops, y, imgs);
-    else drawShotDetail(ctx, y, imgs);
+    else if(p.kind === 'shot') drawShotOps(ctx, p.ops, y, imgs);
   }
 }
 
@@ -2468,6 +2560,8 @@ function buildPages(){
       paginateOutfitOps(buildOutfitOps()).forEach(function(p){ pages.push(p); });
     } else if(s.key === 'makeup' && choiceOf('makeup') === 'detail'){
       paginateMakeupOps(buildMakeupOps()).forEach(function(p){ pages.push(p); });
+    } else if(s.key === 'shot'){
+      buildShotPages().forEach(function(p){ pages.push(p); });
     } else {
       pages.push({ kind: s.key });
     }
@@ -2489,7 +2583,7 @@ function loadImg(src){
 }
 async function loadPageImages(){
   const imgs = {};
-  const ids = ['makeup.0', 'shot.want.0', 'shot.want.1'];
+  const ids = ['makeup.0'];
   for(let i = 0; i < ids.length; i++){
     const ph = photoOf(ids[i]);
     imgs[ids[i]] = ph ? await loadImg(ph.src) : null;
@@ -2505,6 +2599,10 @@ async function loadPageImages(){
   const harr = [];
   for(let i = 0; i < hlist.length; i++) harr.push(await loadImg(hlist[i].src));
   imgs['h:' + HAIR_PHOTO_CAT] = harr;
+  const slist = photosOf(SHOT_PHOTO_CAT);
+  const sarr = [];
+  for(let i = 0; i < slist.length; i++) sarr.push(await loadImg(slist[i].src));
+  imgs['s:' + SHOT_PHOTO_CAT] = sarr;
   return imgs;
 }
 let artPromise = null;
@@ -2724,7 +2822,7 @@ loadState();
 bindStaticEvents();
 renderEditor();
 setMode('jp', true);
-loadOutfitPhotos().then(function(){ refreshOutfitBoard(); refreshHairSlots(); });
+loadOutfitPhotos().then(function(){ refreshPhotoBoards(); refreshHairSlots(); });
 
 })();
 </script>
