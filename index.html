@@ -199,7 +199,7 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
 .ogrid.tux{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .ogrid.tux.prev{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ogrid.shot{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:0}
+.ogrid.shot{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:0}
 .ogrid.shot .ocell{border-radius:9px}
 .sboard-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .sboard-lead{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0;flex:1 1 auto;min-width:0}
@@ -266,8 +266,8 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .chip.on{background:var(--pill);border-color:#c2ac94;color:var(--ink);font-weight:600}
 .chip.static{cursor:default}
 .chip:active{transform:scale(.97)}
-.slot-row{display:flex;gap:10px;flex-wrap:wrap}
-.slot-row .slot{width:126px;aspect-ratio:4/3.1;min-height:92px;flex-direction:row;gap:6px;font-size:10.5px}
+.slot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot-row .slot{width:auto;min-width:0;aspect-ratio:4/3.1;min-height:92px;flex-direction:row;gap:6px;font-size:10.5px}
 .none{font-size:12.5px;color:var(--muted)}
 
 /* ---------- Korean preview edits ---------- */
@@ -327,7 +327,8 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
   .sub-line .uinput,.sub-line .ko-in{flex:1 1 100%}
   .mrow,.scard,.memo-card,.memo-card.nophoto{grid-template-columns:1fr;gap:9px}
   .memo-card .slot{width:100%;aspect-ratio:16/5.2;min-height:56px;flex-direction:row;gap:8px}
-  .slot-row .slot{width:calc(50% - 5px);flex-direction:column;aspect-ratio:4/3}
+  .slot-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slot-row .slot{width:auto;flex-direction:column;aspect-ratio:4/3}
   .mcard{padding:2px 12px}
   .scard,.memo-card{padding:13px 12px}
   .dpill small{display:block}
@@ -473,10 +474,10 @@ const CH = {
   ]
 };
 
-/* Hair plan (v6): bride + groom hair chips, memo and bride reference photos (max 3). */
+/* Hair plan (v8): bride + groom hair chips, memo and bride reference photos (max 4). */
 const HAIR = {
   bride: {
-    id: 'bride', field: 'hair.bride.style', memoField: 'hair.bride.memo', photoCat: 'hair.bride', cap: 3,
+    id: 'bride', field: 'hair.bride.style', memoField: 'hair.bride.memo', photoCat: 'hair.bride', cap: 4,
     ic: 'bride', jpLabel: '新婦様のヘア', krLabel: '신부님 헤어',
     jpPh: '例：前髪は軽く流したいです、髪飾り持ち込み予定 など',
     chips: [
@@ -727,7 +728,7 @@ function idbPut(key, val){ return idbReq('readwrite', function(st){ return st.pu
 function idbDel(key){ return idbReq('readwrite', function(st){ return st.delete(key); }).then(function(r){ return r !== null && r !== false; }); }
 const HAIR_PHOTO_CAT = 'hair.bride';
 const SHOT_PHOTO_CAT = 'shot.must';
-const SHOT_CAP = 10;
+const SHOT_CAP = 12;
 function photoCapOf(id){
   if(id === HAIR_PHOTO_CAT) return HAIR.bride.cap;
   if(id === SHOT_PHOTO_CAT) return SHOT_CAP;
@@ -1040,7 +1041,7 @@ function chipsHTML(field, list){
 function editorShotDetail(){
   const list = photosOf(SHOT_PHOTO_CAT);
   return '<div class="scard shot-board"><span class="mpill">' + icon('heart') + '<span>撮りたいカット<small>スタジオサンプル</small></span></span>'
-    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">スタジオサンプル写真からお選びください（最大10枚）</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
+    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">スタジオサンプル写真からお選びください（最大12枚）</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
     + outfitGrid(SHOT_PHOTO_CAT, 'shot')
     + '<input class="uinput shot-memo" type="text" data-field="shot.want.memo" placeholder="例：自然な笑顔のカットを多めに" aria-label="撮りたいカットのメモ" value="' + esc(getStr('shot.want.memo')) + '">'
     + '</div></div>'
@@ -1212,7 +1213,7 @@ function previewMakeupDetail(){
 function previewShotDetail(){
   const list = photosOf(SHOT_PHOTO_CAT);
   return '<div class="scard shot-board"><span class="mpill">' + icon('heart') + '<span>찍고 싶은 컷<small>스튜디오 샘플</small></span></span>'
-    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 10장)</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
+    + '<div class="sbody"><div class="sboard-top"><p class="sboard-lead">스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 12장)</p><span class="ocount">' + list.length + ' / ' + SHOT_CAP + '</span></div>'
     + (list.length ? '<div class="ogrid shot">' + previewOutfitPhotos(SHOT_PHOTO_CAT) + '</div>' : '<p class="onone">첨부된 사진 없음</p>')
     + koIn('shot.want.memo', getStr('shot.want.memo'), { cls: 'shot-memo', ph: '예: 자연스러운 미소가 담긴 컷을 넉넉히', label: '찍고 싶은 컷 메모' })
     + '</div></div>'
@@ -1426,10 +1427,11 @@ async function handleHairFiles(files){
   const imgs = files.filter(function(f){ return !f.type || f.type.indexOf('image/') === 0; });
   if(!imgs.length){ if(files.length) toast(ot('画像ファイルを選んでください', '이미지 파일을 선택해 주세요')); return; }
   const list = photosOf(HAIR_PHOTO_CAT).slice();
-  const room = HAIR.bride.cap - list.length;
-  if(room <= 0){ toast(ot('写真は最大3枚までです。', '사진은 최대 3장까지 첨부할 수 있어요.')); return; }
+  const cap = HAIR.bride.cap;
+  const room = cap - list.length;
+  if(room <= 0){ toast(ot('写真は最大' + cap + '枚までです。', '사진은 최대 ' + cap + '장까지 첨부할 수 있어요.')); return; }
   const take = imgs.slice(0, room);
-  if(imgs.length > room) toast(ot('最大3枚まで。' + room + '枚を追加しました。', '최대 3장까지예요. ' + room + '장을 추가했어요.'));
+  if(imgs.length > room) toast(ot('最大' + cap + '枚まで。' + room + '枚を追加しました。', '최대 ' + cap + '장까지예요. ' + room + '장을 추가했어요.'));
   let added = 0;
   for(let i = 0; i < take.length; i++){
     try{ const src = await compressPhoto(take[i]); list.push({ src: src, x: 50, y: 50 }); added++; }catch(e){}
@@ -2355,10 +2357,10 @@ function drawPill(ctx, x, y, w, h, ic, label, small){
   }
   ctx.restore();
 }
-/* ---- 04 shot detail (v7: studio samples max 10, props, photographer message) ---- */
+/* ---- 04 shot detail (v8: studio samples max 12, props, photographer message) ---- */
 const SPDF = { FIRST_Y: 734, CONT_Y: 166, LIMIT: 1466, GX: 18, GY: 14, CH: 284, PADX: 22, LABELW: 196, GAPX: 22, BOARD_H: 88, REC_MSG_Y: 954 };
 const SHOT_MSG_KO = '스튜디오 작가님께 전하고 싶은 말';
-const SHOT_BOARD_LEAD_KO = '스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 10장)';
+const SHOT_BOARD_LEAD_KO = '스튜디오 샘플 사진 중에서 선택·첨부해 주세요 (최대 12장)';
 function shotMemoKo(){
   const raw = getStr('shot.want.memo').trim();
   return String(koOf('shot.want.memo', raw) || '').trim();
