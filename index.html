@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한·일 웨딩촬영 시안서</title>
-<meta name="description" content="韓国で撮影するお客様のための撮影指示書。日本語で入力すると韓国語に自動で翻訳され、スタジオへそのまま送れるPDFになります。">
+<title>iniciowedding 撮影指示書</title>
+<meta name="description" content="iniciowedding 撮影指示書。韓国で撮影するお客様のためのウェディング撮影指示書。日本語で入力すると韓国語に自動で翻訳され、スタジオへそのまま送れるPDFになります。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iniciowedding">
+<meta property="og:title" content="iniciowedding 撮影指示書">
+<meta property="og:description" content="韓国で撮影するお客様のためのウェディング撮影指示書。日本語で入力すると韓国語に自動で翻訳され、スタジオへそのまま送れるPDFになります。">
+<meta property="og:url" content="https://iniciowedding.github.io/wedding-sian/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="iniciowedding 撮影指示書">
+<meta name="twitter:description" content="韓国で撮影するお客様のためのウェディング撮影指示書。日本語で入力すると韓国語に自動で翻訳され、スタジオへそのまま送れるPDFになります。">
 <meta name="theme-color" content="#faf7f2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3ebe2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='32' font-family='serif' font-weight='700' fill='%2347372b'%3E%E3%82%B7%3C/text%3E%3C/svg%3E">
 <style>
@@ -61,6 +71,11 @@ a{color:inherit}
 .pdf-btn .ic{width:16px;height:16px;--sw:5}
 .reset-btn{flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .helper{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;flex:1 1 auto;min-width:0}
+.tb-brand{margin:0;display:flex;align-items:center;justify-content:center;min-height:20px;line-height:1.15;color:var(--ink);white-space:nowrap}
+.tb-brand-jp{display:inline-flex;align-items:baseline;gap:7px}
+.tb-brand-en{font-family:var(--font-disp);font-weight:500;font-size:clamp(15px,2.2vw,18px);letter-spacing:.075em;line-height:1}
+.tb-brand-main{font-family:var(--font-serif);font-weight:700;font-size:clamp(13px,1.9vw,15px);letter-spacing:.13em;line-height:1.2}
+.tb-brand-kr{font-family:var(--font-serif);font-weight:700;font-size:clamp(13.5px,1.9vw,15.5px);letter-spacing:.07em;line-height:1.2}
 body[data-mode="jp"] .kr-only{display:none !important}
 body[data-mode="kr"] .jp-only{display:none !important}
 
@@ -80,7 +95,9 @@ body[data-mode="kr"] .jp-only{display:none !important}
 /* ---------- 01 cover ---------- */
 .sheet-in.cover{text-align:center}
 .cover-art{height:clamp(196px,32vw,330px);margin-bottom:8px}
-.cover-title{font-family:var(--font-serif);font-weight:700;font-size:clamp(31px,5.6vw,46px);letter-spacing:.09em;margin:6px 0 0;color:var(--ink);line-height:1.3}
+.cover-brand{font-family:var(--font-disp);font-weight:500;font-size:clamp(14px,2.4vw,19px);letter-spacing:.26em;text-indent:.26em;color:var(--muted);margin:6px 0 0;line-height:1.1}
+.cover-title{font-family:var(--font-serif);font-weight:700;font-size:clamp(31px,5.6vw,46px);letter-spacing:.09em;margin:8px 0 0;color:var(--ink);line-height:1.3}
+.cover-title-kr{font-size:clamp(24px,4.4vw,40px);letter-spacing:.06em;word-break:keep-all}
 .cover-rule{width:112px;height:1.5px;background:var(--muted);opacity:.7;margin:16px auto clamp(26px,4.6vw,44px);border:0}
 .cover-fields{display:flex;flex-direction:column;gap:clamp(16px,3.4vw,30px);max-width:640px;margin:0 auto}
 .cf-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:14px}
@@ -280,6 +297,7 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
 <body data-mode="jp">
 <header class="topbar" id="topbar">
   <div class="tb-in">
+    <p class="tb-brand"><span class="jp-only tb-brand-jp"><span class="tb-brand-en">iniciowedding</span> <span class="tb-brand-main">撮影指示書</span></span><span class="kr-only tb-brand-kr">이니시오 웨딩 촬영 시안서</span></p>
     <div class="tb-row">
       <div class="seg" role="tablist" aria-label="表示切替">
         <button type="button" class="segbtn on" id="modeJp" role="tab" aria-selected="true">日本語で入力</button>
@@ -680,6 +698,7 @@ function editorCover(){
   return sheetOpen('cover')
     + '<div class="sheet-in cover">'
     + '<img class="cover-art" src="' + ART.couple + '" alt="">'
+    + '<p class="cover-brand">iniciowedding</p>'
     + '<h1 class="cover-title">撮影指示書</h1>'
     + '<div class="cover-rule"></div>'
     + '<div class="cover-fields">'
@@ -824,7 +843,8 @@ function previewCover(){
   return sheetOpen('cover')
     + '<div class="sheet-in cover">'
     + '<img class="cover-art" src="' + ART.couple + '" alt="">'
-    + '<h1 class="cover-title">촬영 시안서</h1><div class="cover-rule"></div>'
+    + '<p class="cover-brand">iniciowedding</p>'
+    + '<h1 class="cover-title cover-title-kr">이니시오 웨딩 촬영 시안서</h1><div class="cover-rule"></div>'
     + '<div class="cover-fields">'
     + '<div class="cf-row"><span class="pill-label">' + icon('cal') + '<span>촬영일</span></span><div class="cf-box"><div class="cf-static">' + (dateKo ? esc(dateKo) : '') + '</div></div></div>'
     + '<div class="cf-row"><span class="pill-label">' + icon('cam') + '<span>촬영 스튜디오</span></span><div class="cf-box">' + koIn('cover.studio', getStr('cover.studio').trim(), { cls: 'cf', label: '촬영 스튜디오' }) + '</div></div>'
@@ -1368,10 +1388,8 @@ function drawCoverRow(ctx, r, y){
 function drawCover(ctx, art){
   drawPaper(ctx); drawLeaves(ctx); drawFrame(ctx);
   drawArt(ctx, art, 132, 430, 372);
-  ctx.save();
-  ctx.font = '700 94px ' + F.serif; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.fillText('촬영 시안서', PW / 2, 678);
-  ctx.restore();
+  spacedText(ctx, 'iniciowedding', PW / 2, 594, 8, 'center', F.disp, 500, 30, C.muted);
+  spacedText(ctx, '이니시오 웨딩 촬영 시안서', PW / 2, 678, 5.5, 'center', F.serif, 700, 70, C.ink);
   ctx.fillStyle = C.rule; ctx.fillRect(PW / 2 - 95, 742, 190, 2.6);
   const rows = [
     { ic: 'cal', label: '촬영일', val: fmtDateKo(getStr('cover.date')) },
@@ -1794,7 +1812,7 @@ function utf16Hex(s){
   for(let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0');
   return '<' + h + '>';
 }
-function buildPDF(jpegs, W, H, title){
+function buildPDF(jpegs, W, H, title, subject){
   const enc = function(s){
     const a = new Uint8Array(s.length);
     for(let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 0xFF;
@@ -1831,7 +1849,8 @@ function buildPDF(jpegs, W, H, title){
     push(jpg); pushS('\nendstream\n'); endObj();
   }
   startObj(infoNum);
-  pushS('<< /Title ' + utf16Hex(title || 'Wedding Shoot Plan') + ' /Creator ' + utf16Hex('이니시오 웨딩코리아') + ' /Producer (Inicio Wedding Korea Wedding Shoot Plan) >>\n');
+  const pdfTitle = title || '이니시오 웨딩 촬영 시안서';
+  pushS('<< /Title ' + utf16Hex(pdfTitle) + ' /Subject ' + utf16Hex(subject || pdfTitle) + ' /Creator ' + utf16Hex('이니시오 웨딩코리아') + ' /Producer (iniciowedding Wedding Shoot Plan) >>\n');
   endObj();
   const xrefPos = len;
   let xref = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
@@ -1887,9 +1906,9 @@ async function generatePDF(){
     }
     showProgress('PDFをまとめています…', pages.length, pages.length);
     await tick();
-    const pdfBlob = buildPDF(jpegs, PW, PH, '웨딩촬영 시안서');
+    const pdfBlob = buildPDF(jpegs, PW, PH, '이니시오 웨딩 촬영 시안서', '이니시오 웨딩 촬영 시안서');
     hideProgress();
-    deliverFile(pdfBlob, '웨딩촬영_시안서_' + dateStamp() + '.pdf');
+    deliverFile(pdfBlob, 'iniciowedding_촬영시안서_' + dateStamp() + '.pdf');
     toast(mode === 'kr' ? 'PDF를 만들었어요' : 'PDFを作成しました');
   } catch(err){
     hideProgress();
