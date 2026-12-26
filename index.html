@@ -180,6 +180,45 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .slot-hint{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;color:#fff;background:rgba(71,55,43,.55);padding:3px 4px;pointer-events:none}
 .slot.static{cursor:default}
 
+/* ---------- 02 outfit photo boards (v5) ---------- */
+.oboard{display:flex;flex-direction:column;gap:14px}
+.oblock{border:1.3px solid #e2d7c9;border-radius:16px;background:var(--card);padding:14px 14px 13px;min-width:0}
+.oblock-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.oblock-ic{width:34px;height:34px;color:var(--icon);--sw:2.4;flex:0 0 auto}
+.oblock-title{font-family:var(--font-serif);font-weight:700;font-size:clamp(17px,2.4vw,20px);letter-spacing:.03em;margin:0;line-height:1.3;min-width:0}
+.oblock-note{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;flex:0 0 auto}
+.oboard-lead{font-size:12px;color:var(--muted);line-height:1.55;margin:0 2px 0}
+.ocats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ocat{border:1px solid #e6dbcd;border-radius:12px;background:var(--paper);padding:9px 9px 9px;min-width:0}
+.ocat-head{display:flex;align-items:center;gap:5px;min-width:0}
+.ocat-ic{width:22px;height:22px;color:var(--icon);--sw:2.3;flex:0 0 auto}
+.ocat-name{font-size:12.5px;font-weight:700;line-height:1.25;min-width:0;letter-spacing:.01em}
+.ocat-sub{font-size:10px;color:var(--muted);line-height:1.3;margin:2px 0 0;padding-left:27px;min-height:13px}
+.ocount{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--pill);border-radius:999px;padding:2px 7px;flex:0 0 auto;margin-left:auto;white-space:nowrap;line-height:1.4}
+.ocount-lg{font-size:12px;padding:3px 11px}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.ogrid.tux{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ogrid.tux.prev{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ocell{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:0;padding:0;background:#f1e8dc;display:flex;align-items:center;justify-content:center;color:#a9947c;cursor:pointer;min-width:0;width:100%;font:inherit}
+.ocell.empty{border:1.2px dashed #d9cbbb;background:rgba(243,235,226,.5)}
+.ocell.empty:hover{background:#ece2d4}
+.ocell.empty:active{transform:scale(.97)}
+.ocell-plus{width:42%;height:42%;max-width:22px;max-height:22px;--sw:4.2;opacity:.8}
+.ocell.has{cursor:zoom-in;background:#e9dfd2}
+.ocell.has.static{cursor:default}
+.ocell.has img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.ocell-x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(71,55,43,.82);color:#fff;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.ocell-x:hover{background:rgba(71,55,43,1)}
+.omemo{display:grid;grid-template-columns:158px minmax(0,1fr);gap:12px;align-items:stretch;margin-top:12px}
+.omemo-lbl{display:flex;align-items:center;justify-content:center;background:var(--pill);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4;text-align:center;min-height:44px;color:var(--ink)}
+.omemo .memo-lines{min-height:66px;line-height:30px;background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #c3b19b 29px, #c3b19b 30px)}
+.omemo .ko-in.memo-lines{line-height:30px;background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #c3b19b 29px, #c3b19b 30px)}
+.onone{font-size:11px;color:var(--muted);margin:8px 0 0;padding:10px 0;text-align:center;border:1px dashed #e0d4c5;border-radius:8px}
+.pv-img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:12px;background:var(--pill);margin:8px 0 14px}
+.pv-kicker{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.pv-actions{justify-content:space-between}
+.pv-actions .btn-primary{min-width:120px}
+
 /* ---------- 03 makeup ---------- */
 .mcard{border:1.3px solid #e2d7c9;border-radius:14px;background:var(--card);padding:2px 16px}
 .mrow{display:grid;grid-template-columns:148px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #efe7dc}
@@ -286,6 +325,11 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
   .uinput::placeholder,.ko-in::placeholder{font-size:12px}
   .oic{width:17px;height:17px}
   .olbl{font-size:12.5px}
+  .ocats{grid-template-columns:1fr}
+  .ogrid.tux,.ogrid.tux.prev{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .omemo{grid-template-columns:1fr;gap:6px}
+  .omemo-lbl{justify-content:flex-start;text-align:left;min-height:36px;padding:7px 12px}
+  .ocell-x{width:26px;height:26px;font-size:15px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -345,6 +389,18 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
   </div>
 </div>
 
+<div class="modal" id="photoModal" hidden>
+  <div class="modal-backdrop" data-close="photo"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pvKicker">
+    <div class="pv-kicker" id="pvKicker"></div>
+    <img class="pv-img" id="pvImg" src="" alt="">
+    <div class="modal-actions pv-actions">
+      <button type="button" class="btn-primary" id="pvReplace">差し替える</button>
+      <button type="button" class="btn-ghost" id="pvClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <div class="progress" id="progress" hidden role="status" aria-live="polite">
   <div class="prog-card">
     <div class="spinner" aria-hidden="true"></div>
@@ -381,7 +437,11 @@ const IC = {
   bow: 'M29 32 L10 20 V44 Z M35 32 L54 20 V44 Z M29 28 H35 V36 H29 Z',
   heart: 'M32 54 C18 44 8 35 8 24 C8 16 14 10 21 10 C26 10 30 13 32 17 C34 13 38 10 43 10 C50 10 56 16 56 24 C56 35 46 44 32 54 Z',
   avoid: 'M49 32 A17 17 0 1 0 15 32 A17 17 0 1 0 49 32 Z M20 20 L44 44',
-  arrow: 'M12 18 H52 L32 46 Z'
+  arrow: 'M12 18 H52 L32 46 Z',
+  plus: 'M32 17 V47 M17 32 H47',
+  dressSlim: 'M26 9 L28 17 M38 9 L36 17 M28 17 C26 22 26 27 28 32 C30 38 30 44 28 50 C24 54 20 57 17 61 C25 63.5 39 63.5 47 61 C44 57 40 54 36 50 C34 44 34 38 36 32 C38 27 38 22 36 17 M28 17 C30 21 34 21 36 17 M32 35 V60 M28 50 C30 52.5 34 52.5 36 50',
+  dressColor: 'M25 10 L27 18 M39 10 L37 18 M27 18 C25 23 25 28 27 33 H37 C39 28 39 23 37 18 M27 18 C29 22 35 22 37 18 M27 33 C20 44 12 54 9 60 C22 63 42 63 55 60 C52 54 44 44 37 33 M27 34 C29 37 35 37 37 34 M52 6 C53 11 54 12 59 13 C54 14 53 15 52 20 C51 15 50 14 45 13 C50 12 51 11 52 6 Z',
+  tux: 'M22 12 L32 21 L42 12 L51 16 L55 29 L49 32 L47 27 L47 57 H17 V27 L15 32 L9 29 L13 16 Z M22 12 L26.5 26 L32 35 L37.5 26 L42 12 M32 35 V57 M29 18 L24 15.5 V20.5 Z M35 18 L40 15.5 V20.5 Z M29 17 H35 V19 H29 Z M20 46 H26 M38 46 H44'
 };
 
 function icon(name, cls){
@@ -444,7 +504,7 @@ const EXTRA = [
   ['全身', '전신'], ['半身', '반신'], ['横顔', '옆모습'], ['後ろ姿', '뒷모습'], ['後ろから', '뒤에서'], ['正面', '정면'],
   ['手元', '손'], ['足元', '발끝'], ['アップ', '클로즈업'], ['ツーショット', '투샷'], ['カット', '컷'],
   ['ポーズ', '포즈'], ['写真', '사진'], ['撮影', '촬영'], ['衣装', '의상'], ['洋装', '웨스턴'], ['和装', '기모노'], ['着物', '기모노'],
-  ['ドレス', '드레스'], ['ロングドレス', '롱 드레스'], ['Aライン', 'A라인'], ['プリンセスライン', '프린세스 라인'], ['マーメイドライン', '머메이드 라인'], ['スレンダーライン', '슬림 라인'], ['ボールガウン', '볼가운'], ['ミニ丈', '미니 길이'],
+  ['ドレス', '드레스'], ['ロングドレス', '롱 드레스'], ['カラードレス', '컬러 드레스'], ['カラー', '컬러'], ['Aライン', 'A라인'], ['プリンセスライン', '프린세스 라인'], ['マーメイドライン', '머메이드 라인'], ['マーメイド', '머메이드'], ['スレンダー', '슬렌더'], ['スレンダーライン', '슬림 라인'], ['ボールガウン', '볼가운'], ['ミニ丈', '미니 길이'], ['シルク素材で', '실크 소재로'], ['シルク素材', '실크 소재'], ['シルク', '실크'], ['素材で', '소재로'], ['素材', '소재'], ['サテン', '새틴'], ['チュール', '튤'], ['オーガンジー', '오간자'], ['レース', '레이스'], ['刺繍', '자수'], ['ボリューム', '볼륨'], ['フリル', '프릴'], ['袖', '소매'], ['Vネック', 'V넥'], ['パール', '펄'], ['花柄', '꽃무늬'], ['着たいです', '입고 싶어요'], ['着たい', '입고 싶어요'], ['着ます', '입어요'], ['着る', '입는'], ['細身のシルエット', '슬림한 실루엣'], ['希望です', '희망이에요'], ['シンプルな', '심플한'], ['上品な', '우아한'], ['清楚な', '단아한'], ['清楚', '단아한'],
   ['白無垢', '시로무쿠'], ['色打掛', '이로우치카케'], ['引き振袖', '히키후리소데'], ['振袖', '후리소데'], ['留袖', '토메소데'], ['訪問着', '방문 기모노'], ['韓服', '한복'], ['袴', '하카마'],
   ['ヘアメイク', '헤어 메이크업'], ['ヘアスタイル', '헤어스타일'], ['ヘア', '헤어'], ['メイク', '메이크업'], ['前髪', '앞머리'], ['髪型', '헤어스타일'], ['髪', '머리'],
   ['アイメイク', '아이 메이크업'], ['アイシャドウ', '아이섀도'], ['チーク', '블러셔'], ['リップ', '립'],
@@ -595,6 +655,88 @@ function photoOf(slotId){
   return { slot: slotId, src: src, x: pos.x, y: pos.y };
 }
 
+/* ---- outfit 4×6 photo boards (v5): IndexedDB primary, localStorage fallback ---- */
+const OUTFIT = [
+  { id: 'outfit.dress.volume', block: 'dress', ic: 'dress', jpName: 'ホワイト・ボリューム', jpSub: '（プリンセスラインなど）', krName: '화이트 · 볼륨', krSub: '(프린세스 라인 등)' },
+  { id: 'outfit.dress.slim', block: 'dress', ic: 'dressSlim', jpName: 'ホワイト・スリム', jpSub: '（マーメイド・スレンダーなど）', krName: '화이트 · 슬림', krSub: '(머메이드 · 슬렌더 등)' },
+  { id: 'outfit.dress.color', block: 'dress', ic: 'dressColor', jpName: 'カラー', jpSub: '（お好きなカラー）', krName: '컬러 드레스', krSub: '(좋아하는 컬러)' },
+  { id: 'outfit.tux', block: 'tux', ic: 'tux', jpName: 'タキシード', jpSub: '', krName: '턱시도', krSub: '' }
+];
+const OCAP = 6;
+const OPH = Object.create(null);
+function photosOf(catId){ const a = OPH[catId]; return Array.isArray(a) ? a : []; }
+const IDB_NAME = 'ws.sian.outfit.v5', IDB_STORE = 'photos';
+let idbPromise = null;
+function idbOpen(){
+  if(idbPromise) return idbPromise;
+  idbPromise = new Promise(function(resolve){
+    try{
+      if(!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function(){ try{ const db = req.result; if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); }catch(e){} };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ resolve(null); };
+      req.onblocked = function(){ resolve(null); };
+    }catch(e){ resolve(null); }
+  });
+  return idbPromise;
+}
+function idbReq(mode, fn){
+  return idbOpen().then(function(db){
+    if(!db) return null;
+    return new Promise(function(resolve){
+      try{
+        const tx = db.transaction(IDB_STORE, mode);
+        const st = tx.objectStore(IDB_STORE);
+        const r = fn(st);
+        tx.oncomplete = function(){ resolve(r && r.result !== undefined ? r.result : true); };
+        tx.onerror = function(){ resolve(null); };
+        tx.onabort = function(){ resolve(null); };
+      }catch(e){ resolve(null); }
+    });
+  });
+}
+function idbGet(key){ return idbReq('readonly', function(st){ return st.get(key); }); }
+function idbPut(key, val){ return idbReq('readwrite', function(st){ return st.put(val, key); }).then(function(r){ return r !== null && r !== false; }); }
+function idbDel(key){ return idbReq('readwrite', function(st){ return st.delete(key); }).then(function(r){ return r !== null && r !== false; }); }
+function loadOutfitPhotos(){
+  return idbOpen().then(function(db){
+    if(!db){
+      OUTFIT.forEach(function(c){
+        const raw = lsGet('o.' + c.id);
+        if(raw){ try{ const a = JSON.parse(raw); if(Array.isArray(a)) OPH[c.id] = a.slice(0, OCAP); }catch(e){} }
+      });
+      return false;
+    }
+    return OUTFIT.reduce(function(chain, c){
+      return chain.then(function(){
+        return idbGet(c.id).then(function(v){
+          if(Array.isArray(v)){ OPH[c.id] = v.slice(0, OCAP); return; }
+          const raw = lsGet('o.' + c.id);
+          if(!raw) return;
+          try{
+            const a = JSON.parse(raw);
+            if(Array.isArray(a)){
+              OPH[c.id] = a.slice(0, OCAP);
+              return idbPut(c.id, OPH[c.id]).then(function(ok){ if(ok) lsDel('o.' + c.id); });
+            }
+          }catch(e){}
+        });
+      });
+    }, Promise.resolve()).then(function(){ return true; });
+  }).catch(function(){ return false; });
+}
+function saveOutfitCat(catId){
+  const list = photosOf(catId);
+  return idbOpen().then(function(db){
+    if(!db) return lsSet('o.' + catId, JSON.stringify(list));
+    return idbPut(catId, list).then(function(ok){
+      if(ok){ lsDel('o.' + catId); return true; }
+      return lsSet('o.' + catId, JSON.stringify(list));
+    });
+  }).catch(function(){ return lsSet('o.' + catId, JSON.stringify(list)); });
+}
+
 /* =====================================================================
    UTILS
    ===================================================================== */
@@ -622,6 +764,11 @@ const progText = $('progText');
 const progBar = $('progBar');
 const toastEl = $('toast');
 const fileInput = $('fileInput');
+const photoModal = $('photoModal');
+const pvImg = $('pvImg');
+const pvKicker = $('pvKicker');
+const pvReplace = $('pvReplace');
+const pvClose = $('pvClose');
 
 function esc(s){
   return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
@@ -750,21 +897,46 @@ function oField(field, ic, label, ph){
     + '<input class="uinput" id="' + id + '" type="text" data-field="' + field + '" placeholder="' + ph + '" value="' + esc(getStr(field)) + '"></div>';
 }
 
-function editorOutfitDetail(){
-  let h = '<div class="ocards">';
-  for(let i = 1; i <= 3; i++){
-    const pre = 'outfit.' + i;
-    h += '<div class="ocard">'
-      + '<div class="o-left"><span class="o-no">' + i + '着目</span>' + icon('dress', 'o-dress') + '</div>'
-      + '<div class="o-mid">'
-      + oField(pre + '.dress', 'dress', 'ドレス', '例：Aラインのロングドレス')
-      + oField(pre + '.hair', 'hanger', 'ヘアスタイル', '例：やわらかいウェーブのハーフアップ')
-      + oField(pre + '.tux', 'bow', 'タキシード', '例：黒のタキシード、細身シルエット')
-      + '</div>'
-      + slotHTML(pre, { text: '参考写真を<br>添付（任意）' })
-      + '</div>';
+function outfitCell(catId, i, ph){
+  if(ph){
+    const px = (ph.x === undefined || ph.x === null) ? 50 : ph.x;
+    const py = (ph.y === undefined || ph.y === null) ? 50 : ph.y;
+    return '<div class="ocell has" role="button" tabindex="0" data-cat="' + catId + '" data-idx="' + i + '" aria-label="写真を拡大">'
+      + '<img src="' + ph.src + '" alt="" draggable="false" style="object-position:' + px + '% ' + py + '%">'
+      + '<button type="button" class="ocell-x" data-oact="del" data-cat="' + catId + '" data-idx="' + i + '" aria-label="写真を削除">×</button></div>';
   }
+  return '<button type="button" class="ocell empty" data-oact="add" data-cat="' + catId + '" aria-label="写真を追加">' + icon('plus', 'ocell-plus') + '</button>';
+}
+function outfitGrid(catId, cls){
+  const list = photosOf(catId);
+  let h = '<div class="ogrid' + (cls ? ' ' + cls : '') + '">';
+  for(let i = 0; i < OCAP; i++) h += outfitCell(catId, i, list[i]);
   return h + '</div>';
+}
+function editorOutfitDetail(){
+  let h = '<div class="oboard">';
+  h += '<p class="oboard-lead">ご希望の衣装の写真を添付してください。各カテゴリー最大6枚、まとめて選択できます。</p>';
+  h += '<section class="oblock">'
+    + '<div class="oblock-head">' + icon('dress', 'oblock-ic') + '<h3 class="oblock-title">新婦様（ドレス）</h3><span class="oblock-note">各最大6枚</span></div>'
+    + '<div class="ocats">';
+  OUTFIT.filter(function(c){ return c.block === 'dress'; }).forEach(function(c){
+    const list = photosOf(c.id);
+    h += '<div class="ocat"><div class="ocat-head">' + icon(c.ic, 'ocat-ic') + '<span class="ocat-name">' + c.jpName + '</span><span class="ocount">' + list.length + ' / ' + OCAP + '</span></div>'
+      + '<p class="ocat-sub">' + c.jpSub + '</p>' + outfitGrid(c.id) + '</div>';
+  });
+  h += '</div>'
+    + '<div class="omemo"><label class="omemo-lbl" for="o-dress-memo">ご希望のデザイン・<br>カラーなど</label>'
+    + '<textarea class="memo-lines single" id="o-dress-memo" data-field="outfit.dress.memo" rows="2" placeholder="例：シンプルなシルク素材、淡いピンク など">' + esc(getStr('outfit.dress.memo')) + '</textarea></div>'
+    + '</section>';
+  const tl = photosOf('outfit.tux');
+  h += '<section class="oblock">'
+    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">新郎様（タキシード）</h3><span class="ocount ocount-lg">' + tl.length + ' / ' + OCAP + '</span></div>'
+    + outfitGrid('outfit.tux', 'tux')
+    + '<div class="omemo"><label class="omemo-lbl" for="o-tux-memo">ご希望のデザイン・<br>カラーなど</label>'
+    + '<textarea class="memo-lines single" id="o-tux-memo" data-field="outfit.tux.memo" rows="2" placeholder="例：黒のタキシード、細身のシルエット など">' + esc(getStr('outfit.tux.memo')) + '</textarea></div>'
+    + '</section>';
+  h += '</div>';
+  return h;
 }
 
 function checkItem(field, val, label, on){
@@ -891,22 +1063,38 @@ function koRow(ic, label, field, jpField){
   return '<div class="ofield">' + icon(ic, 'oic') + '<span class="olbl">' + label + '</span>'
     + koIn(field, getStr(jpField || field), { label: label }) + '</div>';
 }
+function previewOutfitPhotos(catId){
+  return photosOf(catId).map(function(p){
+    const px = (p.x === undefined || p.x === null) ? 50 : p.x;
+    const py = (p.y === undefined || p.y === null) ? 50 : p.y;
+    return '<div class="ocell has static"><img src="' + p.src + '" alt="" draggable="false" style="object-position:' + px + '% ' + py + '%"></div>';
+  }).join('');
+}
 function previewOutfitDetail(){
-  let h = '<div class="ocards">';
-  for(let i = 1; i <= 3; i++){
-    const pre = 'outfit.' + i;
-    const ph = photoOf(pre);
-    h += '<div class="ocard' + (ph ? '' : ' nophoto') + '">'
-      + '<div class="o-left"><span class="o-no">' + i + '번째 의상</span>' + icon('dress', 'o-dress') + '</div>'
-      + '<div class="o-mid">'
-      + koRow('dress', '드레스', pre + '.dress')
-      + koRow('hanger', '헤어스타일', pre + '.hair')
-      + koRow('bow', '턱시도', pre + '.tux')
-      + '</div>'
-      + (ph ? '<div class="slot has static"><img src="' + ph.src + '" alt="" style="object-position:' + ph.x + '% ' + ph.y + '%"></div>' : '')
+  let h = '<div class="oboard">';
+  h += '<section class="oblock">'
+    + '<div class="oblock-head">' + icon('dress', 'oblock-ic') + '<h3 class="oblock-title">신부님 (드레스)</h3></div>'
+    + '<div class="ocats">';
+  OUTFIT.filter(function(c){ return c.block === 'dress'; }).forEach(function(c){
+    const list = photosOf(c.id);
+    h += '<div class="ocat"><div class="ocat-head">' + icon(c.ic, 'ocat-ic') + '<span class="ocat-name">' + c.krName + '</span><span class="ocount">' + list.length + ' / ' + OCAP + '</span></div>'
+      + '<p class="ocat-sub">' + c.krSub + '</p>'
+      + (list.length ? '<div class="ogrid">' + previewOutfitPhotos(c.id) + '</div>' : '<p class="onone">첨부된 사진 없음</p>')
       + '</div>';
-  }
-  return h + '</div>';
+  });
+  h += '</div>'
+    + '<div class="omemo"><span class="omemo-lbl">희망 디자인 ·<br>컬러 등</span>'
+    + '<textarea class="ko-in memo-lines single" data-ko="outfit.dress.memo" rows="2" aria-label="희망 디자인 · 컬러 등" placeholder="예: 심플한 실크 소재, 연한 핑크 등">' + esc(koOf('outfit.dress.memo', getStr('outfit.dress.memo'))) + '</textarea></div>'
+    + '</section>';
+  const tl = photosOf('outfit.tux');
+  h += '<section class="oblock">'
+    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">신랑님 (턱시도)</h3><span class="ocount ocount-lg">' + tl.length + ' / ' + OCAP + '</span></div>'
+    + (tl.length ? '<div class="ogrid tux prev">' + previewOutfitPhotos('outfit.tux') + '</div>' : '<p class="onone">첨부된 사진 없음</p>')
+    + '<div class="omemo"><span class="omemo-lbl">희망 디자인 ·<br>컬러 등</span>'
+    + '<textarea class="ko-in memo-lines single" data-ko="outfit.tux.memo" rows="2" aria-label="희망 디자인 · 컬러 등" placeholder="예: 검정 턱시도, 슬림한 실루엣 등">' + esc(koOf('outfit.tux.memo', getStr('outfit.tux.memo'))) + '</textarea></div>'
+    + '</section>';
+  h += '</div>';
+  return h;
 }
 
 function pCheck(on, label){
@@ -1025,10 +1213,121 @@ function refreshSlot(slotId){
 
 /* ---- photo picker & compression ---- */
 let pendingSlot = null;
+let pendingOutfit = null;
+let viewer = null;
 function openPicker(slotId){
   pendingSlot = slotId;
+  pendingOutfit = null;
   try{ fileInput.value = ''; }catch(e){}
+  try{ fileInput.multiple = false; }catch(e){}
   fileInput.click();
+}
+function ot(jp, kr){ return mode === 'kr' ? kr : jp; }
+function openOutfitPicker(catId, replaceIdx){
+  pendingSlot = null;
+  pendingOutfit = { cat: catId, replace: (replaceIdx === undefined || replaceIdx === null) ? null : replaceIdx };
+  try{ fileInput.value = ''; }catch(e){}
+  try{ fileInput.multiple = pendingOutfit.replace === null; }catch(e){}
+  fileInput.click();
+}
+function compressPhoto(file){
+  return new Promise(function(resolve, reject){
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){
+      try{
+        URL.revokeObjectURL(url);
+        const w0 = img.naturalWidth || img.width;
+        const h0 = img.naturalHeight || img.height;
+        if(!w0 || !h0){ reject(new Error('empty')); return; }
+        const MAXEDGE = 680;
+        const s = Math.min(1, MAXEDGE / Math.max(w0, h0));
+        const cv = document.createElement('canvas');
+        const ctx = cv.getContext('2d');
+        cv.width = Math.max(1, Math.round(w0 * s));
+        cv.height = Math.max(1, Math.round(h0 * s));
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        let q = 0.68;
+        let dataUrl = cv.toDataURL('image/jpeg', q);
+        let guard = 0;
+        while(dataUrl.length > 160000 && q > 0.5 && guard < 4){
+          q = Math.round((q - 0.05) * 100) / 100; guard++;
+          dataUrl = cv.toDataURL('image/jpeg', q);
+        }
+        resolve(dataUrl);
+      }catch(err){ reject(err); }
+    };
+    img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+function refreshOutfitBoard(){
+  if(mode === 'jp'){
+    const host = editorView.querySelector('.dzone[data-dzone="outfit"] .reveal-pad');
+    if(host) host.innerHTML = editorOutfitDetail();
+  } else if(choiceOf('outfit') === 'detail'){
+    const host = previewView.querySelector('.sheet-outfit .reveal-pad');
+    if(host){
+      host.innerHTML = previewOutfitDetail();
+      Array.prototype.forEach.call(host.querySelectorAll('textarea.ko-in'), autoGrow);
+    }
+  }
+}
+async function handleOutfitFiles(catId, files, replaceIdx){
+  const imgs = files.filter(function(f){ return !f.type || f.type.indexOf('image/') === 0; });
+  if(!imgs.length){ if(files.length) toast(ot('画像ファイルを選んでください', '이미지 파일을 선택해 주세요')); return; }
+  const list = photosOf(catId).slice();
+  if(replaceIdx !== null && replaceIdx !== undefined){
+    if(replaceIdx < 0 || replaceIdx >= list.length) return;
+    try{
+      const src = await compressPhoto(imgs[0]);
+      list[replaceIdx] = { src: src, x: 50, y: 50 };
+      OPH[catId] = list;
+      const ok = await saveOutfitCat(catId);
+      if(!ok) toast(ot('保存できませんでした。もう一度お試しください。', '저장하지 못했어요. 다시 한번 시도해 주세요.'));
+    }catch(e){ toast(ot('写真を読み込めませんでした', '사진을 불러오지 못했어요')); }
+    refreshOutfitBoard();
+    return;
+  }
+  const room = OCAP - list.length;
+  if(room <= 0){ toast(ot('写真は最大6枚までです。', '사진은 최대 6장까지 첨부할 수 있어요.')); return; }
+  const take = imgs.slice(0, room);
+  if(imgs.length > room) toast(ot('最大6枚まで。' + room + '枚を追加しました。', '최대 6장까지예요. ' + room + '장을 추가했어요.'));
+  let added = 0;
+  for(let i = 0; i < take.length; i++){
+    try{ const src = await compressPhoto(take[i]); list.push({ src: src, x: 50, y: 50 }); added++; }catch(e){}
+  }
+  if(!added){ toast(ot('写真を読み込めませんでした', '사진을 불러오지 못했어요')); return; }
+  OPH[catId] = list;
+  const ok = await saveOutfitCat(catId);
+  if(!ok){
+    OPH[catId] = list.slice(0, list.length - added);
+    toast(ot('保存容量がいっぱいです。使わない写真を削除してから追加してください。', '저장 공간이 가득 찼어요. 사용하지 않는 사진을 삭제한 뒤 다시 추가해 주세요.'));
+  }
+  refreshOutfitBoard();
+}
+function outfitDelete(catId, idx){
+  const list = photosOf(catId).slice();
+  if(idx < 0 || idx >= list.length) return;
+  list.splice(idx, 1);
+  OPH[catId] = list;
+  saveOutfitCat(catId);
+  refreshOutfitBoard();
+}
+function openPhotoViewer(catId, idx){
+  const list = photosOf(catId);
+  const p = list[idx];
+  if(!p) return;
+  viewer = { cat: catId, idx: idx };
+  const meta = OUTFIT.filter(function(c){ return c.id === catId; })[0];
+  pvImg.src = p.src;
+  pvImg.style.objectPosition = ((p.x === undefined || p.x === null) ? 50 : p.x) + '% ' + ((p.y === undefined || p.y === null) ? 50 : p.y) + '%';
+  pvKicker.textContent = (meta ? (mode === 'kr' ? meta.krName : meta.jpName) : '') + ' · ' + (idx + 1) + ' / ' + list.length;
+  pvReplace.textContent = ot('差し替える', '이 사진 바꾸기');
+  pvClose.textContent = ot('閉じる', '닫기');
+  photoModal.hidden = false;
 }
 function compressImage(file){
   return new Promise(function(resolve, reject){
@@ -1064,7 +1363,16 @@ function compressImage(file){
   });
 }
 fileInput.addEventListener('change', function(){
-  const file = fileInput.files && fileInput.files[0];
+  const files = fileInput.files ? Array.prototype.slice.call(fileInput.files) : [];
+  if(pendingOutfit){
+    const po = pendingOutfit;
+    pendingOutfit = null;
+    try{ fileInput.value = ''; }catch(e){}
+    try{ fileInput.multiple = false; }catch(e){}
+    if(files.length) handleOutfitFiles(po.cat, files, po.replace);
+    return;
+  }
+  const file = files[0];
   const slotId = pendingSlot;
   pendingSlot = null;
   try{ fileInput.value = ''; }catch(e){}
@@ -1129,6 +1437,17 @@ editorView.addEventListener('click', function(e){
   if(act){ const s = act.closest('.slot'); if(s) removePhoto(s.dataset.slot); return; }
   const slot = e.target.closest('.slot.empty');
   if(slot){ openPicker(slot.dataset.slot); return; }
+  const oDel = e.target.closest('[data-oact="del"]');
+  if(oDel){ outfitDelete(oDel.dataset.cat, +oDel.dataset.idx); return; }
+  const oAdd = e.target.closest('.ocell.empty[data-oact="add"]');
+  if(oAdd){ openOutfitPicker(oAdd.dataset.cat, null); return; }
+  const oCell = e.target.closest('.ocell.has[data-cat]');
+  if(oCell){ openPhotoViewer(oCell.dataset.cat, +oCell.dataset.idx); return; }
+});
+editorView.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const cell = e.target.closest ? e.target.closest('.ocell.has[data-cat]') : null;
+  if(cell && !(e.target.closest('button'))){ e.preventDefault(); openPhotoViewer(cell.dataset.cat, +cell.dataset.idx); }
 });
 editorView.addEventListener('change', function(e){
   const cb = e.target.closest('input[type=checkbox][data-check]');
@@ -1473,46 +1792,165 @@ function drawRecPanel(ctx, y){
   ctx.restore();
 }
 
-/* ---- 02 outfit detail ---- */
-function drawOutfitDetail(ctx, y, imgs){
-  const cardH = 186, gap = 16;
-  const labels = ['드레스', '헤어스타일', '턱시도'];
-  const icons = ['dress', 'hanger', 'bow'];
-  const keys = ['dress', 'hair', 'tux'];
-  for(let i = 1; i <= 3; i++){
-    const ph = photoOf('outfit.' + i);
-    rr(ctx, M, y, CW, cardH, 16); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.border; ctx.lineWidth = 1.6; ctx.stroke();
-    const noTxt = i + '번째 의상';
-    ctx.save(); ctx.font = '600 20px ' + F.sans; const tw = ctx.measureText(noTxt).width; ctx.restore();
-    const pw = tw + 34;
-    rr(ctx, M + 20, y + 18, pw, 40, 20); ctx.fillStyle = C.pill; ctx.fill();
-    ctx.save(); ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(noTxt, M + 20 + pw / 2, y + 39); ctx.restore();
-    drawIcon(ctx, 'dress', M + 74, y + 116, 82, C.icon, 1.9);
-    ctx.fillStyle = C.line; ctx.fillRect(M + 152, y + 16, 1.5, cardH - 32);
-    const fx = M + 178;
-    const photoW = 178;
-    const midEnd = ph ? M + CW - 24 - photoW - 26 : M + CW - 26;
-    for(let r = 0; r < 3; r++){
-      const rowY = y + 40 + r * 50;
-      drawIcon(ctx, icons[r], fx + 14, rowY, 26, C.icon, 3.4);
-      ctx.save(); ctx.font = '600 21px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(labels[r], fx + 34, rowY + 1);
-      const labW = ctx.measureText(labels[r]).width;
-      ctx.restore();
-      const lineX = fx + 34 + labW + 18;
-      const lineY = rowY + 20;
-      ctx.save(); ctx.strokeStyle = '#b29c84'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(lineX, lineY); ctx.lineTo(midEnd, lineY); ctx.stroke(); ctx.restore();
-      const val = koOf('outfit.' + i + '.' + keys[r], getStr('outfit.' + i + '.' + keys[r]).trim());
-      if(val){
-        ctx.save(); ctx.font = '500 22px ' + F.serif; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-        ctx.fillText(fitText(ctx, val, midEnd - lineX - 12), lineX + 6, lineY - 7); ctx.restore();
-      }
-    }
-    if(ph) drawPhotoBox(ctx, imgs['outfit.' + i], M + CW - 24 - photoW, y + 18, photoW, cardH - 36, ph.x, ph.y);
-    y += cardH + gap;
+/* ---- 02 outfit detail (v5 photo boards, paginated) ---- */
+const OPDF = { GX: 16, GY: 12, CH: 284, FIRST_Y: 734, CONT_Y: 166, LIMIT: 1466 };
+function outfitMemo(key){
+  const raw = getStr(key).trim();
+  if(!raw) return '';
+  const v = (key === 'outfit.dress.memo') ? koOf('outfit.dress.memo', raw) : koOf('outfit.tux.memo', raw);
+  return String(v || '').trim();
+}
+function buildOutfitOps(){
+  const ops = [];
+  const dressCats = OUTFIT.filter(function(c){ return c.block === 'dress'; });
+  let hasDress = !!outfitMemo('outfit.dress.memo');
+  dressCats.forEach(function(c){ if(photosOf(c.id).length) hasDress = true; });
+  if(hasDress){
+    ops.push({ t: 'block', block: 'dress' });
+    dressCats.forEach(function(c){
+      const list = photosOf(c.id);
+      if(!list.length) return;
+      ops.push({ t: 'cat', cat: c.id, n: list.length });
+      for(let i = 0; i < list.length; i += 3) ops.push({ t: 'row', cat: c.id, start: i });
+    });
+    if(outfitMemo('outfit.dress.memo')) ops.push({ t: 'memo', key: 'outfit.dress.memo' });
   }
+  const tuxList = photosOf('outfit.tux');
+  const hasTux = tuxList.length > 0 || !!outfitMemo('outfit.tux.memo');
+  if(hasTux){
+    ops.push({ t: 'block', block: 'tux' });
+    for(let i = 0; i < tuxList.length; i += 3) ops.push({ t: 'row', cat: 'outfit.tux', start: i });
+    if(outfitMemo('outfit.tux.memo')) ops.push({ t: 'memo', key: 'outfit.tux.memo' });
+  }
+  if(!ops.length) ops.push({ t: 'empty' });
+  return ops;
+}
+const O_MEMO_LABEL = '희망 디자인 · 컬러 등';
+function outfitMemoGeom(ctx){
+  ctx.save(); ctx.font = '600 20px ' + F.sans;
+  const pw = ctx.measureText(O_MEMO_LABEL).width + 44;
+  ctx.restore();
+  return { pw: pw, tx: M + pw + 16, tw: CW - pw - 16 };
+}
+function outfitOpHeight(ctx, op){
+  if(op.t === 'block') return 68;
+  if(op.t === 'cat') return 44;
+  if(op.t === 'row') return OPDF.CH + OPDF.GY;
+  if(op.t === 'empty') return 64;
+  if(op.t === 'memo'){
+    const g = outfitMemoGeom(ctx);
+    ctx.save(); ctx.font = '500 21px ' + F.sans;
+    const lines = wrapLines(ctx, outfitMemo(op.key), g.tw);
+    ctx.restore();
+    return Math.max(56, lines.length * 32 + 14) + 18;
+  }
+  return 0;
+}
+function drawOutfitBlock(ctx, block, y){
+  const label = block === 'dress' ? '신부님 (드레스)' : '신랑님 (턱시도)';
+  ctx.save(); ctx.font = '700 25px ' + F.sans; const tw = ctx.measureText(label).width; ctx.restore();
+  const pw = tw + 54 + 24;
+  rr(ctx, M, y, pw, 52, 26); ctx.fillStyle = C.pill; ctx.fill();
+  drawIcon(ctx, block === 'dress' ? 'dress' : 'tux', M + 34, y + 26, 28, C.icon, 2.4);
+  ctx.save(); ctx.font = '700 25px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(label, M + 56, y + 27); ctx.restore();
+  ctx.fillStyle = C.line; ctx.fillRect(M + pw + 18, y + 26, Math.max(0, CW - pw - 18), 1.6);
+  return y + 68;
+}
+function drawOutfitCatLabel(ctx, catId, n, y){
+  const c = OUTFIT.filter(function(o){ return o.id === catId; })[0];
+  if(!c) return y + 44;
+  ctx.save(); ctx.font = '600 20px ' + F.sans; const tw = ctx.measureText(c.krName).width; ctx.restore();
+  const pw = tw + 36 + 30;
+  rr(ctx, M, y + 2, pw, 34, 17); ctx.fillStyle = C.pill; ctx.fill();
+  drawIcon(ctx, c.ic, M + 22, y + 19, 20, C.icon, 3.2);
+  ctx.save(); ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(c.krName, M + 37, y + 20); ctx.restore();
+  ctx.save(); ctx.font = '500 17px ' + F.sans; ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(c.krSub, M + pw + 12, y + 20); ctx.restore();
+  ctx.save(); ctx.font = '600 17px ' + F.sans; ctx.fillStyle = C.accent; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.fillText(n + '장', M + CW, y + 20); ctx.restore();
+  return y + 44;
+}
+function drawOutfitRow(ctx, catId, start, y, imgs){
+  const list = photosOf(catId);
+  const im = imgs['o:' + catId] || [];
+  const cw = (CW - OPDF.GX * 2) / 3;
+  for(let k = 0; k < 3; k++){
+    const idx = start + k;
+    if(idx >= list.length) break;
+    const x = M + k * (cw + OPDF.GX);
+    const p = list[idx];
+    drawPhotoBox(ctx, im[idx], x, y, cw, OPDF.CH, (p.x === undefined || p.x === null) ? 50 : p.x, (p.y === undefined || p.y === null) ? 50 : p.y);
+  }
+  return y + OPDF.CH + OPDF.GY;
+}
+function drawOutfitMemo(ctx, key, y){
+  const g = outfitMemoGeom(ctx);
+  const txt = outfitMemo(key);
+  rr(ctx, M, y, g.pw, 46, 23); ctx.fillStyle = C.pill; ctx.fill();
+  ctx.save(); ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(O_MEMO_LABEL, M + g.pw / 2, y + 24); ctx.restore();
+  ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const lines = wrapLines(ctx, txt, g.tw);
+  for(let i = 0; i < lines.length; i++) ctx.fillText(lines[i], g.tx + 4, y + 30 + i * 32);
+  ctx.restore();
+  const ly = y + 30 + Math.max(0, lines.length - 1) * 32 + 14;
+  ctx.save(); ctx.strokeStyle = '#c3b19b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(g.tx, ly); ctx.lineTo(g.tx + g.tw, ly); ctx.stroke(); ctx.restore();
+  return y + Math.max(56, lines.length * 32 + 14) + 18;
+}
+function drawOutfitEmpty(ctx, y){
+  ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('첨부된 사진·메모가 없습니다.', M + 4, y + 30); ctx.restore();
+  return y + 64;
+}
+function drawOutfitOps(ctx, ops, y, imgs){
+  ops = ops || [];
+  for(let i = 0; i < ops.length; i++){
+    const op = ops[i];
+    if(op.t === 'block') y = drawOutfitBlock(ctx, op.block, y);
+    else if(op.t === 'cat') y = drawOutfitCatLabel(ctx, op.cat, op.n, y);
+    else if(op.t === 'row') y = drawOutfitRow(ctx, op.cat, op.start, y, imgs);
+    else if(op.t === 'memo') y = drawOutfitMemo(ctx, op.key, y);
+    else if(op.t === 'empty') y = drawOutfitEmpty(ctx, y);
+  }
+  return y;
+}
+let _measureCtx = null;
+function measureCtx(){
+  if(!_measureCtx){
+    const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
+    _measureCtx = cv.getContext('2d');
+  }
+  return _measureCtx;
+}
+function paginateOutfitOps(ops){
+  const ctx = measureCtx();
+  const pages = [];
+  let i = 0, first = true;
+  while(i < ops.length){
+    let y = first ? OPDF.FIRST_Y : OPDF.CONT_Y;
+    const slice = [];
+    while(i < ops.length){
+      const h = outfitOpHeight(ctx, ops[i]);
+      if(slice.length && y + h > OPDF.LIMIT) break;
+      slice.push(ops[i]); y += h; i++;
+    }
+    pages.push({ kind: 'outfit', cont: !first, ops: slice });
+    first = false;
+  }
+  return pages;
+}
+function drawContBase(ctx, title, en){
+  drawPaper(ctx); drawLeaves(ctx); drawFrame(ctx);
+  ctx.save(); ctx.font = '700 30px ' + F.serif; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const tw = ctx.measureText(title).width;
+  ctx.fillText(title, PW / 2, 136); ctx.restore();
+  ctx.fillStyle = C.line;
+  ctx.fillRect(M + 46, 122, Math.max(0, PW / 2 - tw / 2 - 22 - (M + 46)), 1.5);
+  ctx.fillRect(PW / 2 + tw / 2 + 22, 122, Math.max(0, PW - M - 46 - (PW / 2 + tw / 2 + 22)), 1.5);
+  return OPDF.CONT_Y;
 }
 
 /* ---- 03 makeup detail ---- */
@@ -1744,6 +2182,11 @@ function drawPage(ctx, p, imgs, art){
   if(p.kind === 'cover'){ drawCover(ctx, art.couple); return; }
   const sec = SECS.filter(function(s){ return s.key === p.kind; })[0];
   const k = sec.kr;
+  if(p.cont){
+    drawContBase(ctx, k.title, sec.jp.en);
+    drawOutfitOps(ctx, p.ops, OPDF.CONT_Y, imgs);
+    return;
+  }
   let y = drawSecBase(ctx, k, sec.jp.en, art[sec.key]);
   const cur = choiceOf(p.kind);
   y = drawChoices(ctx, cur, k, sec.icons, y);
@@ -1754,14 +2197,21 @@ function drawPage(ctx, p, imgs, art){
     drawRecPanel(ctx, y + 58);
   } else {
     y = drawDetailHead(ctx, k.dMain, k.dNote, y + 58) + 22;
-    if(p.kind === 'outfit') drawOutfitDetail(ctx, y, imgs);
+    if(p.kind === 'outfit') drawOutfitOps(ctx, p.ops, y, imgs);
     else if(p.kind === 'makeup') drawMakeupDetail(ctx, y, imgs);
     else drawShotDetail(ctx, y, imgs);
   }
 }
 
 function buildPages(){
-  const pages = [{ kind: 'cover' }].concat(SECS.map(function(s){ return { kind: s.key }; }));
+  const pages = [{ kind: 'cover' }];
+  SECS.forEach(function(s){
+    if(s.key === 'outfit' && choiceOf('outfit') === 'detail'){
+      paginateOutfitOps(buildOutfitOps()).forEach(function(p){ pages.push(p); });
+    } else {
+      pages.push({ kind: s.key });
+    }
+  });
   pages.forEach(function(p, i){ p.no = i + 1; p.total = pages.length; });
   return pages;
 }
@@ -1779,10 +2229,17 @@ function loadImg(src){
 }
 async function loadPageImages(){
   const imgs = {};
-  const ids = ['outfit.1', 'outfit.2', 'outfit.3', 'makeup.0', 'shot.want.0', 'shot.want.1'];
+  const ids = ['makeup.0', 'shot.want.0', 'shot.want.1'];
   for(let i = 0; i < ids.length; i++){
     const ph = photoOf(ids[i]);
     imgs[ids[i]] = ph ? await loadImg(ph.src) : null;
+  }
+  for(let c = 0; c < OUTFIT.length; c++){
+    const cat = OUTFIT[c].id;
+    const list = photosOf(cat);
+    const arr = [];
+    for(let i = 0; i < list.length; i++) arr.push(await loadImg(list[i].src));
+    imgs['o:' + cat] = arr;
   }
   return imgs;
 }
@@ -1871,7 +2328,7 @@ function dateStamp(){
   const t = new Date();
   return '' + t.getFullYear() + pad2(t.getMonth() + 1) + pad2(t.getDate());
 }
-function deliverFile(blob, name){
+function deliverFile(blob, name, pageCount){
   if(lastFileUrl){ try{ URL.revokeObjectURL(lastFileUrl); }catch(e){} }
   lastFileUrl = URL.createObjectURL(blob);
   fmSave.href = lastFileUrl;
@@ -1880,7 +2337,8 @@ function deliverFile(blob, name){
   fmSave.textContent = mode === 'kr' ? '저장하기' : '保存する';
   fmClose.textContent = mode === 'kr' ? '닫기' : '閉じる';
   const mb = (blob.size / 1024 / 1024).toFixed(1);
-  fmInfo.textContent = name + ' · ' + mb + ' MB · ' + (mode === 'kr' ? '4페이지' : '4ページ');
+  const pc = pageCount || 4;
+  fmInfo.textContent = name + ' · ' + mb + ' MB · ' + pc + (mode === 'kr' ? '페이지' : 'ページ');
   fileModal.hidden = false;
   try{ fmSave.click(); }catch(e){}
 }
@@ -1908,7 +2366,7 @@ async function generatePDF(){
     await tick();
     const pdfBlob = buildPDF(jpegs, PW, PH, '이니시오 웨딩 촬영 시안서', '이니시오 웨딩 촬영 시안서');
     hideProgress();
-    deliverFile(pdfBlob, 'iniciowedding_촬영시안서_' + dateStamp() + '.pdf');
+    deliverFile(pdfBlob, 'iniciowedding_촬영시안서_' + dateStamp() + '.pdf', pages.length);
     toast(mode === 'kr' ? 'PDF를 만들었어요' : 'PDFを作成しました');
   } catch(err){
     hideProgress();
@@ -1970,7 +2428,9 @@ function resetAll(){
   }catch(e){}
   keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
   S.v = {}; S.ko = {}; S.photo = {}; S.pos = {};
+  OUTFIT.forEach(function(c){ delete OPH[c.id]; lsDel('o.' + c.id); idbDel(c.id); });
   imgCache.clear();
+  photoModal.hidden = true; viewer = null;
   resetModal.hidden = true;
   renderEditor();
   if(mode === 'kr') renderPreview();
@@ -1987,13 +2447,20 @@ function bindStaticEvents(){
   resetModal.addEventListener('click', function(e){ if(e.target.closest('[data-close="reset"]')) resetModal.hidden = true; });
   fmClose.addEventListener('click', function(){ fileModal.hidden = true; });
   fileModal.addEventListener('click', function(e){ if(e.target.closest('[data-close="file"]')) fileModal.hidden = true; });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ resetModal.hidden = true; fileModal.hidden = true; } });
+  pvClose.addEventListener('click', function(){ photoModal.hidden = true; });
+  photoModal.addEventListener('click', function(e){ if(e.target.closest('[data-close="photo"]')) photoModal.hidden = true; });
+  pvReplace.addEventListener('click', function(){
+    const v = viewer; photoModal.hidden = true;
+    if(v) openOutfitPicker(v.cat, v.idx);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ resetModal.hidden = true; fileModal.hidden = true; photoModal.hidden = true; } });
 }
 
 loadState();
 bindStaticEvents();
 renderEditor();
 setMode('jp', true);
+loadOutfitPhotos().then(function(){ refreshOutfitBoard(); });
 
 })();
 </script>
