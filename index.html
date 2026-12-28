@@ -107,6 +107,7 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .cf-in::-webkit-date-and-time-value{text-align:left}
 .cf-suffix{font-family:var(--font-serif);font-size:clamp(16px,2.2vw,19px);color:var(--ink-2);padding-left:6px;flex:0 0 auto}
 .cf-static{flex:1 1 auto;min-width:0;font-family:var(--font-serif);font-size:clamp(17px,2.6vw,22px);font-weight:600;color:var(--ink);padding:4px 0;min-height:31px;text-align:left}
+.cf-note{grid-column:2;margin:-8px 0 0;text-align:left;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:.01em}
 
 /* ---------- section header ---------- */
 .sec-top{text-align:center}
@@ -262,7 +263,11 @@ body[data-mode="kr"] .jp-only{display:none !important}
 .sbody{min-width:0;display:flex;flex-direction:column;gap:11px}
 .scard.hair-card{margin:13px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid #e0d3c4;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer;line-height:1.35;transition:background .15s,border-color .15s,color .15s}
+.chip{display:inline-flex;align-items:center;border:1px solid #e0d3c4;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer;line-height:1.35;transition:background .15s,border-color .15s,color .15s}
+.chip .sw{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(71,55,43,.28);flex:0 0 auto;box-sizing:border-box}
+.chip .sw.light{border-color:#cbb9a3}
+.chip .sw.dash{border:1.5px dashed #b29c84;background:transparent}
+.chips.tux-chips{margin:2px 0 0}
 .chip.on{background:var(--pill);border-color:#c2ac94;color:var(--ink);font-weight:600}
 .chip.static{cursor:default}
 .chip:active{transform:scale(.97)}
@@ -322,6 +327,7 @@ body[data-mode="kr"] .ctitle,body[data-mode="kr"] .cdesc,body[data-mode="kr"] .s
   .pill-label{min-height:38px;padding:0 13px;font-size:13.5px;gap:6px}
   .pill-label .ic{width:18px;height:18px}
   .cf-row{gap:10px}
+  .cf-note{grid-column:1/-1;margin:-2px 0 0}
   .cf-box{min-height:40px}
   .cover-fields{gap:16px}
   .ccard{padding:11px 9px 11px 10px;gap:7px;min-height:92px}
@@ -522,6 +528,27 @@ function hairKr(kind, jp){
   return tr(jp);
 }
 
+/* Tuxedo (groom) plan (v11): preferred colour chips only — no photo slots. */
+const TUX_COLOR_FIELD = 'outfit.tux.colors';
+const TUX_COLORS = [
+  ['ブラック', '블랙', '#262422'],
+  ['ネイビー', '네이비', '#26324f'],
+  ['チャコール', '차콜', '#4c4c50'],
+  ['グレー', '그레이', '#9b9b9e'],
+  ['ブラウン', '브라운', '#6b4a35'],
+  ['ベージュ', '베이지', '#dcc9aa'],
+  ['ホワイト', '화이트', '#fbfaf5'],
+  ['おまかせ', '추천 맡김', null]
+];
+function tuxColorKr(jp){
+  for(let i = 0; i < TUX_COLORS.length; i++) if(TUX_COLORS[i][0] === jp) return TUX_COLORS[i][1];
+  return tr(jp);
+}
+function tuxColorsOn(){
+  const cur = getArr(TUX_COLOR_FIELD);
+  return TUX_COLORS.filter(function(c){ return cur.indexOf(c[0]) >= 0; });
+}
+
 const EXTRA = [
   ['・', ' · '],
   ['自然な笑顔', '자연스러운 미소'], ['自然な', '자연스러운'], ['自然体', '자연스러운'], ['自然に', '자연스럽게'], ['自然光', '자연광'], ['自然', '자연스러운'],
@@ -619,7 +646,7 @@ const GT_FIELDS = [
   'cover.studio', 'cover.bride',
   'outfit.dress.memo', 'outfit.tux.memo',
   'makeup.skin.other', 'makeup.eye', 'makeup.cheek', 'makeup.lip',
-  'hair.bride.memo', 'hair.groom.memo', 'makeup.memo',
+  'hair.bride.memo', 'hair.groom.memo',
   'shot.want.memo', 'shot.props', 'shot.msg'
 ];
 // Proper nouns (bride's name): no glossary fallback — keep as typed until Google answers.
@@ -1109,7 +1136,8 @@ function editorCover(){
     + '<div class="cf-row"><label class="pill-label" for="f-studio">' + icon('cam') + '<span>撮影スタジオ</span></label>'
     +   '<div class="cf-box"><input class="cf-in" id="f-studio" type="text" data-field="cover.studio" placeholder="例：江南 ○○スタジオ" value="' + esc(getStr('cover.studio')) + '"></div></div>'
     + '<div class="cf-row"><label class="pill-label" for="f-bride">' + icon('bride') + '<span>新婦様のお名前</span></label>'
-    +   '<div class="cf-box"><input class="cf-in" id="f-bride" type="text" data-field="cover.bride" placeholder="例：佐藤 美咲" value="' + esc(getStr('cover.bride')) + '"><span class="cf-suffix">様</span></div></div>'
+    +   '<div class="cf-box"><input class="cf-in" id="f-bride" type="text" data-field="cover.bride" placeholder="例：ミサキ" value="' + esc(getStr('cover.bride')) + '"><span class="cf-suffix">様</span></div>'
+    +   '<p class="cf-note">※ 苗字を除いたお名前をカタカナでご記入ください（例：ミサキ）</p></div>'
     + '</div></div></article>';
 }
 
@@ -1173,7 +1201,7 @@ function outfitGrid(catId, cls){
 }
 function editorOutfitDetail(){
   let h = '<div class="oboard">';
-  h += '<p class="oboard-lead">ご希望の衣装の写真を添付してください。各カテゴリー最大6枚、まとめて選択できます。</p>';
+  h += '<p class="oboard-lead">ご希望のドレスの写真を添付してください。各カテゴリー最大6枚、まとめて選択できます。</p>';
   h += '<section class="oblock">'
     + '<div class="oblock-head">' + icon('dress', 'oblock-ic') + '<h3 class="oblock-title">新婦様（ドレス）</h3><span class="oblock-note">各最大6枚</span></div>'
     + '<div class="ocats">';
@@ -1186,12 +1214,11 @@ function editorOutfitDetail(){
     + '<div class="omemo"><label class="omemo-lbl" for="o-dress-memo">ご希望のデザイン・<br>カラーなど</label>'
     + '<textarea class="memo-lines single" id="o-dress-memo" data-field="outfit.dress.memo" rows="2" placeholder="例：シンプルなシルク素材、淡いピンク など">' + esc(getStr('outfit.dress.memo')) + '</textarea></div>'
     + '</section>';
-  const tl = photosOf('outfit.tux');
   h += '<section class="oblock">'
-    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">新郎様（タキシード）</h3><span class="ocount ocount-lg">' + tl.length + ' / ' + OCAP + '</span></div>'
-    + outfitGrid('outfit.tux', 'tux')
-    + '<div class="omemo"><label class="omemo-lbl" for="o-tux-memo">ご希望のデザイン・<br>カラーなど</label>'
-    + '<textarea class="memo-lines single" id="o-tux-memo" data-field="outfit.tux.memo" rows="2" placeholder="例：黒のタキシード、細身のシルエット など">' + esc(getStr('outfit.tux.memo')) + '</textarea></div>'
+    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">新郎様（タキシード）</h3><span class="oblock-note">ご希望のカラーを選択（複数可）</span></div>'
+    + tuxChipsHTML()
+    + '<div class="omemo"><label class="omemo-lbl" for="o-tux-memo">ご希望のカラー・<br>その他ご要望</label>'
+    + '<textarea class="memo-lines single" id="o-tux-memo" data-field="outfit.tux.memo" rows="2" placeholder="例：ネイビー系、細身のシルエット など">' + esc(getStr('outfit.tux.memo')) + '</textarea></div>'
     + '</section>';
   h += '</div>';
   return h;
@@ -1241,11 +1268,7 @@ function editorMakeupDetail(){
     + textRow('lips', 'リップ', 'ご希望の色味・イメージ', 'makeup.lip', '例：肌なじみのいいローズ系')
     + '</div>'
     + editorHairCard('bride')
-    + editorHairCard('groom')
-    + '<div class="memo-card"><span class="mpill"><span>その他</span></span>'
-    + '<textarea class="memo-lines" data-field="makeup.memo" rows="3" placeholder="例：涙袋は自然に、全体的にやわらかい印象に">' + esc(getStr('makeup.memo')) + '</textarea>'
-    + slotHTML('makeup.0', { text: '参考写真を<br>添付（任意）' })
-    + '</div>';
+    + editorHairCard('groom');
 }
 
 function chipsHTML(field, list){
@@ -1253,6 +1276,18 @@ function chipsHTML(field, list){
   return '<div class="chips" data-chips="' + field + '">' + list.map(function(p){
     const on = cur.indexOf(p[0]) >= 0;
     return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(p[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(p[0]) + '</button>';
+  }).join('') + '</div>';
+}
+function swatchHTML(hex){
+  if(hex === null || hex === undefined) return '<i class="sw dash" aria-hidden="true"></i>';
+  const light = (hex === '#fbfaf5' || hex === '#dcc9aa' || hex === '#9b9b9e');
+  return '<i class="sw' + (light ? ' light' : '') + '" style="background:' + hex + '" aria-hidden="true"></i>';
+}
+function tuxChipsHTML(){
+  const cur = getArr(TUX_COLOR_FIELD);
+  return '<div class="chips tux-chips" data-chips="' + TUX_COLOR_FIELD + '">' + TUX_COLORS.map(function(c){
+    const on = cur.indexOf(c[0]) >= 0;
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(c[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + swatchHTML(c[2]) + esc(c[0]) + '</button>';
   }).join('') + '</div>';
 }
 
@@ -1303,7 +1338,7 @@ function previewCover(){
     + '<div class="cover-fields">'
     + '<div class="cf-row"><span class="pill-label">' + icon('cal') + '<span>촬영일</span></span><div class="cf-box"><div class="cf-static">' + (dateKo ? esc(dateKo) : '') + '</div></div></div>'
     + '<div class="cf-row"><span class="pill-label">' + icon('cam') + '<span>촬영 스튜디오</span></span><div class="cf-box">' + koIn('cover.studio', getStr('cover.studio').trim(), { cls: 'cf', label: '촬영 스튜디오' }) + '</div></div>'
-    + '<div class="cf-row"><span class="pill-label">' + icon('bride') + '<span>신부님 성함</span></span><div class="cf-box">' + koIn('cover.bride', getStr('cover.bride').trim(), { cls: 'cf', label: '신부님 성함' }) + '<span class="cf-suffix">님</span></div></div>'
+    + '<div class="cf-row"><span class="pill-label">' + icon('bride') + '<span>신부님 성함</span></span><div class="cf-box">' + koIn('cover.bride', getStr('cover.bride').trim(), { cls: 'cf', label: '신부님 성함', ph: '성을 제외한 이름을 가타카나로 입력해 주세요 (예: 미사키)' }) + '<span class="cf-suffix">님</span></div></div>'
     + '</div></div></article>';
 }
 
@@ -1370,12 +1405,12 @@ function previewOutfitDetail(){
     + '<div class="omemo"><span class="omemo-lbl">희망 디자인 ·<br>컬러 등</span>'
     + '<textarea class="ko-in memo-lines single" data-ko="outfit.dress.memo" rows="2" aria-label="희망 디자인 · 컬러 등" placeholder="예: 심플한 실크 소재, 연한 핑크 등">' + esc(koOf('outfit.dress.memo', getStr('outfit.dress.memo'))) + '</textarea></div>'
     + '</section>';
-  const tl = photosOf('outfit.tux');
+  const tcol = tuxColorsOn();
   h += '<section class="oblock">'
-    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">신랑님 (턱시도)</h3><span class="ocount ocount-lg">' + tl.length + ' / ' + OCAP + '</span></div>'
-    + (tl.length ? '<div class="ogrid tux prev">' + previewOutfitPhotos('outfit.tux') + '</div>' : '<p class="onone">첨부된 사진 없음</p>')
-    + '<div class="omemo"><span class="omemo-lbl">희망 디자인 ·<br>컬러 등</span>'
-    + '<textarea class="ko-in memo-lines single" data-ko="outfit.tux.memo" rows="2" aria-label="희망 디자인 · 컬러 등" placeholder="예: 검정 턱시도, 슬림한 실루엣 등">' + esc(koOf('outfit.tux.memo', getStr('outfit.tux.memo'))) + '</textarea></div>'
+    + '<div class="oblock-head">' + icon('tux', 'oblock-ic') + '<h3 class="oblock-title">신랑님 (턱시도)</h3></div>'
+    + (tcol.length ? '<div class="chips tux-chips">' + tcol.map(function(c){ return '<span class="chip on static">' + swatchHTML(c[2]) + esc(c[1]) + '</span>'; }).join('') + '</div>' : '<div class="none">선택 없음</div>')
+    + '<div class="omemo"><span class="omemo-lbl">희망 컬러 ·<br>기타 요청</span>'
+    + '<textarea class="ko-in memo-lines single" data-ko="outfit.tux.memo" rows="2" aria-label="희망 컬러 · 기타 요청" placeholder="예: 네이비 계열, 슬림한 실루엣 등">' + esc(koOf('outfit.tux.memo', getStr('outfit.tux.memo'))) + '</textarea></div>'
     + '</section>';
   h += '</div>';
   return h;
@@ -1410,7 +1445,6 @@ function previewHairCard(kind){
 function previewMakeupDetail(){
   const skin = getArr('makeup.skin');
   const skinChecks = CH.skin.filter(function(o){ return o[0] !== 'other'; }).map(function(o){ return pCheck(skin.indexOf(o[0]) >= 0, o[2]); }).join('');
-  const ph = photoOf('makeup.0');
   return '<div class="mcard">'
     + '<div class="mrow"><span class="mpill">' + icon('sparkle') + '<span>피부 질감</span></span><div class="mcontent"><div class="checks">'
     + skinChecks
@@ -1421,11 +1455,7 @@ function previewMakeupDetail(){
     + pTextRow('lips', '립', '원하는 색감·이미지', 'makeup.lip')
     + '</div>'
     + previewHairCard('bride')
-    + previewHairCard('groom')
-    + '<div class="memo-card' + (ph ? '' : ' nophoto') + '"><span class="mpill"><span>기타</span></span>'
-    + '<textarea class="ko-in memo-lines" data-ko="makeup.memo" rows="3" aria-label="기타">' + esc(koOf('makeup.memo', getStr('makeup.memo'))) + '</textarea>'
-    + (ph ? '<div class="slot has static"><img src="' + ph.src + '" alt="" style="object-position:' + ph.x + '% ' + ph.y + '%"></div>' : '')
-    + '</div>';
+    + previewHairCard('groom');
 }
 
 function previewShotDetail(){
@@ -1936,21 +1966,19 @@ function drawPara(ctx, text, x, yTop, w, o){
   ctx.restore();
   return yTop + lines.length * lh;
 }
+/* v11: contain (never crop) — keep the whole photo inside the box, centred, on a soft ivory field. */
+const PHOTO_BG = '#f5f0ea';
 function drawPhotoBox(ctx, img, x, y, w, h, px, py){
-  if(px === undefined) px = 50;
-  if(py === undefined) py = 50;
   ctx.save();
   rr(ctx, x, y, w, h, 10);
   ctx.clip();
-  ctx.fillStyle = C.pill;
+  ctx.fillStyle = PHOTO_BG;
   ctx.fillRect(x, y, w, h);
   if(img && img.naturalWidth){
     const iw = img.naturalWidth, ih = img.naturalHeight;
-    const s = Math.max(w / iw, h / ih);
+    const s = Math.min(w / iw, h / ih);
     const dw = iw * s, dh = ih * s;
-    const dx = x + (w - dw) * (px / 100);
-    const dy = y + (h - dh) * (py / 100);
-    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
   ctx.restore();
   ctx.save();
@@ -2188,30 +2216,76 @@ function buildOutfitOps(){
     });
     if(outfitMemo('outfit.dress.memo')) ops.push({ t: 'memo', key: 'outfit.dress.memo' });
   }
-  const tuxList = photosOf('outfit.tux');
-  const hasTux = tuxList.length > 0 || !!outfitMemo('outfit.tux.memo');
+  const tcol = tuxColorsOn();
+  const hasTux = tcol.length > 0 || !!outfitMemo('outfit.tux.memo');
   if(hasTux){
     ops.push({ t: 'block', block: 'tux' });
-    for(let i = 0; i < tuxList.length; i += 3) ops.push({ t: 'row', cat: 'outfit.tux', start: i });
+    if(tcol.length) ops.push({ t: 'tuxColors' });
     if(outfitMemo('outfit.tux.memo')) ops.push({ t: 'memo', key: 'outfit.tux.memo' });
   }
   if(!ops.length) ops.push({ t: 'empty' });
   return ops;
 }
 const O_MEMO_LABEL = '희망 디자인 · 컬러 등';
-function outfitMemoGeom(ctx){
+const O_TUX_MEMO_LABEL = '희망 컬러 · 기타 요청';
+function outfitMemoLabel(key){ return key === 'outfit.tux.memo' ? O_TUX_MEMO_LABEL : O_MEMO_LABEL; }
+function outfitMemoGeom(ctx, label){
+  label = label || O_MEMO_LABEL;
   ctx.save(); ctx.font = '600 20px ' + F.sans;
-  const pw = ctx.measureText(O_MEMO_LABEL).width + 44;
+  const pw = ctx.measureText(label).width + 44;
   ctx.restore();
   return { pw: pw, tx: M + pw + 16, tw: CW - pw - 16 };
+}
+/* v11: tuxedo preferred colours drawn as swatch chips (no photo slots). */
+function tuxColorChipsLayout(ctx){
+  const on = tuxColorsOn();
+  ctx.save(); ctx.font = '600 20px ' + F.sans;
+  const PADX = 17, SW = 14, SWGAP = 9, GAPX = 12;
+  const lines = [[]]; let cx = 0;
+  on.forEach(function(c){
+    const w = PADX * 2 + SW + SWGAP + ctx.measureText(c[1]).width;
+    if(cx > 0 && cx + w > CW){ lines.push([]); cx = 0; }
+    lines[lines.length - 1].push({ label: c[1], hex: c[2], x: cx, w: w });
+    cx += w + GAPX;
+  });
+  ctx.restore();
+  return lines;
+}
+function tuxColorChipsHeight(ctx){
+  const lines = tuxColorChipsLayout(ctx);
+  return lines.length * 42 + Math.max(0, lines.length - 1) * 10 + 16;
+}
+function drawTuxColors(ctx, y){
+  const lines = tuxColorChipsLayout(ctx);
+  const H = 42, PADX = 17, SW = 14, SWGAP = 9;
+  ctx.save();
+  ctx.font = '600 20px ' + F.sans; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  lines.forEach(function(line, li){
+    const cy = y + li * (H + 10);
+    line.forEach(function(c){
+      rr(ctx, M + c.x, cy, c.w, H, H / 2); ctx.fillStyle = C.pill; ctx.fill();
+      const sx = M + c.x + PADX + SW / 2, sy = cy + H / 2;
+      ctx.beginPath(); ctx.arc(sx, sy, SW / 2, 0, Math.PI * 2);
+      if(c.hex){
+        ctx.fillStyle = c.hex; ctx.fill();
+        ctx.strokeStyle = 'rgba(71,55,43,.30)'; ctx.lineWidth = 1.4; ctx.stroke();
+      } else {
+        ctx.strokeStyle = '#b29c84'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.fillStyle = C.ink; ctx.fillText(c.label, M + c.x + PADX + SW + SWGAP, sy + 1);
+    });
+  });
+  ctx.restore();
+  return y + tuxColorChipsHeight(ctx);
 }
 function outfitOpHeight(ctx, op){
   if(op.t === 'block') return 68;
   if(op.t === 'cat') return 44;
+  if(op.t === 'tuxColors') return tuxColorChipsHeight(ctx);
   if(op.t === 'row') return OPDF.CH + OPDF.GY;
   if(op.t === 'empty') return 64;
   if(op.t === 'memo'){
-    const g = outfitMemoGeom(ctx);
+    const g = outfitMemoGeom(ctx, outfitMemoLabel(op.key));
     ctx.save(); ctx.font = '500 21px ' + F.sans;
     const lines = wrapLines(ctx, outfitMemo(op.key), g.tw);
     ctx.restore();
@@ -2259,11 +2333,12 @@ function drawOutfitRow(ctx, catId, start, y, imgs){
   return y + OPDF.CH + OPDF.GY;
 }
 function drawOutfitMemo(ctx, key, y){
-  const g = outfitMemoGeom(ctx);
+  const label = outfitMemoLabel(key);
+  const g = outfitMemoGeom(ctx, label);
   const txt = outfitMemo(key);
   rr(ctx, M, y, g.pw, 46, 23); ctx.fillStyle = C.pill; ctx.fill();
   ctx.save(); ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(O_MEMO_LABEL, M + g.pw / 2, y + 24); ctx.restore();
+  ctx.fillText(label, M + g.pw / 2, y + 24); ctx.restore();
   ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const lines = wrapLines(ctx, txt, g.tw);
   for(let i = 0; i < lines.length; i++) ctx.fillText(lines[i], g.tx + 4, y + 30 + i * 32);
@@ -2284,6 +2359,7 @@ function drawOutfitOps(ctx, ops, y, imgs){
     const op = ops[i];
     if(op.t === 'block') y = drawOutfitBlock(ctx, op.block, y);
     else if(op.t === 'cat') y = drawOutfitCatLabel(ctx, op.cat, op.n, y);
+    else if(op.t === 'tuxColors') y = drawTuxColors(ctx, y);
     else if(op.t === 'row') y = drawOutfitRow(ctx, op.cat, op.start, y, imgs);
     else if(op.t === 'memo') y = drawOutfitMemo(ctx, op.key, y);
     else if(op.t === 'empty') y = drawOutfitEmpty(ctx, y);
@@ -2326,7 +2402,7 @@ function drawContBase(ctx, title, en){
   return OPDF.CONT_Y;
 }
 
-/* ---- 03 makeup detail (v6: rows card + bride/groom hair + memo, paginated) ---- */
+/* ---- 03 makeup detail (v11: rows card + bride/groom hair; その他 memo card removed) ---- */
 const MPDF = { FIRST_Y: 734, CONT_Y: 166, LIMIT: 1466, GAP: 12, PAD: 14 };
 function makeupGeom(){
   const padX = 22, labelW = 196, gapX = 22;
@@ -2469,42 +2545,12 @@ function drawHairCard(ctx, kind, y, imgs){
   }
   return y + L.cardH;
 }
-function drawMakeupMemoCard(ctx, y, imgs){
-  const g = makeupGeom();
-  const my = y, mh = 208;
-  const ph = photoOf('makeup.0');
-  rr(ctx, M, my, CW, mh, 16); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.border; ctx.lineWidth = 1.6; ctx.stroke();
-  const pillW = g.labelW, pillH = 46, py = my + MPDF.PAD;
-  rr(ctx, M + g.padX, py, pillW, pillH, 23); ctx.fillStyle = C.pill; ctx.fill();
-  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '600 20px ' + F.sans; ctx.fillStyle = C.ink;
-  ctx.fillText('기타', M + g.padX + pillW / 2, py + pillH / 2 + 1);
-  ctx.restore();
-  const tx = g.cx0;
-  const tw = ph ? g.cw - 190 : g.cw;
-  ctx.save(); ctx.strokeStyle = '#c3b19b'; ctx.lineWidth = 1.5;
-  for(let li = 0; li < 3; li++){
-    const lyy = my + 62 + li * 44;
-    ctx.beginPath(); ctx.moveTo(tx, lyy); ctx.lineTo(tx + tw, lyy); ctx.stroke();
-  }
-  ctx.restore();
-  const memo = koOf('makeup.memo', getStr('makeup.memo').trim());
-  if(memo){
-    ctx.save(); ctx.font = '500 21px ' + F.sans; ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    const lines = wrapLines(ctx, memo, tw);
-    for(let li = 0; li < Math.min(3, lines.length); li++) ctx.fillText(lines[li], tx + 4, my + 62 + li * 44 - 9);
-    ctx.restore();
-  }
-  if(ph) drawPhotoBox(ctx, imgs['makeup.0'], M + CW - g.padX - 164, my + 20, 164, mh - 40, ph.x, ph.y);
-  return y + mh;
-}
 function buildMakeupOps(){
-  return [{ t: 'rows' }, { t: 'hair', kind: 'bride' }, { t: 'hair', kind: 'groom' }, { t: 'memo' }];
+  return [{ t: 'rows' }, { t: 'hair', kind: 'bride' }, { t: 'hair', kind: 'groom' }];
 }
 function makeupOpHeight(ctx, op){
   if(op.t === 'rows') return makeupRowDefs(ctx).totalH + MPDF.GAP;
   if(op.t === 'hair') return hairCardLayout(ctx, op.kind).cardH + MPDF.GAP;
-  if(op.t === 'memo') return 208;
   return 0;
 }
 function paginateMakeupOps(ops){
@@ -2530,7 +2576,6 @@ function drawMakeupOps(ctx, ops, y, imgs){
     const op = ops[i];
     if(op.t === 'rows') y = drawMakeupRowsCard(ctx, y) + MPDF.GAP;
     else if(op.t === 'hair') y = drawHairCard(ctx, op.kind, y, imgs) + MPDF.GAP;
-    else if(op.t === 'memo') y = drawMakeupMemoCard(ctx, y, imgs);
   }
   return y;
 }
@@ -2805,11 +2850,6 @@ function loadImg(src){
 }
 async function loadPageImages(){
   const imgs = {};
-  const ids = ['makeup.0'];
-  for(let i = 0; i < ids.length; i++){
-    const ph = photoOf(ids[i]);
-    imgs[ids[i]] = ph ? await loadImg(ph.src) : null;
-  }
   for(let c = 0; c < OUTFIT.length; c++){
     const cat = OUTFIT[c].id;
     const list = photosOf(cat);
