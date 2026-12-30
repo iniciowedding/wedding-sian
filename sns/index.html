@@ -212,11 +212,16 @@ a{color:inherit}
   .sheet{border-radius:12px}
   .sheet-in{padding:32px 29px 30px}
   .inote{grid-column:1/-1;margin:-4px 0 0}
-  .cc-sub{flex:0 0 100%;padding-left:35px;overflow:visible;text-overflow:clip}
+  .cc-sub{flex:0 0 100%;padding-left:35px;overflow:visible;text-overflow:clip;white-space:normal}
   .sign-hint{display:none}
   .sign-foot{justify-content:flex-start}
   .redraw{min-height:46px}
   .act-ghost{min-height:48px}
+}
+
+/* narrow desktop widths: keep the long sub caption on its own line, aligned with the name (badge 30 + gap 9) */
+@media (min-width:641px) and (max-width:700px){
+  .cc-sub.sub-long{flex:0 0 100%;padding-left:39px;overflow:visible;text-overflow:clip;white-space:normal}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -291,7 +296,7 @@ a{color:inherit}
             <div class="cc-head">
               <span class="cc-no" aria-hidden="true">2</span>
               <span class="cc-name" id="cc-inici">イニシオウェディング</span>
-              <span class="cc-sub">iniciowedding</span>
+              <span class="cc-sub sub-long">iniciowedding · <span class="nw">the Day 韓国運営本部</span></span>
             </div>
             <p class="cc-desc">SNS・ホームページ等への掲載</p>
             <div class="cc-acts">
@@ -812,7 +817,7 @@ function drawSignature(ctx, strokesIn, pW, pH, box){
 
 var ITEMS = [
   { key: 'studio', no: '1', name: 'スタジオ', sub: '撮影スタジオ' },
-  { key: 'inici', no: '2', name: 'イニシオウェディング', sub: 'iniciowedding' }
+  { key: 'inici', no: '2', name: 'イニシオウェディング', sub: 'iniciowedding · the Day 韓国運営本部', subBelow: true }
 ];
 
 function drawConsentPage(ctx, d, artImg){
@@ -920,11 +925,16 @@ function drawConsentPage(ctx, d, artImg){
     ctx.fillStyle = C.muted;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    var subX = nx + drawnNameW + 9;
-    var subMax = maxEnd - subX;
-    if(subMax > 30){
-      var subT = fitText(ctx, it.sub, subMax);
-      ctx.fillText(subT, subX, y + 45);
+    if(it.subBelow){
+      /* sub caption under the name (iniciowedding · the Day 韓国運営本部) */
+      ctx.fillText(fitText(ctx, it.sub, maxEnd - nx), nx, y + 65);
+    } else {
+      var subX = nx + drawnNameW + 9;
+      var subMax = maxEnd - subX;
+      if(subMax > 30){
+        var subT = fitText(ctx, it.sub, subMax);
+        ctx.fillText(subT, subX, y + 45);
+      }
     }
     ctx.restore();
 
@@ -934,7 +944,7 @@ function drawConsentPage(ctx, d, artImg){
     ctx.fillStyle = C.ink2;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('SNS・ホームページ等への掲載', nx, y + 84);
+    ctx.fillText('SNS・ホームページ等への掲載', nx, y + (it.subBelow ? 91 : 84));
     ctx.restore();
 
     /* OK / NG pills */
