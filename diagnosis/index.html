@@ -179,7 +179,7 @@ a{color:inherit}
 .copy-details summary::-webkit-details-marker{display:none}
 .copy-details summary::after{content:"▾";margin-left:6px;font-size:11px}
 .copy-details[open] summary::after{content:"▴"}
-.copy-text{width:100%;min-height:190px;margin-top:4px;padding:12px 13px;border-radius:10px;border:1px solid var(--line-2);background:#fffdf9;color:var(--ink);font-family:var(--font-sans);font-size:12px;line-height:1.65;resize:vertical;-webkit-user-select:text;user-select:text}
+.copy-text{width:100%;min-height:190px;margin-top:4px;padding:12px 13px;border-radius:10px;border:1px solid var(--line-2);background:#fffdf9;color:var(--ink);font-family:var(--font-sans);font-size:12px;line-height:1.65;resize:vertical;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .mini-copy{margin-top:8px}
 
 /* ---------- toast ---------- */
@@ -739,6 +739,11 @@ a{color:inherit}
     var wrap = $('cards');
     wrap.innerHTML = res.top.map(function(r, i){ return cardHtml(r, i); }).join('');
     $('copyText').value = res.text;
+    // On screens where the clipboard API is unavailable (e.g. the Pickle mini-app screen),
+    // show the selectable copy text straight away so it can be long-pressed and copied.
+    if (!(navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function')) {
+      $('copyDetails').open = true;
+    }
     var imgs = wrap.querySelectorAll('img.thumb');
     for (var i=0;i<imgs.length;i++){
       (function(img){
