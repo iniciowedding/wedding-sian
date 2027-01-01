@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KIMONO &amp; KOREA — 한국 기모노 대여·출장 키츠케 | 着物レンタル・着付け</title>
-<meta name="description" content="2008년부터 이어온 한국 기모노 대여·출장 키츠케 KIMONO &amp; KOREA. 결혼식·웨딩촬영용 구로토메소데·이로토메소데·남성 하카마·시로무쿠·우치카케 39벌과 서울·부산·대구 전국 출장, 한·일 통역·사회를 지원합니다. 韓国での着物レンタル・出張着付けはKIMONO &amp; KOREA。">
+<title>한국 기모노 대여 · 서울 기모노 렌탈 · 키츠케 전문 | KIMONO&KOREA</title>
+<meta name="description" content="2008년부터 운영 중인 한국 정통 기모노 풀세트 대여·출장 키츠케 전문 KIMONO&amp;KOREA. 한일 결혼식, 가족 행사, 웨딩 촬영용 구로토메소데·이로토메소데·호몬기·후리소데·남성 하오리하카마를 서울 및 전국 출장으로 제공합니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://iniciowedding.github.io/wedding-sian/kimono-korea/">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KIMONO &amp; KOREA">
-<meta property="og:title" content="KIMONO &amp; KOREA — 한국 기모노 대여·출장 키츠케 | 着物レンタル・着付け">
-<meta property="og:description" content="2008년부터 이어온 한국 기모노 대여·출장 키츠케 KIMONO &amp; KOREA. 결혼식·웨딩촬영용 구로토메소데·이로토메소데·남성 하카마·시로무쿠·우치카케 39벌과 서울·부산·대구 전국 출장, 한·일 통역·사회를 지원합니다. 韓国での着物レンタル・出張着付けはKIMONO &amp; KOREA。">
+<meta property="og:title" content="한국 기모노 대여 · 서울 기모노 렌탈 · 키츠케 전문 | KIMONO&amp;KOREA">
+<meta property="og:description" content="2008년부터 운영 중인 한국 정통 기모노 풀세트 대여·출장 키츠케 전문 KIMONO&amp;KOREA. 한일 결혼식, 가족 행사, 웨딩 촬영용 구로토메소데·이로토메소데·호몬기·후리소데·남성 하오리하카마를 서울 및 전국 출장으로 제공합니다.">
 <meta property="og:url" content="https://iniciowedding.github.io/wedding-sian/kimono-korea/">
 <meta property="og:image" content="https://iniciowedding.github.io/wedding-sian/kimono-korea/images/hero.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KIMONO &amp; KOREA — 한국 기모노 대여·출장 키츠케 | 着物レンタル・着付け">
-<meta name="twitter:description" content="2008년부터 이어온 한국 기모노 대여·출장 키츠케 KIMONO &amp; KOREA. 결혼식·웨딩촬영용 구로토메소데·이로토메소데·남성 하카마·시로무쿠·우치카케 39벌과 서울·부산·대구 전국 출장, 한·일 통역·사회를 지원합니다. 韓国での着物レンタル・出張着付けはKIMONO &amp; KOREA。">
+<meta name="twitter:title" content="한국 기모노 대여 · 서울 기모노 렌탈 · 키츠케 전문 | KIMONO&amp;KOREA">
+<meta name="twitter:description" content="2008년부터 운영 중인 한국 정통 기모노 풀세트 대여·출장 키츠케 전문 KIMONO&amp;KOREA. 한일 결혼식, 가족 행사, 웨딩 촬영용 구로토메소데·이로토메소데·호몬기·후리소데·남성 하오리하카마를 서울 및 전국 출장으로 제공합니다.">
 <meta name="twitter:image" content="https://iniciowedding.github.io/wedding-sian/kimono-korea/images/hero.jpg">
 <!-- search-verification -->
 <meta name="google-site-verification" content="YD6Vgf8isP0IBJaaPuMJ3V98LRS-MZR-IQ-hAsQ-yFk" />
@@ -649,6 +649,157 @@ section{ scroll-margin-top: 72px; }
   word-break: keep-all;
 }
 
+/* ---------- pricing ---------- */
+.price-list{
+  list-style: none;
+  margin: clamp(30px, 6vw, 52px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--gold);
+}
+.price-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 18px;
+  padding: 17px 0 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.price-info{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.price-name{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(15px, 4vw, 18px);
+  line-height: 1.55;
+  letter-spacing: .005em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.price-tag{
+  display: inline-block;
+  margin-left: 7px;
+  padding: 2px 6px 3px;
+  border: 1px solid var(--gold);
+  border-radius: 1px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.25;
+  color: var(--gold);
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.price-note{
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  letter-spacing: .01em;
+  word-break: keep-all;
+}
+.price-val{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 5.4vw, 27px);
+  line-height: 1.15;
+  letter-spacing: .015em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.price-val .won{
+  font-family: var(--font-serif);
+  font-size: .6em;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  margin-left: .14em;
+}
+.price-notes{
+  list-style: none;
+  margin: clamp(22px, 4.4vw, 34px) 0 0;
+  padding: 4px 0 0;
+  display: grid;
+  gap: 9px;
+}
+.price-notes li{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 14px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.price-notes .note-k{
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.price-notes .note-v{ color: var(--ink-2); word-break: keep-all; min-width: 0; }
+html[lang="ja"] .price-notes .note-v{ word-break: normal; overflow-wrap: break-word; }
+@media (max-width: 480px){
+  .price-notes li{ grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- faq ---------- */
+.faq{
+  background: var(--bg-elev);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.faq-list{
+  margin: clamp(28px, 5.6vw, 48px) 0 0;
+  border-top: 1px solid var(--line);
+}
+.faq-item{ border-bottom: 1px solid var(--line-soft); }
+.faq-item summary{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  min-height: 52px;
+  cursor: pointer;
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker{ display: none; }
+.faq-item summary::marker{ content: ""; }
+.faq-item summary::after{
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform .28s ease;
+}
+.faq-item[open] summary::after{ transform: translateY(2px) rotate(-135deg); }
+.faq-q{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(15px, 4.1vw, 17.5px);
+  line-height: 1.6;
+  letter-spacing: .005em;
+  color: var(--ink);
+  word-break: keep-all;
+  min-width: 0;
+  transition: color .2s ease;
+}
+@media (hover: hover){
+  .faq-item summary:hover .faq-q{ color: var(--gold); }
+}
+.faq-item summary:active .faq-q{ color: var(--gold); }
+.faq-a{
+  margin: 0;
+  padding: 0 30px 22px 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.95;
+  word-break: keep-all;
+}
+
 /* ---------- contact ---------- */
 .contact-card{
   position: relative;
@@ -973,6 +1124,71 @@ html[lang="ja"] figcaption{
   "sameAs": ["https://lin.ee/631VgEG", "https://pf.kakao.com/_JSxdRxj"]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기모노 대여 시 따로 준비해야 할 소품이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 조리(신발), 다비(양말), 속옷, 오비, 가방, 보정용 타월까지 착장에 필요한 모든 소품을 풀세트로 준비해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반납할 때 세탁해서 보내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 별도 세탁이나 드라이클리닝 없이 그대로 반납하시면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "서울 외 다른 지역에서도 이용할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 서울·수도권은 물론 부산, 대구, 대전 등 전국 출장 이용이 가능합니다. 지역별 출장비는 예약 시 안내해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 종류와 사이즈의 기모노를 보유하고 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "여성용 구로토메소데, 이로토메소데, 호몬기, 후리소데, 시로무쿠·우치카케와 남성 정장 하오리하카마 등 약 50벌 이상을 보유하고 있으며, L 사이즈까지 준비되어 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한국어와 일본어 상담이 모두 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 예약부터 당일 착장, 반납까지 한국어·일본어 모두 지원합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예식 당일 일본 가족 통역이나 헤어메이크업도 함께 신청할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 10~20년 경력의 헤어메이크업 전문가 출장과 일본 가족 전담 통역(1부 기준 22만 원~)을 함께 예약하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "언제쯤 예약하는 것이 좋을까요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한일 결혼식 성수기에는 인기 디자인과 출장 일정이 일찍 마감되므로 일정이 정해지는 대로 미리 문의하시는 것을 권장합니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -993,7 +1209,7 @@ html[lang="ja"] figcaption{
 <main>
 
   <!-- ============ HERO ============ -->
-  <section class="hero" aria-labelledby="hero-brand">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-head">
       <p class="hero-eyebrow">
         <span class="dash" aria-hidden="true"></span>
@@ -1001,17 +1217,17 @@ html[lang="ja"] figcaption{
         <span class="l-ko">한국 기모노 렌탈 &amp; 키츠케</span>
         <span class="l-ja">韓国キモノレンタル・着付け</span>
       </p>
-      <h1 class="hero-brand" id="hero-brand">
+      <p class="hero-brand">
         <span class="w">KIMONO</span>
         <span class="w"><em>&amp;</em> KOREA</span>
-      </h1>
-      <p class="hero-tagline">
-        <span class="l-ko">한국에서 만나는,<br>정통 기모노의 아름다움</span>
-        <span class="l-ja">韓国で出会う、<br>本物のお着物の美しさ</span>
       </p>
+      <h1 class="hero-tagline" id="hero-title">
+        <span class="l-ko">2008년부터 이어온 한국 정통 기모노 대여 · 출장 키츠케 전문, KIMONO&amp;KOREA</span>
+        <span class="l-ja">2008年から続く韓国本格着物レンタル・出張着付けの専門店、KIMONO&amp;KOREA</span>
+      </h1>
       <p class="hero-lead">
-        <span class="l-ko">결혼식과 특별한 날을 위한 기모노 렌탈·키츠케. 2008년부터 한국에서 이어온 정통의 마음으로, 예약부터 반납까지 일본어로 안내합니다.</span>
-        <span class="l-ja">結婚式や特別な日のためのお着物レンタル・お着付け。2008年から韓国で続く老舗のこころで、ご予約からご返却まで日本語でご案内いたします。</span>
+        <span class="l-ko">한일 결혼식부터 가족 기념 촬영, 특별한 행사까지. 조리·다비·가방까지 필요한 소품을 모두 포함한 풀세트로 준비해 드리므로 빈손으로 편하게 이용하실 수 있습니다. 반납 시 별도 세탁도 필요 없습니다. 서울·수도권은 물론 부산·대구·대전 등 전국 어디서나 이용 가능합니다.</span>
+        <span class="l-ja">日韓のご結婚式からご家族の記念撮影、特別な行事まで。草履・足袋・バッグまで、必要な小物をすべて含んだ一式でご用意いたしますので、お手ぶらでお気軽にご利用いただけます。ご返却時のクリーニングも不要です。ソウル・首都圏はもちろん、釜山・大邱・大田など韓国全国どこでもご利用いただけます。</span>
       </p>
       <span class="hero-vertical" aria-hidden="true">着物と、婚礼の美。</span>
     </div>
@@ -1242,11 +1458,195 @@ html[lang="ja"] figcaption{
     </div>
   </section>
 
+  <!-- ============ PRICING ============ -->
+  <section class="pricing section-pad" id="pricing">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">05</span><span>PRICING</span></p>
+        <span class="kanji" aria-hidden="true">価</span>
+        <h2 class="section-title">
+          <span class="l-ko">통합 가격표</span>
+          <span class="l-ja">料金のご案内</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-ko">부가세 포함 가격입니다. 기모노 대여부터 출장 키츠케·헤어메이크업·통역까지 한눈에 확인하세요.</span>
+          <span class="l-ja">すべて税込価格です。着物レンタルから出張着付け・ヘアメイク・通訳まで、ひと目でご確認いただけます。</span>
+        </p>
+      </header>
+
+      <ul class="price-list reveal">
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">기모노 대여만 (풀세트)</span><span class="l-ja">着物レンタルのみ（一式）</span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">330,000<span class="won">원~</span></span><span class="l-ja">330,000<span class="won">ウォン〜</span></span></span>
+        </li>
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">대여 + 출장 키츠케 세트</span><span class="l-ja">レンタル＋出張着付けセット</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">440,000<span class="won">원~</span></span><span class="l-ja">440,000<span class="won">ウォン〜</span></span></span>
+        </li>
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">출장 키츠케만 (개인 소장 기모노)</span><span class="l-ja">出張着付けのみ（ご自身のお着物）</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">165,000<span class="won">원~</span></span><span class="l-ja">165,000<span class="won">ウォン〜</span></span></span>
+        </li>
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">출장 헤어메이크업 (여성 세트)</span><span class="l-ja">出張ヘアメイク（女性セット）</span></span>
+            <span class="price-note"><span class="l-ko">단품 220,000원</span><span class="l-ja">単品 220,000ウォン</span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">165,000<span class="won">원</span></span><span class="l-ja">165,000<span class="won">ウォン</span></span></span>
+        </li>
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">출장 헤어메이크업 (남성 세트)</span><span class="l-ja">出張ヘアメイク（男性セット）</span></span>
+            <span class="price-note"><span class="l-ko">단품 77,000원</span><span class="l-ja">単品 77,000ウォン</span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">55,000<span class="won">원</span></span><span class="l-ja">55,000<span class="won">ウォン</span></span></span>
+        </li>
+        <li class="price-row">
+          <div class="price-info">
+            <span class="price-name"><span class="l-ko">예식 당일 일본 가족 통역</span><span class="l-ja">挙式当日のご家族通訳</span></span>
+            <span class="price-note"><span class="l-ko">연장 1시간 33,000원</span><span class="l-ja">延長1時間 33,000ウォン</span></span>
+          </div>
+          <span class="price-val"><span class="l-ko">220,000<span class="won">원~</span></span><span class="l-ja">220,000<span class="won">ウォン〜</span></span></span>
+        </li>
+      </ul>
+
+      <ul class="price-notes reveal">
+        <li>
+          <span class="note-k"><span class="l-ko">디자인 추가금</span><span class="l-ja">デザイン追加料金</span></span>
+          <span class="note-v"><span class="l-ko">선택 디자인에 따라 33,000~77,000원 추가</span><span class="l-ja">お選びのデザインにより 33,000〜77,000ウォン 追加</span></span>
+        </li>
+        <li>
+          <span class="note-k"><span class="l-ko">포함 소품</span><span class="l-ja">含まれる小物</span></span>
+          <span class="note-v"><span class="l-ko">기모노, 나가주반, 하다주반, 오비, 오비아게, 오비지메, 조리(신발), 다비(양말), 가방, 보정용 타월 등 착장 필수품 일체</span><span class="l-ja">着物、長襦袢、肌襦袢、帯、帯揚げ、帯締め、草履、足袋、バッグ、補正用タオルなど着付けに必要な小物一式</span></span>
+        </li>
+        <li>
+          <span class="note-k"><span class="l-ko">출장비</span><span class="l-ja">出張費</span></span>
+          <span class="note-v"><span class="l-ko">서울 기준 포함 / 경기·지방(부산·대구·대전 등) 별도 문의</span><span class="l-ja">ソウルは込み／京畿・地方（釜山・大邱・大田など）は別途お問い合わせ</span></span>
+        </li>
+        <li>
+          <span class="note-k"><span class="l-ko">예약·문의</span><span class="l-ja">ご予約・お問い合わせ</span></span>
+          <span class="note-v"><span class="l-ko">LINE · 카카오톡 채널</span><span class="l-ja">LINE・カカオトーク</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq section-pad" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">06</span><span>FAQ</span></p>
+        <span class="kanji" aria-hidden="true">問</span>
+        <h2 class="section-title">
+          <span class="l-ko">자주 묻는 질문</span>
+          <span class="l-ja">よくあるご質問</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-ko">예약 전에 많이 주시는 질문을 모았습니다.</span>
+          <span class="l-ja">ご予約前によくいただくご質問をまとめました。</span>
+        </p>
+      </header>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">기모노 대여 시 따로 준비해야 할 소품이 있나요?</span>
+              <span class="l-ja">着物レンタルで、ほかに用意する小物はありますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">없습니다. 조리(신발), 다비(양말), 속옷, 오비, 가방, 보정용 타월까지 착장에 필요한 모든 소품을 풀세트로 준비해 드립니다.</span>
+            <span class="l-ja">いいえ、ございません。草履、足袋、下着、帯、バッグ、補正用タオルまで、着付けに必要な小物はすべて一式に含めてご用意いたします。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">반납할 때 세탁해서 보내야 하나요?</span>
+              <span class="l-ja">返却の際、洗濯してから送る必要がありますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">아니요. 별도 세탁이나 드라이클리닝 없이 그대로 반납하시면 됩니다.</span>
+            <span class="l-ja">いいえ。洗濯やドライクリーニングは不要で、そのままご返却いただければ大丈夫です。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">서울 외 다른 지역에서도 이용할 수 있나요?</span>
+              <span class="l-ja">ソウル以外の地域でも利用できますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">네. 서울·수도권은 물론 부산, 대구, 대전 등 전국 출장 이용이 가능합니다. 지역별 출장비는 예약 시 안내해 드립니다.</span>
+            <span class="l-ja">はい。ソウル・首都圏はもちろん、釜山・大邱・大田など韓国全国への出張に対応しております。地域別の出張費はご予約時にご案内いたします。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">어떤 종류와 사이즈의 기모노를 보유하고 있나요?</span>
+              <span class="l-ja">どのような種類・サイズの着物を用意していますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">여성용 구로토메소데, 이로토메소데, 호몬기, 후리소데, 시로무쿠·우치카케와 남성 정장 하오리하카마 등 약 50벌 이상을 보유하고 있으며, L 사이즈까지 준비되어 있습니다.</span>
+            <span class="l-ja">女性用の黒留袖・色留袖・訪問着・振袖・白無垢・打掛、男性用の紋付羽織袴など、約50着以上を取り揃えており、Lサイズまでご用意しています。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">한국어와 일본어 상담이 모두 가능한가요?</span>
+              <span class="l-ja">韓国語と日本語の両方で相談できますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">네. 예약부터 당일 착장, 반납까지 한국어·일본어 모두 지원합니다.</span>
+            <span class="l-ja">はい。ご予約から当日のお着付け、ご返却まで、韓国語・日本語のどちらにも対応いたします。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">예식 당일 일본 가족 통역이나 헤어메이크업도 함께 신청할 수 있나요?</span>
+              <span class="l-ja">挙式当日のご家族通訳やヘアメイクも一緒に申し込めますか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">네. 10~20년 경력의 헤어메이크업 전문가 출장과 일본 가족 전담 통역(1부 기준 22만 원~)을 함께 예약하실 수 있습니다.</span>
+            <span class="l-ja">はい。ヘアメイク歴10〜20年の専門スタッフによる出張ヘアメイクと、ご家族専任の通訳（1部制 22万ウォン〜）を合わせてご予約いただけます。</span>
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">
+              <span class="l-ko">언제쯤 예약하는 것이 좋을까요?</span>
+              <span class="l-ja">いつ頃予約するのがよいですか？</span>
+            </span>
+          </summary>
+          <p class="faq-a">
+            <span class="l-ko">한일 결혼식 성수기에는 인기 디자인과 출장 일정이 일찍 마감되므로 일정이 정해지는 대로 미리 문의하시는 것을 권장합니다.</span>
+            <span class="l-ja">日韓合同挙式のシーズンは人気のデザインや出張の日程が早く埋まりますので、日程が決まりましたらお早めにお問い合わせいただくことをおすすめします。</span>
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="contact section-pad" id="contact">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="kicker-row"><span class="num">05</span><span>CONTACT</span></p>
+        <p class="kicker-row"><span class="num">07</span><span>CONTACT</span></p>
         <span class="kanji" aria-hidden="true">縁</span>
         <h2 class="section-title">
           <span class="l-ko">예약과 문의</span>
@@ -1421,8 +1821,8 @@ html[lang="ja"] figcaption{
   };
 
   var TITLES = {
-    ko: 'KIMONO & KOREA — 기모노 렌탈·키츠케',
-    ja: 'KIMONO & KOREA — 着物レンタル・着付け'
+    ko: '한국 기모노 대여 · 서울 기모노 렌탈 · 키츠케 전문 | KIMONO&KOREA',
+    ja: '韓国着物レンタル・ソウル着物レンタル・着付け専門 | KIMONO&KOREA'
   };
 
   var state = { lang: document.documentElement.lang === 'ja' ? 'ja' : 'ko', filter: 'all', idx: 0 };
