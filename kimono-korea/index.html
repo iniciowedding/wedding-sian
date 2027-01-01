@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIMONO &amp; KOREA — 기모노 렌탈·키츠케</title>
+<meta name="description" content="KIMONO &amp; KOREA — 2008년부터 이어온 한국 기모노 렌탈·키츠케. 결혼식과 특별한 날을 위한 정통 기모노 풀세트 대여와 전국 출장 키츠케.">
+<meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F1D1A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' fill='%23F7F4EF'%3E%E5%92%8C%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('kk-lang')==='ja'){document.documentElement.lang='ja';}}catch(e){}</script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: #F7F4EF;
+  --bg-grad-a: #F9F7F3;
+  --bg-grad-b: #F3EFE7;
+  --bg-elev: #FBF9F5;
+  --ink: #1F1D1A;
+  --ink-2: #55504A;
+  --ink-3: #847D72;
+  --gold: #8C6D46;
+  --gold-2: #B08F5F;
+  --line: rgba(31, 29, 26, .16);
+  --line-soft: rgba(31, 29, 26, .085);
+  --seal: #9A3B2F;
+  --overlay: rgba(18, 16, 13, .56);
+  --btn-bg: #1F1D1A;
+  --btn-fg: #F7F4EF;
+  --shadow: 0 30px 70px -30px rgba(20, 18, 15, .45);
+  --photo-bg: #FFFFFF;
+  --max: 1080px;
+  --gutter: clamp(20px, 5.4vw, 56px);
+  --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --font-serif: "Hahmlet", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --font-sans: "Pretendard", "Helvetica Neue", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+html[lang="ja"]{
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Hahmlet", "Noto Serif CJK JP", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #161411;
+    --bg-grad-a: #191713;
+    --bg-grad-b: #13110E;
+    --bg-elev: #1C1A16;
+    --ink: #EFE8DB;
+    --ink-2: #BEB5A6;
+    --ink-3: #8F8676;
+    --gold: #C3A373;
+    --gold-2: #D9BF95;
+    --line: rgba(239, 232, 219, .18);
+    --line-soft: rgba(239, 232, 219, .09);
+    --seal: #B9554A;
+    --overlay: rgba(0, 0, 0, .68);
+    --btn-bg: #D9BF95;
+    --btn-fg: #1A1712;
+    --shadow: 0 30px 70px -30px rgba(0, 0, 0, .75);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html.modal-open, html.modal-open body{ overflow: hidden; }
+body{
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--bg-grad-a) 0%, var(--bg) 38%, var(--bg-grad-b) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+/* subtle washi grain */
+body::before{
+  content: "";
+  position: fixed; inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+@media (prefers-color-scheme: dark){ body::before{ opacity: .06; } }
+::selection{ background: var(--gold); color: #fff; }
+img{ max-width: 100%; }
+a{ color: inherit; }
+button{ font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+[hidden]{ display: none !important; }
+
+.l-ko, .l-ja{ display: inline; }
+html[lang="ko"] .l-ja, html[lang="ja"] .l-ko{ display: none !important; }
+.story-copy, .story-figure{ min-width: 0; }
+
+.wrap{
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.serif{ font-family: var(--font-serif); }
+section{ scroll-margin-top: 72px; }
+
+/* ---------- header ---------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(247, 244, 239, .84);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom: 1px solid var(--line-soft);
+}
+@media (prefers-color-scheme: dark){
+  .site-header{ background: rgba(22, 20, 17, .8); }
+}
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding-block: 9px;
+}
+.brand{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-word{
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand-word em{ font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; margin-inline: .06em; }
+.brand-sub{
+  display: none;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+}
+@media (min-width: 620px){ .brand-sub{ display: inline; } }
+
+.lang-switch{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  gap: 2px;
+}
+.lang-switch button{
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1;
+  padding: 8px 13px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+  white-space: nowrap;
+}
+.lang-switch button[aria-pressed="true"]{ background: var(--ink); color: var(--bg); }
+.lang-switch button:not([aria-pressed="true"]):active{ background: var(--line-soft); }
+
+/* ---------- shared editorial bits ---------- */
+.kicker-row{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.4;
+}
+.kicker-row::after{ content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+.kicker-row .num{ font-family: var(--font-display); font-size: 12px; letter-spacing: .16em; font-weight: 500; }
+
+.section-head{ position: relative; padding-right: 30px; }
+.section-head .kicker-row{ margin-right: 0; }
+.kanji{
+  position: absolute;
+  top: 1px;
+  right: 0;
+  writing-mode: vertical-rl;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Hahmlet", serif;
+  font-size: 12px;
+  letter-spacing: .32em;
+  color: var(--gold);
+  opacity: .85;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.section-title{
+  margin: 20px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(26px, 6.3vw, 42px);
+  line-height: 1.36;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.section-sub{
+  margin: 14px 0 0;
+  max-width: 44em;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.section-pad{ padding-block: clamp(64px, 12vw, 132px); }
+
+/* reveal */
+.js .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1); }
+.js .reveal.in{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+  .js .reveal{ opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- hero ---------- */
+.hero{ padding-top: 0; }
+.hero-head{ position: relative; padding-top: clamp(30px, 7vw, 64px); padding-right: calc(var(--gutter) + 28px); }
+.hero-eyebrow{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-eyebrow .dash{ display: inline-block; width: 26px; height: 1px; background: var(--gold); }
+.hero-brand{
+  margin: clamp(22px, 5vw, 42px) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .18em;
+  row-gap: .02em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(44px, 12.6vw, 108px);
+  line-height: .98;
+  letter-spacing: .05em;
+  color: var(--ink);
+}
+.hero-brand .w{ white-space: nowrap; }
+.hero-brand em{ font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; margin-right: .02em; }
+.hero-tagline{
+  margin: clamp(20px, 4.4vw, 34px) 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(17px, 4.5vw, 25px);
+  line-height: 1.55;
+  letter-spacing: .01em;
+  word-break: keep-all;
+}
+.hero-lead{
+  margin: 16px 0 0;
+  max-width: 38em;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.95;
+  word-break: keep-all;
+}
+.hero-vertical{
+  position: absolute;
+  right: var(--gutter);
+  top: clamp(34px, 8vw, 76px);
+  writing-mode: vertical-rl;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Hahmlet", serif;
+  font-size: 12px;
+  letter-spacing: .36em;
+  color: var(--gold);
+  line-height: 1;
+  user-select: none;
+}
+.hero-figure{
+  position: relative;
+  margin: clamp(28px, 6vw, 54px) 0 0;
+  padding: 0;
+}
+.hero-figure img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 80vh;
+  object-fit: cover;
+  object-position: 50% 36%;
+  background: #2a2620;
+}
+.hero-seal{
+  position: absolute;
+  right: var(--gutter);
+  bottom: 16px;
+  width: clamp(70px, 19vw, 96px);
+  height: clamp(70px, 19vw, 96px);
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.28));
+  pointer-events: none;
+}
+.hero-caption-bar{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.hero-caption-bar .cap-r{ letter-spacing: .06em; text-transform: none; font-size: 12px; text-align: right; color: var(--ink-2); }
+
+/* ---------- story ---------- */
+.story-grid{ display: grid; gap: clamp(28px, 6vw, 48px); margin-top: clamp(28px, 6vw, 52px); }
+.story-copy p{ margin: 0 0 1.1em; color: var(--ink-2); font-size: 14.5px; line-height: 2; word-break: keep-all; }
+.story-copy p:last-child{ margin-bottom: 0; }
+.story-copy p:first-child::first-letter{
+  font-family: var(--font-serif);
+  font-size: 1.35em;
+  color: var(--ink);
+}
+.story-figure{ margin: 0; }
+.story-figure .frame{
+  background: var(--photo-bg);
+  border: 1px solid var(--line-soft);
+  padding: clamp(6px, 1.4vw, 12px);
+}
+.story-figure img{ display: block; width: 100%; height: auto; }
+.story-figure figcaption{
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.story-figure figcaption::before{ content: "—"; color: var(--gold); flex: 0 0 auto; }
+
+.stats{
+  list-style: none;
+  margin: clamp(34px, 7vw, 58px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.stats li{ padding: 20px 10px 0 0; min-width: 0; }
+.stats li + li{ border-left: 1px solid var(--line); padding-left: clamp(12px, 2.6vw, 24px); }
+.stat-val{
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 6.8vw, 40px);
+  line-height: 1.05;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.stat-val .l-ko, .stat-val .l-ja{ font-family: var(--font-serif); font-weight: 500; letter-spacing: .06em; }
+.stat-lab{
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+/* ---------- promises ---------- */
+.promises{
+  list-style: none;
+  margin: clamp(32px, 7vw, 56px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.promises li{
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 26px 0 27px;
+  border-bottom: 1px solid var(--line);
+}
+.p-num{
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  color: var(--gold);
+}
+.p-body{ min-width: 0; }
+.p-title{
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(17px, 4.3vw, 22px);
+  line-height: 1.5;
+  letter-spacing: .005em;
+  word-break: keep-all;
+}
+.p-desc{
+  margin: 8px 0 0;
+  max-width: 48em;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.95;
+  word-break: keep-all;
+}
+
+/* ---------- lookbook ---------- */
+.lookbook{ position: relative; margin: 0; }
+.lookbook figure{ margin: 0; position: relative; }
+.lookbook img{
+  display: block;
+  width: 100%;
+  height: clamp(360px, 66vw, 640px);
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.lookbook-overlay{
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(64px, 16vw, 130px) 0 clamp(24px, 5vw, 44px);
+  background: linear-gradient(180deg, rgba(14,12,10,0) 0%, rgba(14,12,10,.42) 30%, rgba(14,12,10,.78) 62%, rgba(14,12,10,.9) 100%);
+  color: #F7F4EF;
+}
+.lookbook .kicker-row{ color: #EAD4AE; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.lookbook .kicker-row::after{ background: rgba(247,244,239,.4); }
+.lookbook-sub{ text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.lookbook-title{
+  margin: 14px 0 0;
+  max-width: 22em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(22px, 5.4vw, 40px);
+  line-height: 1.42;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  word-break: keep-all;
+  text-shadow: 0 2px 26px rgba(0,0,0,.35);
+}
+.lookbook-sub{
+  margin: 12px 0 0;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(247,244,239,.8);
+  line-height: 1.6;
+}
+
+/* ---------- collection ---------- */
+.collection{
+  background: var(--bg-elev);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.tabs{
+  display: flex;
+  gap: clamp(16px, 4vw, 28px);
+  margin: clamp(26px, 5vw, 40px) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+  max-width: 100%;
+}
+.tabs::-webkit-scrollbar{ display: none; }
+.tab{
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  background: none;
+  border: 0;
+  padding: 13px 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+}
+.tab .count{
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  opacity: .78;
+}
+.tab[aria-selected="true"]{ color: var(--ink); }
+.tab[aria-selected="true"]::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+}
+.tab[aria-selected="true"] .count{ color: var(--gold); opacity: 1; }
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+  margin-top: clamp(22px, 4.4vw, 34px);
+  min-width: 0;
+}
+@media (min-width: 560px){ .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 18px; } }
+@media (min-width: 920px){ .grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
+
+.card{
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.card-media{
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--photo-bg);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.card-media img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .8s cubic-bezier(.22,.61,.36,1);
+}
+@media (hover: hover){
+  .card:hover .card-media img{ transform: scale(1.04); }
+  .card:hover .card-name{ color: var(--gold); }
+}
+.card:active .card-media img{ transform: scale(.985); }
+.card-info{ display: flex; flex-direction: column; gap: 4px; padding-top: 11px; min-width: 0; }
+.card-no{
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: .24em;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.card-name{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--ink);
+  transition: color .3s ease;
+  word-break: keep-all;
+}
+.card-fee{
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  letter-spacing: .01em;
+}
+.card-fee .amt{ white-space: nowrap; }
+.badge{
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  background: var(--seal);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .08em;
+  padding: 5px 8px 5px;
+  border-radius: 1px;
+  white-space: nowrap;
+}
+.fineprint{
+  margin: 26px 0 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+/* ---------- contact ---------- */
+.contact-card{
+  position: relative;
+  margin-top: clamp(28px, 6vw, 50px);
+  border: 1px solid var(--line);
+  padding: clamp(24px, 6vw, 52px) clamp(20px, 5.4vw, 48px);
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(176, 143, 95, .12) 0%, rgba(176, 143, 95, 0) 46%),
+    var(--bg-elev);
+}
+.contact-card::before,
+.contact-card::after{
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+.contact-card::before{ top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.contact-card::after{ bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.contact-kicker{
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.contact-cta{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  max-width: 600px;
+}
+.cta-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--btn-bg);
+  text-decoration: none;
+  font-size: clamp(12.5px, 3.5vw, 15px);
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
+  transition: opacity .2s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+.cta-btn svg{ width: 18px; height: 18px; flex: 0 0 auto; }
+.cta-btn--primary{ background: var(--btn-bg); color: var(--btn-fg); }
+.cta-btn--ghost{ background: transparent; color: var(--ink); border-color: var(--gold); }
+.cta-btn--ghost svg{ color: var(--gold); }
+.cta-btn:active{ opacity: .82; }
+.cta-btn--ghost:active{ background: var(--line-soft); opacity: 1; }
+html[lang="ja"] .cta-btn .l-ja{ word-break: keep-all; }
+@media (hover: hover){
+  .cta-btn--primary:hover{ opacity: .9; }
+  .cta-btn--ghost:hover{ background: var(--line-soft); }
+}
+.contact-hint{ margin: 12px 0 0; font-size: 12px; color: var(--ink-3); letter-spacing: .02em; }
+.contact-facts{
+  list-style: none;
+  margin: clamp(24px, 5vw, 40px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.contact-facts li{
+  padding: 16px 12px 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.contact-facts li:nth-child(even){ padding-left: clamp(12px, 3vw, 22px); border-left: 1px solid var(--line-soft); }
+.fact-k{
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.fact-v{ font-size: 13.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+
+/* ---------- footer ---------- */
+.site-footer{
+  border-top: 1px solid var(--line);
+  padding-top: clamp(30px, 6vw, 46px);
+  padding-bottom: calc(clamp(28px, 6vw, 44px) + env(safe-area-inset-bottom));
+}
+.footer-inner{ display: flex; flex-direction: column; gap: 14px; }
+.footer-logo{
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: var(--ink);
+}
+.footer-logo em{ font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; margin-inline: .06em; }
+.footer-sub{ margin: 0; font-size: 12px; color: var(--ink-3); letter-spacing: .02em; }
+.footer-meta{
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  color: var(--ink-3);
+}
+.footer-copy{ margin: 0; font-size: 10.5px; letter-spacing: .12em; color: var(--ink-3); }
+
+/* ---------- modal ---------- */
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-backdrop{
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+.modal.is-open .modal-backdrop{ opacity: 1; }
+.modal-panel{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100dvh - 46px - env(safe-area-inset-top));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  box-shadow: var(--shadow);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(26px);
+  opacity: 0;
+  transition: transform .34s cubic-bezier(.22,.61,.36,1), opacity .24s ease;
+}
+.modal.is-open .modal-panel{ transform: none; opacity: 1; }
+.modal-close{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(251, 249, 245, .94);
+  color: #1F1D1A;
+  cursor: pointer;
+}
+.modal-close svg{ width: 15px; height: 15px; display: block; }
+.modal-media{
+  position: relative;
+  background: var(--photo-bg);
+  aspect-ratio: 1 / 1;
+  border-bottom: 1px solid var(--line-soft);
+}
+.modal-media img{ display: block; width: 100%; height: 100%; object-fit: contain; }
+.modal-body{ padding: 20px 20px 22px; }
+.modal-kicker{
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.modal-title{
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(21px, 5.6vw, 26px);
+  line-height: 1.36;
+  letter-spacing: .005em;
+  word-break: keep-all;
+}
+.modal-desc{
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.modal-facts{ margin: 18px 0 0; border-top: 1px solid var(--line); }
+.fact{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.fact dt{ color: var(--ink-3); font-size: 11.5px; letter-spacing: .06em; flex: 0 0 auto; }
+.fact dd{ margin: 0; color: var(--ink); font-weight: 500; text-align: right; line-height: 1.5; word-break: keep-all; }
+.modal-cta{
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  text-decoration: none;
+  padding: 15px 14px;
+  border-radius: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  line-height: 1.4;
+  text-align: center;
+}
+.modal-cta svg{ width: 17px; height: 17px; flex: 0 0 auto; }
+.modal-cta:active{ opacity: .86; }
+.modal-cta-group{ margin-top: 20px; display: grid; gap: 8px; }
+.modal-cta-group .modal-cta{ margin-top: 0; min-height: 48px; }
+.modal-cta--ghost{ background: transparent; color: var(--ink); border: 1px solid var(--gold); }
+.modal-cta--ghost svg{ color: var(--gold); }
+.modal-cta--ghost:active{ opacity: 1; background: var(--line-soft); }
+@media (hover: hover){
+  .modal-cta--ghost:hover{ background: var(--line-soft); }
+}
+.modal-nav{
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.modal-nav button{
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  padding: 12px 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.modal-nav button:active{ color: var(--gold); }
+.modal-count{
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+}
+
+@media (min-width: 760px){
+  .hero-head{ padding-top: 72px; }
+  .story-grid{ grid-template-columns: 1.02fr .98fr; align-items: center; gap: 60px; }
+  .promises li{ grid-template-columns: 96px minmax(0, 1fr); gap: 4px 28px; padding: 36px 0 38px; }
+  .p-num{ font-size: 40px; }
+  .contact-facts{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contact-facts li{ border-bottom: 0; padding-bottom: 4px; }
+  .contact-facts li + li{ border-left: 1px solid var(--line-soft); padding-left: 22px; }
+  .contact-facts li:nth-child(even){ padding-left: 22px; }
+  .footer-inner{ flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .modal{ align-items: center; padding: 30px; }
+  .modal-panel{
+    max-width: 900px;
+    border-radius: 6px;
+    border-bottom: 1px solid var(--line);
+    max-height: calc(100dvh - 60px);
+    padding-bottom: 0;
+    transform: translateY(10px) scale(.985);
+  }
+  .modal-inner{ display: grid; grid-template-columns: 1.04fr .96fr; align-items: stretch; }
+  .modal-media{ aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line-soft); }
+  .modal-media img{ position: absolute; inset: 0; width: 100%; height: 100%; }
+  .modal-body{ padding: 36px 34px 30px; }
+  .modal-close{ top: 14px; right: 14px; }
+}
+
+/* Japanese breaks naturally between characters; keep-all is for Korean word units only */
+html[lang="ja"] p,
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3,
+html[lang="ja"] span,
+html[lang="ja"] div,
+html[lang="ja"] li,
+html[lang="ja"] dd,
+html[lang="ja"] dt,
+html[lang="ja"] figcaption{
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="KIMONO &amp; KOREA">
+      <span class="brand-word">KIMONO <em>&amp;</em> KOREA</span>
+      <span class="brand-sub l-ko">기모노 렌탈 · 키츠케</span>
+      <span class="brand-sub l-ja">着物レンタル・着付け</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="한국어 / 日本語">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-brand">
+    <div class="wrap hero-head">
+      <p class="hero-eyebrow">
+        <span class="dash" aria-hidden="true"></span>
+        <span>SINCE 2008</span>
+        <span class="l-ko">한국 기모노 렌탈 &amp; 키츠케</span>
+        <span class="l-ja">韓国キモノレンタル・着付け</span>
+      </p>
+      <h1 class="hero-brand" id="hero-brand">
+        <span class="w">KIMONO</span>
+        <span class="w"><em>&amp;</em> KOREA</span>
+      </h1>
+      <p class="hero-tagline">
+        <span class="l-ko">한국에서 만나는,<br>정통 기모노의 아름다움</span>
+        <span class="l-ja">韓国で出会う、<br>本物のお着物の美しさ</span>
+      </p>
+      <p class="hero-lead">
+        <span class="l-ko">결혼식과 특별한 날을 위한 기모노 렌탈·키츠케. 2008년부터 한국에서 이어온 정통의 마음으로, 예약부터 반납까지 일본어로 안내합니다.</span>
+        <span class="l-ja">結婚式や特別な日のためのお着物レンタル・お着付け。2008年から韓国で続く老舗のこころで、ご予約からご返却まで日本語でご案内いたします。</span>
+      </p>
+      <span class="hero-vertical" aria-hidden="true">着物と、婚礼の美。</span>
+    </div>
+
+    <figure class="hero-figure">
+      <img src="images/hero.jpg" width="1080" height="1440" fetchpriority="high" decoding="async"
+           alt="꽃 장식 사이를 걷는 기모노와 한복 차림의 두 사람 뒷모습"
+           data-alt-ko="꽃 장식 사이를 걷는 기모노와 한복 차림의 두 사람 뒷모습"
+           data-alt-ja="花飾りの間を歩く、着物と韓服姿の二人の後ろ姿">
+      <div class="hero-seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="49" fill="rgba(247,244,239,.95)"/>
+          <circle cx="50" cy="50" r="44.5" fill="none" stroke="#8C6D46" stroke-width=".9"/>
+          <defs>
+            <path id="sealArc" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/>
+          </defs>
+          <text font-family="Bodoni Moda, Didot, serif" font-size="8.4" letter-spacing="2.3" fill="#8C6D46">
+            <textPath href="#sealArc">SINCE 2008 · KIMONO &amp; KOREA · </textPath>
+          </text>
+          <text x="50" y="59" text-anchor="middle" font-family="Hiragino Mincho ProN, Yu Mincho, Hahmlet, serif" font-size="27" fill="#1F1D1A">和</text>
+        </svg>
+      </div>
+    </figure>
+    <div class="wrap">
+      <div class="hero-caption-bar">
+        <span>SEOUL — BUSAN — DAEGU</span>
+        <span class="cap-r">
+          <span class="l-ko">한국 어디서나 이용 가능</span>
+          <span class="l-ja">韓国全国どこでもご利用いただけます</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story section-pad" id="story">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">01</span><span>BRAND STORY</span></p>
+        <span class="kanji" aria-hidden="true">心</span>
+        <h2 class="section-title">
+          <span class="l-ko">2008년부터, 한국에서 이어온 기모노</span>
+          <span class="l-ja">2008年から、韓国で紡ぐお着物</span>
+        </h2>
+      </header>
+
+      <div class="story-grid">
+        <div class="story-copy reveal">
+          <div class="l-ko">
+            <p>KIMONO&amp;KOREA는 2008년부터 한국에서 기모노 렌탈·키츠케 서비스를 이어온, 한국 기모노 업계의 개척자입니다. 결혼식을 비롯한 중요한 자리에서, 언어와 환경이 낯선 한국에서도 안심하고 기모노를 입으실 수 있도록 설립되었습니다.</p>
+            <p>예약부터 반납까지 일본어로 지원하며, 일본에서 오시는 가족과 손님께도 안심되는 서비스를 제공합니다. 고객 한 분 한 분께 정성을 다해 신뢰와 안심을 전해 드립니다.</p>
+          </div>
+          <div class="l-ja">
+            <p>KIMONO＆KOREAは、韓国での結婚式をはじめ、言葉や勝手の分からない慣れない場所での重要な席で、日本からお越しのみなさまに安心してお着物のレンタル・お着付けをお任せいただきたいという想いで設立されました。</p>
+            <p>ご予約から返却まで日本語でサポートいたしますので、どなたでもご安心してご利用ください。韓国着物レンタル業界の草分け的存在として、2008年から多くのお客様にご利用いただいております。</p>
+          </div>
+        </div>
+
+        <figure class="story-figure reveal">
+          <div class="frame">
+            <img src="images/couple.jpg" width="1000" height="635" loading="lazy" decoding="async"
+                 alt="검정 문부 하오리 하카마를 입은 신랑과 연한 하늘색 이로토메소데를 입은 신부"
+                 data-alt-ko="검정 문부 하오리 하카마를 입은 신랑과 연한 하늘색 이로토메소데를 입은 신부"
+                 data-alt-ja="黒の紋付羽織袴の新郎と、淡い水色の色留袖の新婦">
+          </div>
+          <figcaption>
+            <span class="l-ko">문부 하오리 하카마와 이로토메소데 — 신랑신부 스타일링</span>
+            <span class="l-ja">紋付羽織袴と色留袖 — 新郎新婦のスタイリング</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul class="stats reveal">
+        <li>
+          <span class="stat-val">2008</span>
+          <span class="stat-lab l-ko">한국 기모노 렌탈의 시작</span>
+          <span class="stat-lab l-ja">韓国着物レンタルの草分け</span>
+        </li>
+        <li>
+          <span class="stat-val">No.1</span>
+          <span class="stat-lab l-ko">한국 최다 기모노 디자인</span>
+          <span class="stat-lab l-ja">お着物の品揃えは韓国No.1</span>
+        </li>
+        <li>
+          <span class="stat-val">
+            <span class="l-ko">전국</span>
+            <span class="l-ja">全国</span>
+          </span>
+          <span class="stat-lab l-ko">출장 키츠케 가능</span>
+          <span class="stat-lab l-ja">出張着付けに対応</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROMISES ============ -->
+  <section class="promises-sec section-pad" id="promises" style="padding-top: 0;">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">02</span><span>FIVE PROMISES</span></p>
+        <span class="kanji" aria-hidden="true">約</span>
+        <h2 class="section-title">
+          <span class="l-ko">KIMONO&amp;KOREA의 다섯 가지 약속</span>
+          <span class="l-ja">KIMONO&amp;KOREAの五つのこだわり</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-ko">한국에서 기모노를 입는 모든 순간을 위해.</span>
+          <span class="l-ja">韓国でお着物を纏う、そのすべての瞬間のために。</span>
+        </p>
+      </header>
+
+      <ol class="promises reveal">
+        <li>
+          <span class="p-num">01</span>
+          <div class="p-body">
+            <div class="l-ko">
+              <h3 class="p-title">한국 최다 디자인 보유</h3>
+              <p class="p-desc">여성용 구로토메소데·이로토메소데·호몬기·후리소데·우치카케·시로무쿠부터 남성용 하카마하오리까지. 결혼식과 다양한 모임을 위한 정장 기모노를 가장 폭넓게 갖추고 있습니다.</p>
+            </div>
+            <div class="l-ja">
+              <h3 class="p-title">お着物の品揃えは韓国No.1</h3>
+              <p class="p-desc">女性用の黒留袖・色留袖・訪問着・振袖はもちろん、男性用の紋付羽織袴まで。結婚式をはじめ、さまざまな場面でご利用いただける正装を種類豊富に取り揃えています。</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="p-num">02</span>
+          <div class="p-body">
+            <div class="l-ko">
+              <h3 class="p-title">소품 풀세트 대여 · 세탁 불필요</h3>
+              <p class="p-desc">조리, 다비, 가방 등 착장에 필요한 소품이 모두 세트로 포함됩니다. 빈손으로 오셔도 괜찮습니다. 반납 후 클리닝도 필요 없습니다.</p>
+            </div>
+            <div class="l-ja">
+              <h3 class="p-title">一式レンタルで手ぶら利用</h3>
+              <p class="p-desc">お着物一式レンタルには、着付けに必要な小物類がすべて含まれております。足袋・肌着・草履・バッグなどご用意いただくものは一切ございません。ご返却時のクリーニングも不要です。</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="p-num">03</span>
+          <div class="p-body">
+            <div class="l-ko">
+              <h3 class="p-title">전국 출장 키츠케</h3>
+              <p class="p-desc">서울은 물론 부산·대구를 비롯해 한국 어디서나 이용하실 수 있습니다. 원하시는 장소로 직접 찾아가 키츠케를 도와드립니다.</p>
+            </div>
+            <div class="l-ja">
+              <h3 class="p-title">全国へ出張サービス</h3>
+              <p class="p-desc">ソウルはもちろん、釜山や大邱をはじめ、韓国国内どこでもご利用いただけます。お着物一式レンタル・お着付けサービスを出張でご提供します。</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="p-num">04</span>
+          <div class="p-body">
+            <div class="l-ko">
+              <h3 class="p-title">한·일 웨딩 촬영</h3>
+              <p class="p-desc">한국에서 스냅 촬영을 준비하시는 예비 신랑신부님께도 큰 호응을 얻고 있는 기모노 촬영. 한국에서도 본격적인 기모노 웨딩 포토를 경험해 보세요.</p>
+            </div>
+            <div class="l-ja">
+              <h3 class="p-title">韓国で和装撮影</h3>
+              <p class="p-desc">韓国で前撮り撮影をなさる新郎新婦様にも、ご好評いただいている和装撮影。ぜひ韓国で本格的な和装フォトウェディングをご体験ください。</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="p-num">05</span>
+          <div class="p-body">
+            <div class="l-ko">
+              <h3 class="p-title">헤어메이크업 · 통역 · 사회</h3>
+              <p class="p-desc">출장 헤어메이크업, 일본 가족을 위한 통역 안내, 일본어·한국어 사회(일본어만도 가능), 일본어 예식 순서지 제작까지. 예식의 모든 순간을 세심하게 돕습니다.</p>
+            </div>
+            <div class="l-ja">
+              <h3 class="p-title">その他、挙式サポート</h3>
+              <p class="p-desc">出張ヘアメイク、日本のご家族メインの通訳サポート、日本語と韓国語の司会（日本語のみも可能）、日本語の式次第作成。挙式のすべてをきめ細やかにサポートします。</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LOOKBOOK ============ -->
+  <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+    <figure>
+      <img src="images/wedding.jpg" width="1000" height="909" loading="lazy" decoding="async"
+           alt="한복을 입은 신부와 기모노를 입은 신부가 꽃 장식 앞에 나란히 선 모습"
+           data-alt-ko="한복을 입은 신부와 기모노를 입은 신부가 꽃 장식 앞에 나란히 선 모습"
+           data-alt-ja="韓服の花嫁と着物の花嫁が花飾りの前に並んで立つ姿">
+      <figcaption class="lookbook-overlay">
+        <div class="wrap">
+          <p class="kicker-row"><span class="num">03</span><span>LOOKBOOK — KOREA × JAPAN WEDDING</span></p>
+          <h2 class="lookbook-title" id="lookbook-title">
+            <span class="l-ko">한복과 기모노,<br>두 문화가 함께하는 결혼식</span>
+            <span class="l-ja">韓服と着物、<br>二つの文化が並ぶ結婚式</span>
+          </h2>
+          <p class="lookbook-sub">
+            <span class="l-ko">한국에서도 본격적인 기모노 웨딩 촬영</span>
+            <span class="l-ja">韓国で本格的な和装フォトウェディング</span>
+          </p>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="collection section-pad" id="collection">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">04</span><span>COLLECTION</span></p>
+        <span class="kanji" aria-hidden="true">衣</span>
+        <h2 class="section-title">
+          <span class="l-ko">기모노 컬렉션</span>
+          <span class="l-ja">お着物コレクション</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-ko">총 39점의 정장 기모노. 모든 기모노는 착장에 필요한 소품이 포함된 풀세트로 대여됩니다.</span>
+          <span class="l-ja">全39点の正装のお着物。どのお着物も、着付けに必要な小物が揃った一式レンタルです。</span>
+        </p>
+      </header>
+
+      <div class="tabs" id="tabs" role="tablist" aria-label="기모노 카테고리" data-aria-ko="기모노 카테고리" data-aria-ja="お着物のカテゴリー"></div>
+      <div class="grid" id="grid"></div>
+
+      <p class="fineprint">
+        <span class="l-ko">※ 디자인 추가금은 디자인에 따라 달라지며, 최종 금액은 문의 시 안내해 드립니다.</span>
+        <span class="l-ja">※デザイン追加料金はデザインにより異なります。最終料金はお問い合わせ時にご案内いたします。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact section-pad" id="contact">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker-row"><span class="num">05</span><span>CONTACT</span></p>
+        <span class="kanji" aria-hidden="true">縁</span>
+        <h2 class="section-title">
+          <span class="l-ko">예약과 문의</span>
+          <span class="l-ja">ご予約・お問い合わせ</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-ko">예약부터 반납까지, 한국어와 일본어 모두 편하게 도와드립니다. 원하시는 날짜와 디자인을 LINE이나 카카오톡 채널로 알려주세요.</span>
+          <span class="l-ja">ご予約からご返却まで、日本語・韓国語どちらでも承ります。ご希望の日時とお着物を、LINEまたはカカオトークでお気軽にお知らせください。</span>
+        </p>
+      </header>
+
+      <div class="contact-card reveal">
+        <p class="contact-kicker">
+          <span class="l-ko">메시지로 문의</span>
+          <span class="l-ja">メッセージでのお問い合わせ</span>
+        </p>
+        <div class="contact-cta">
+          <a class="cta-btn cta-btn--primary" href="https://lin.ee/631VgEG" target="_blank" rel="noopener" aria-label="LINE으로 문의하기" data-aria-ko="LINE으로 문의하기" data-aria-ja="LINEでお問い合わせ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v7a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.8V15H4.5A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5Z"/>
+              <path d="M7.5 8.6h9M7.5 11.4h6"/>
+            </svg>
+            <span class="l-ko">LINE으로 문의하기</span>
+            <span class="l-ja">LINEで​お問い合わせ</span>
+          </a>
+          <a class="cta-btn cta-btn--ghost" href="https://pf.kakao.com/_JSxdRxj" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의" data-aria-ko="카카오톡 채널 문의" data-aria-ja="カカオトークでお問い合わせ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v7a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.8V15H4.5A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5Z"/>
+              <path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="2.2"/>
+            </svg>
+            <span class="l-ko">카카오톡 채널 문의</span>
+            <span class="l-ja">カカオトーク​でお問い合わせ</span>
+          </a>
+        </div>
+        <p class="contact-hint">
+          <span class="l-ko">탭하면 LINE 또는 카카오톡 채널 대화가 열립니다</span>
+          <span class="l-ja">タップするとLINEまたはカカオトークのトーク画面が開きます</span>
+        </p>
+
+        <ul class="contact-facts">
+          <li>
+            <span class="fact-k"><span class="l-ko">서비스 지역</span><span class="l-ja">サービスエリア</span></span>
+            <span class="fact-v"><span class="l-ko">서울 · 부산 · 대구 · 한국 전국 출장</span><span class="l-ja">ソウル・釜山・大邱・韓国全国へ出張</span></span>
+          </li>
+          <li>
+            <span class="fact-k"><span class="l-ko">지원 언어</span><span class="l-ja">対応言語</span></span>
+            <span class="fact-v"><span class="l-ko">한국어 · 일본어</span><span class="l-ja">日本語・韓国語</span></span>
+          </li>
+          <li>
+            <span class="fact-k"><span class="l-ko">웨딩 촬영</span><span class="l-ja">和装撮影</span></span>
+            <span class="fact-v"><span class="l-ko">한·일 웨딩 촬영 상담</span><span class="l-ja">韓国での和装撮影</span></span>
+          </li>
+          <li>
+            <span class="fact-k"><span class="l-ko">헤어 · 메이크업</span><span class="l-ja">ヘアメイク</span></span>
+            <span class="fact-v"><span class="l-ko">출장 헤어메이크업 · 통역 · 사회</span><span class="l-ja">出張ヘアメイク・通訳・司会</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-logo">KIMONO <em>&amp;</em> KOREA</p>
+      <p class="footer-sub">
+        <span class="l-ko">기모노 렌탈 · 키츠케 — 2008년부터</span>
+        <span class="l-ja">着物レンタル・着付け — 2008年から</span>
+      </p>
+    </div>
+    <p class="footer-meta">SINCE 2008 · SEOUL — BUSAN — DAEGU</p>
+    <p class="footer-copy">© KIMONO &amp; KOREA</p>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="닫기" data-aria-ko="닫기" data-aria-ja="閉じる">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/>
+      </svg>
+    </button>
+    <div class="modal-inner">
+      <div class="modal-media">
+        <img id="modal-img" alt="">
+        <span class="badge" id="modal-badge" hidden>
+          <span class="l-ko">인기 No.1</span><span class="l-ja">人気 No.1</span>
+        </span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-kicker" id="modal-kicker"></p>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+        <dl class="modal-facts">
+          <div class="fact">
+            <dt><span class="l-ko">디자인 추가금</span><span class="l-ja">デザイン追加料金</span></dt>
+            <dd id="modal-fee"></dd>
+          </div>
+          <div class="fact" id="modal-note-row" hidden>
+            <dt><span class="l-ko">참고</span><span class="l-ja">備考</span></dt>
+            <dd id="modal-note"></dd>
+          </div>
+        </dl>
+        <div class="modal-cta-group">
+          <a class="modal-cta" href="https://lin.ee/631VgEG" target="_blank" rel="noopener" aria-label="이 디자인으로 LINE 문의" data-aria-ko="이 디자인으로 LINE 문의" data-aria-ja="このお着物をLINEでお問い合わせ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v7a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.8V15H4.5A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5Z"/>
+              <path d="M7.5 8.6h9M7.5 11.4h6"/>
+            </svg>
+            <span class="l-ko">이 디자인으로 LINE 문의</span>
+            <span class="l-ja">このお着物をLINEでお問い合わせ</span>
+          </a>
+          <a class="modal-cta modal-cta--ghost" href="https://pf.kakao.com/_JSxdRxj" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의" data-aria-ko="카카오톡 채널 문의" data-aria-ja="カカオトークでお問い合わせ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v7a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.8V15H4.5A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5Z"/>
+              <path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="2.2"/>
+            </svg>
+            <span class="l-ko">카카오톡 채널 문의</span>
+            <span class="l-ja">カカオトークでお問い合わせ</span>
+          </a>
+        </div>
+        <div class="modal-nav">
+          <button type="button" id="modal-prev" aria-label="이전 디자인" data-aria-ko="이전 디자인" data-aria-ja="前のお着物">‹ <span class="l-ko">이전</span><span class="l-ja">前へ</span></button>
+          <span class="modal-count" id="modal-count"></span>
+          <button type="button" id="modal-next" aria-label="다음 디자인" data-aria-ko="다음 디자인" data-aria-ja="次のお着物"><span class="l-ko">다음</span><span class="l-ja">次へ</span> ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  var ITEMS = [{"id":"kuro-3","cat":"kuro","tab":"kuro","no":3,"img":"gal-kuro-03.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-5","cat":"kuro","tab":"kuro","no":5,"img":"gal-kuro-05.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-6","cat":"kuro","tab":"kuro","no":6,"img":"gal-kuro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-7","cat":"kuro","tab":"kuro","no":7,"img":"gal-kuro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-8","cat":"kuro","tab":"kuro","no":8,"img":"gal-kuro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-9","cat":"kuro","tab":"kuro","no":9,"img":"gal-kuro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-10","cat":"kuro","tab":"kuro","no":10,"img":"gal-kuro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-11","cat":"kuro","tab":"kuro","no":11,"img":"gal-kuro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-12","cat":"kuro","tab":"kuro","no":12,"img":"gal-kuro-12.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-13","cat":"kuro","tab":"kuro","no":13,"img":"gal-kuro-13.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-14","cat":"kuro","tab":"kuro","no":14,"img":"gal-kuro-14.jpg","fee":77000,"popular":false,"note":null},{"id":"kuro-15","cat":"kuro","tab":"kuro","no":15,"img":"gal-kuro-15.jpg","fee":55000,"popular":true,"note":null},{"id":"kuro-16","cat":"kuro","tab":"kuro","no":16,"img":"gal-kuro-16.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-17","cat":"kuro","tab":"kuro","no":17,"img":"gal-kuro-17.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-18","cat":"kuro","tab":"kuro","no":18,"img":"gal-kuro-18.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-1","cat":"iro","tab":"iro","no":1,"img":"gal-iro-01.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-2","cat":"iro","tab":"iro","no":2,"img":"gal-iro-02.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-3","cat":"iro","tab":"iro","no":3,"img":"gal-iro-03.jpg","fee":null,"popular":false,"note":null},{"id":"iro-5","cat":"iro","tab":"iro","no":5,"img":"gal-iro-05.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-6","cat":"iro","tab":"iro","no":6,"img":"gal-iro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-7","cat":"iro","tab":"iro","no":7,"img":"gal-iro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-8","cat":"iro","tab":"iro","no":8,"img":"gal-iro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-9","cat":"iro","tab":"iro","no":9,"img":"gal-iro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-10","cat":"iro","tab":"iro","no":10,"img":"gal-iro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-11","cat":"iro","tab":"iro","no":11,"img":"gal-iro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"hakama-1","cat":"hakama","tab":"hakama","no":1,"img":"gal-hakama-01.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"hakama-2","cat":"hakama","tab":"hakama","no":2,"img":"gal-hakama-02.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"uchikake-1","cat":"uchikake","tab":"shiromuku","no":1,"img":"gal-uchikake-01.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-2","cat":"uchikake","tab":"shiromuku","no":2,"img":"gal-uchikake-02.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-3","cat":"uchikake","tab":"shiromuku","no":3,"img":"gal-uchikake-03.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-4","cat":"uchikake","tab":"shiromuku","no":4,"img":"gal-uchikake-04.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-5","cat":"uchikake","tab":"shiromuku","no":5,"img":"gal-uchikake-05.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-6","cat":"uchikake","tab":"shiromuku","no":6,"img":"gal-uchikake-06.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-7","cat":"uchikake","tab":"shiromuku","no":7,"img":"gal-uchikake-07.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-8","cat":"uchikake","tab":"shiromuku","no":8,"img":"gal-uchikake-08.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-9","cat":"uchikake","tab":"shiromuku","no":9,"img":"gal-uchikake-09.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-10","cat":"uchikake","tab":"shiromuku","no":10,"img":"gal-uchikake-10.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-1","cat":"shiromuku","tab":"shiromuku","no":1,"img":"gal-shiromuku-01.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-2","cat":"shiromuku","tab":"shiromuku","no":2,"img":"gal-shiromuku-02.jpg","fee":null,"popular":false,"note":null}];
+
+  var TABS = [
+    { id: 'all',      ko: '전체',              ja: 'すべて' },
+    { id: 'kuro',     ko: '구로토메소데',       ja: '黒留袖' },
+    { id: 'iro',      ko: '이로토메소데',       ja: '色留袖' },
+    { id: 'hakama',   ko: '남성 하카마',        ja: '紋付羽織袴' },
+    { id: 'shiromuku',ko: '시로무쿠·우치카케',  ja: '白無垢・打掛' }
+  ];
+
+  var DESC = {
+    kuro: {
+      ko: '격식 있는 자리에서 가장 예우를 갖춘 정장 기모노. 검은 바탕 위에 화려한 문양이 돋보입니다.',
+      ja: '格調高い席にふさわしい最上位の正装。黒地に映える華やかな文様が魅力です。'
+    },
+    iro: {
+      ko: '결혼식을 비롯한 공식 자리에서 사랑받는 컬러 정장 기모노. 화사한 색감이 우아함을 더합니다.',
+      ja: '結婚式をはじめとする公式の席に愛される色留袖。華やかな色合いが上品さを添えます。'
+    },
+    hakama: {
+      ko: '신랑과 남성 하객을 위한 정통 남성 정장. 문장이 들어간 하오리와 하카마가 한 세트입니다.',
+      ja: '新郎や男性ゲストのための正統な男式正装。紋付の羽織と袴がセットになっています。'
+    },
+    uchikake: {
+      ko: '화려한 자수와 문양이 어우러진 정통 우치카케. 시로무쿠 위에 겹쳐 입는 예복입니다.',
+      ja: '華やかな刺繍と文様が重なる伝統的な打掛。白無垢の上に重ねて羽織る婚礼の礼装です。'
+    },
+    shiromuku: {
+      ko: '순백의 정통 시로무쿠. 장식을 절제할수록 더욱 빛나는 예식의 주인공입니다.',
+      ja: '純白の伝統的な白無垢。装飾を抑えるほどに映える、挙式の主役です。'
+    }
+  };
+
+  var TITLES = {
+    ko: 'KIMONO & KOREA — 기모노 렌탈·키츠케',
+    ja: 'KIMONO & KOREA — 着物レンタル・着付け'
+  };
+
+  var state = { lang: document.documentElement.lang === 'ja' ? 'ja' : 'ko', filter: 'all', idx: 0 };
+  var list = [];
+  var lastCard = null;
+  var closeTimer = null;
+
+  var tabsEl = document.getElementById('tabs');
+  var gridEl = document.getElementById('grid');
+  var modal = document.getElementById('modal');
+  var modalPanel = document.getElementById('modal-panel');
+  var modalImg = document.getElementById('modal-img');
+  var modalBadge = document.getElementById('modal-badge');
+  var modalKicker = document.getElementById('modal-kicker');
+  var modalTitle = document.getElementById('modal-title');
+  var modalDesc = document.getElementById('modal-desc');
+  var modalFee = document.getElementById('modal-fee');
+  var modalNoteRow = document.getElementById('modal-note-row');
+  var modalNote = document.getElementById('modal-note');
+  var modalCount = document.getElementById('modal-count');
+  var modalPrev = document.getElementById('modal-prev');
+  var modalNext = document.getElementById('modal-next');
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pad2(n){ return n < 10 ? '0' + n : String(n); }
+
+  function nameFor(it, lang){
+    var k = it.cat;
+    if (lang === 'ja'){
+      if (k === 'kuro') return '黒留袖';
+      if (k === 'iro') return '色留袖';
+      if (k === 'hakama') return it.no === 1 ? '紋付羽織袴（黒）' : '紋付羽織袴（グレー）';
+      if (k === 'uchikake') return '打掛';
+      return '白無垢';
+    }
+    if (k === 'kuro') return '구로토메소데';
+    if (k === 'iro') return '이로토메소데';
+    if (k === 'hakama') return it.no === 1 ? '문부 하오리 하카마 (검정)' : '문부 하오리 하카마 (회색)';
+    if (k === 'uchikake') return '우치카케';
+    return '시로무쿠';
+  }
+  function titleFor(it, lang){
+    if (it.cat === 'hakama') return nameFor(it, lang);
+    return nameFor(it, lang) + (lang === 'ja' ? ' ' + it.no + '番' : ' ' + it.no + '호');
+  }
+  function matches(it, f){
+    if (f === 'all') return true;
+    return it.tab === f;
+  }
+  function filtered(){
+    return ITEMS.filter(function(it){ return matches(it, state.filter); });
+  }
+
+  function tabCount(id){
+    if (id === 'all') return ITEMS.length;
+    return ITEMS.filter(function(it){ return it.tab === id; }).length;
+  }
+
+  function renderTabs(){
+    var html = '';
+    TABS.forEach(function(t){
+      var sel = state.filter === t.id;
+      html += '<button type="button" class="tab" role="tab" data-filter="' + t.id + '" aria-selected="' + (sel ? 'true' : 'false') + '">' +
+        '<span class="l-ko">' + t.ko + '</span><span class="l-ja">' + t.ja + '</span>' +
+        '<span class="count">' + tabCount(t.id) + '</span>' +
+        '</button>';
+    });
+    tabsEl.innerHTML = html;
+  }
+
+  function feeTextCard(it){
+    if (it.fee == null){
+      return '<span class="l-ko">추가금 없음</span><span class="l-ja">追加料金なし</span>';
+    }
+    var f = fmt(it.fee);
+    return '<span class="l-ko">디자인 추가금 <span class="amt">' + f + '원</span></span>' +
+           '<span class="l-ja">デザイン追加料金 <span class="amt">' + f + 'ウォン</span></span>';
+  }
+  function feeTextModal(it){
+    if (it.fee == null){
+      return '<span class="l-ko">없음</span><span class="l-ja">なし</span>';
+    }
+    var f = fmt(it.fee);
+    return '<span class="l-ko">' + f + '원</span><span class="l-ja">' + f + 'ウォン</span>';
+  }
+
+  function cardHTML(it){
+    var badge = it.popular
+      ? '<span class="badge"><span class="l-ko">인기 No.1</span><span class="l-ja">人気 No.1</span></span>'
+      : '';
+    return '<button type="button" class="card" data-id="' + it.id + '" aria-haspopup="dialog">' +
+      '<span class="card-media">' + badge +
+        '<img src="images/' + it.img + '" alt="" width="720" height="720" loading="lazy" decoding="async">' +
+      '</span>' +
+      '<span class="card-info">' +
+        '<span class="card-no">NO. ' + pad2(it.no) + '</span>' +
+        '<span class="card-name"><span class="l-ko">' + nameFor(it, 'ko') + '</span><span class="l-ja">' + nameFor(it, 'ja') + '</span></span>' +
+        '<span class="card-fee">' + feeTextCard(it) + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function renderGrid(){
+    list = filtered();
+    gridEl.innerHTML = list.map(cardHTML).join('');
+  }
+
+  function renderModal(){
+    var it = list[state.idx];
+    if (!it) return;
+    modalImg.src = 'images/' + it.img;
+    modalImg.setAttribute('data-alt-ko', titleFor(it, 'ko') + ' 사진');
+    modalImg.setAttribute('data-alt-ja', titleFor(it, 'ja') + 'の写真');
+    modalBadge.hidden = !it.popular;
+    modalKicker.innerHTML = '<span class="l-ko">' + nameFor(it, 'ko') + '</span><span class="l-ja">' + nameFor(it, 'ja') + '</span>';
+    modalTitle.innerHTML = '<span class="l-ko">' + titleFor(it, 'ko') + '</span><span class="l-ja">' + titleFor(it, 'ja') + '</span>';
+    var d = DESC[it.cat];
+    modalDesc.innerHTML = '<span class="l-ko">' + d.ko + '</span><span class="l-ja">' + d.ja + '</span>';
+    modalFee.innerHTML = feeTextModal(it);
+    if (it.note){
+      modalNoteRow.hidden = false;
+      modalNote.innerHTML = '<span class="l-ko">' + it.note.ko + '</span><span class="l-ja">' + it.note.ja + '</span>';
+    } else {
+      modalNoteRow.hidden = true;
+      modalNote.innerHTML = '';
+    }
+    modalCount.textContent = (state.idx + 1) + ' / ' + list.length;
+    applyAlts(state.lang);
+  }
+
+  function applyAlts(lang){
+    var attr = 'data-alt-' + lang;
+    var nodes = document.querySelectorAll('[data-alt-ko]');
+    for (var i = 0; i < nodes.length; i++){
+      var v = nodes[i].getAttribute(attr);
+      if (v) nodes[i].setAttribute('alt', v);
+    }
+    var ariaNodes = document.querySelectorAll('[data-aria-ko]');
+    for (var j = 0; j < ariaNodes.length; j++){
+      var a = ariaNodes[j].getAttribute('data-aria-' + lang);
+      if (a) ariaNodes[j].setAttribute('aria-label', a);
+    }
+  }
+
+  function setLang(lang){
+    state.lang = lang === 'ja' ? 'ja' : 'ko';
+    document.documentElement.lang = state.lang;
+    document.title = TITLES[state.lang];
+    var btns = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
+    }
+    applyAlts(state.lang);
+    try { localStorage.setItem('kk-lang', state.lang); } catch (e) {}
+    if (!modal.hidden) renderModal();
+  }
+
+  function openModal(id){
+    list = filtered();
+    var i = -1;
+    for (var k = 0; k < list.length; k++){ if (list[k].id === id){ i = k; break; } }
+    if (i < 0) return;
+    state.idx = i;
+    lastCard = gridEl.querySelector('.card[data-id="' + id + '"]');
+    if (closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
+    renderModal();
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ modal.classList.add('is-open'); });
+    });
+    var closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) setTimeout(function(){ closeBtn.focus(); }, 60);
+  }
+
+  function closeModal(){
+    modal.classList.remove('is-open');
+    document.documentElement.classList.remove('modal-open');
+    closeTimer = setTimeout(function(){
+      modal.hidden = true;
+      closeTimer = null;
+    }, 220);
+    if (lastCard && document.contains(lastCard)) lastCard.focus();
+  }
+
+  function stepModal(delta){
+    if (!list.length) return;
+    state.idx = (state.idx + delta + list.length) % list.length;
+    renderModal();
+    var panel = modalPanel;
+    if (panel) panel.scrollTop = 0;
+  }
+
+  // Events
+  document.addEventListener('click', function(e){
+    var langBtn = e.target.closest ? e.target.closest('[data-set-lang]') : null;
+    if (langBtn){ setLang(langBtn.getAttribute('data-set-lang')); return; }
+    var tab = e.target.closest ? e.target.closest('.tab') : null;
+    if (tab){
+      var f = tab.getAttribute('data-filter');
+      if (f && f !== state.filter){
+        state.filter = f;
+        renderTabs();
+        var newTab = tabsEl.querySelector('.tab[data-filter="' + f + '"]');
+        if (newTab){
+          if (newTab.scrollIntoView) newTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+          newTab.focus({ preventScroll: true });
+        }
+        renderGrid();
+      }
+      return;
+    }
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card){ openModal(card.getAttribute('data-id')); return; }
+    var closer = e.target.closest ? e.target.closest('[data-close]') : null;
+    if (closer && modal.contains(closer)){ closeModal(); return; }
+  });
+
+  modalPrev.addEventListener('click', function(){ stepModal(-1); });
+  modalNext.addEventListener('click', function(){ stepModal(1); });
+
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape'){ e.preventDefault(); closeModal(); return; }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); stepModal(-1); return; }
+    if (e.key === 'ArrowRight'){ e.preventDefault(); stepModal(1); return; }
+    if (e.key === 'Tab'){
+      var focusables = modalPanel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // Init
+  document.title = TITLES[state.lang];
+  var langBtns = document.querySelectorAll('[data-set-lang]');
+  for (var b = 0; b < langBtns.length; b++){
+    langBtns[b].setAttribute('aria-pressed', langBtns[b].getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
+  }
+  renderTabs();
+  renderGrid();
+  applyAlts(state.lang);
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    var revs = document.querySelectorAll('.reveal');
+    for (var r = 0; r < revs.length; r++) io.observe(revs[r]);
+  } else {
+    var revAll = document.querySelectorAll('.reveal');
+    for (var r2 = 0; r2 < revAll.length; r2++) revAll[r2].classList.add('in');
+  }
+})();
+</script>
+</body>
+</html>
