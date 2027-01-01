@@ -715,6 +715,96 @@ section{ scroll-margin-top: 72px; }
   color: var(--ink-2);
   margin-left: .14em;
 }
+/* hair & makeup: kizuke set vs stand-alone */
+.hair-panel{
+  margin: 0;
+  padding: clamp(18px, 4vw, 24px) 0 clamp(20px, 4.2vw, 28px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.hair-head{ display: grid; gap: 6px; }
+.hair-title{
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(15px, 4.1vw, 17.5px);
+  line-height: 1.55;
+  letter-spacing: .005em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.hair-desc{
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.hair-groups{
+  margin-top: clamp(14px, 3.2vw, 20px);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.hair-group{
+  padding: 14px 16px 5px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.hair-label{
+  margin: 0;
+  padding-bottom: 10px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--gold);
+  word-break: keep-all;
+}
+.hair-label small,
+.hair-line dt small{
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: .86em;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.hair-prices{ margin: 0; }
+.hair-line{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.hair-line dt{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(14.5px, 3.9vw, 16px);
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.hair-val{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(19px, 5vw, 24px);
+  line-height: 1.2;
+  letter-spacing: .015em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hair-val .won{
+  font-family: var(--font-serif);
+  font-size: .6em;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  margin-left: .14em;
+}
 .price-notes{
   list-style: none;
   margin: clamp(22px, 4.4vw, 34px) 0 0;
@@ -1494,19 +1584,42 @@ html[lang="ja"] figcaption{
           </div>
           <span class="price-val"><span class="l-ko">165,000<span class="won">원~</span></span><span class="l-ja">165,000<span class="won">ウォン〜</span></span></span>
         </li>
-        <li class="price-row">
-          <div class="price-info">
-            <span class="price-name"><span class="l-ko">출장 헤어메이크업 (여성 세트)</span><span class="l-ja">出張ヘアメイク（女性セット）</span></span>
-            <span class="price-note"><span class="l-ko">단품 220,000원</span><span class="l-ja">単品 220,000ウォン</span></span>
+        <li class="hair-panel">
+          <div class="hair-head">
+            <h3 class="hair-title"><span class="l-ko">출장 헤어·메이크업</span><span class="l-ja">出張ヘアメイク</span></h3>
+            <p class="hair-desc">
+              <span class="l-ko">키츠케(착장) 세트와 함께 이용하시는지, 기모노·키츠케 없이 헤어·메이크업만 단품으로 이용하시는지에 따라 요금이 다릅니다.</span>
+              <span class="l-ja">着付けとセットでご利用か、お着物・お着付けなしでヘアメイクのみの単品かで料金が異なります。</span>
+            </p>
           </div>
-          <span class="price-val"><span class="l-ko">165,000<span class="won">원</span></span><span class="l-ja">165,000<span class="won">ウォン</span></span></span>
-        </li>
-        <li class="price-row">
-          <div class="price-info">
-            <span class="price-name"><span class="l-ko">출장 헤어메이크업 (남성 세트)</span><span class="l-ja">出張ヘアメイク（男性セット）</span></span>
-            <span class="price-note"><span class="l-ko">단품 77,000원</span><span class="l-ja">単品 77,000ウォン</span></span>
+          <div class="hair-groups">
+            <div class="hair-group">
+              <p class="hair-label"><span class="l-ko">키츠케 세트 이용 시</span><span class="l-ja">着付けとセット</span></p>
+              <dl class="hair-prices">
+                <div class="hair-line">
+                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span></dt>
+                  <dd class="hair-val"><span class="l-ko">165,000<span class="won">원</span></span><span class="l-ja">165,000<span class="won">ウォン</span></span></dd>
+                </div>
+                <div class="hair-line">
+                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span></dt>
+                  <dd class="hair-val"><span class="l-ko">55,000<span class="won">원</span></span><span class="l-ja">55,000<span class="won">ウォン</span></span></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="hair-group">
+              <p class="hair-label"><span class="l-ko">단품만 이용 시 <small>(기모노·키츠케 미이용)</small></span><span class="l-ja">単品利用<small>（お着付けなし）</small></span></p>
+              <dl class="hair-prices">
+                <div class="hair-line">
+                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span></dt>
+                  <dd class="hair-val"><span class="l-ko">220,000<span class="won">원</span></span><span class="l-ja">220,000<span class="won">ウォン</span></span></dd>
+                </div>
+                <div class="hair-line">
+                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span></dt>
+                  <dd class="hair-val"><span class="l-ko">77,000<span class="won">원</span></span><span class="l-ja">77,000<span class="won">ウォン</span></span></dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <span class="price-val"><span class="l-ko">55,000<span class="won">원</span></span><span class="l-ja">55,000<span class="won">ウォン</span></span></span>
         </li>
         <li class="price-row">
           <div class="price-info">
