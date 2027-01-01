@@ -641,6 +641,7 @@ section{ scroll-margin-top: 72px; }
   border-radius: 1px;
   white-space: nowrap;
 }
+.badge.badge-new{ background: var(--gold); }
 .fineprint{
   margin: 26px 0 0;
   font-size: 11.5px;
@@ -1443,8 +1444,8 @@ html[lang="ja"] figcaption{
           <span class="l-ja">お着物コレクション</span>
         </h2>
         <p class="section-sub">
-          <span class="l-ko">총 39점의 정장 기모노. 모든 기모노는 착장에 필요한 소품이 포함된 풀세트로 대여됩니다.</span>
-          <span class="l-ja">全39点の正装のお着物。どのお着物も、着付けに必要な小物が揃った一式レンタルです。</span>
+          <span class="l-ko">총 58점의 정장 기모노. 모든 기모노는 착장에 필요한 소품이 포함된 풀세트로 대여됩니다.</span>
+          <span class="l-ja">全58点の正装のお着物。どのお着物も、着付けに必要な小物が揃った一式レンタルです。</span>
         </p>
       </header>
 
@@ -1787,12 +1788,14 @@ html[lang="ja"] figcaption{
   'use strict';
   document.documentElement.classList.add('js');
 
-  var ITEMS = [{"id":"kuro-3","cat":"kuro","tab":"kuro","no":3,"img":"gal-kuro-03.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-5","cat":"kuro","tab":"kuro","no":5,"img":"gal-kuro-05.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-6","cat":"kuro","tab":"kuro","no":6,"img":"gal-kuro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-7","cat":"kuro","tab":"kuro","no":7,"img":"gal-kuro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-8","cat":"kuro","tab":"kuro","no":8,"img":"gal-kuro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-9","cat":"kuro","tab":"kuro","no":9,"img":"gal-kuro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-10","cat":"kuro","tab":"kuro","no":10,"img":"gal-kuro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-11","cat":"kuro","tab":"kuro","no":11,"img":"gal-kuro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-12","cat":"kuro","tab":"kuro","no":12,"img":"gal-kuro-12.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-13","cat":"kuro","tab":"kuro","no":13,"img":"gal-kuro-13.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-14","cat":"kuro","tab":"kuro","no":14,"img":"gal-kuro-14.jpg","fee":77000,"popular":false,"note":null},{"id":"kuro-15","cat":"kuro","tab":"kuro","no":15,"img":"gal-kuro-15.jpg","fee":55000,"popular":true,"note":null},{"id":"kuro-16","cat":"kuro","tab":"kuro","no":16,"img":"gal-kuro-16.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-17","cat":"kuro","tab":"kuro","no":17,"img":"gal-kuro-17.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-18","cat":"kuro","tab":"kuro","no":18,"img":"gal-kuro-18.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-1","cat":"iro","tab":"iro","no":1,"img":"gal-iro-01.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-2","cat":"iro","tab":"iro","no":2,"img":"gal-iro-02.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-3","cat":"iro","tab":"iro","no":3,"img":"gal-iro-03.jpg","fee":null,"popular":false,"note":null},{"id":"iro-5","cat":"iro","tab":"iro","no":5,"img":"gal-iro-05.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-6","cat":"iro","tab":"iro","no":6,"img":"gal-iro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-7","cat":"iro","tab":"iro","no":7,"img":"gal-iro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-8","cat":"iro","tab":"iro","no":8,"img":"gal-iro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-9","cat":"iro","tab":"iro","no":9,"img":"gal-iro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-10","cat":"iro","tab":"iro","no":10,"img":"gal-iro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-11","cat":"iro","tab":"iro","no":11,"img":"gal-iro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"hakama-1","cat":"hakama","tab":"hakama","no":1,"img":"gal-hakama-01.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"hakama-2","cat":"hakama","tab":"hakama","no":2,"img":"gal-hakama-02.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"uchikake-1","cat":"uchikake","tab":"shiromuku","no":1,"img":"gal-uchikake-01.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-2","cat":"uchikake","tab":"shiromuku","no":2,"img":"gal-uchikake-02.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-3","cat":"uchikake","tab":"shiromuku","no":3,"img":"gal-uchikake-03.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-4","cat":"uchikake","tab":"shiromuku","no":4,"img":"gal-uchikake-04.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-5","cat":"uchikake","tab":"shiromuku","no":5,"img":"gal-uchikake-05.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-6","cat":"uchikake","tab":"shiromuku","no":6,"img":"gal-uchikake-06.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-7","cat":"uchikake","tab":"shiromuku","no":7,"img":"gal-uchikake-07.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-8","cat":"uchikake","tab":"shiromuku","no":8,"img":"gal-uchikake-08.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-9","cat":"uchikake","tab":"shiromuku","no":9,"img":"gal-uchikake-09.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-10","cat":"uchikake","tab":"shiromuku","no":10,"img":"gal-uchikake-10.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-1","cat":"shiromuku","tab":"shiromuku","no":1,"img":"gal-shiromuku-01.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-2","cat":"shiromuku","tab":"shiromuku","no":2,"img":"gal-shiromuku-02.jpg","fee":null,"popular":false,"note":null}];
+  var ITEMS = [{"id":"kuro-3","cat":"kuro","tab":"kuro","no":3,"img":"gal-kuro-03.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-5","cat":"kuro","tab":"kuro","no":5,"img":"gal-kuro-05.jpg","fee":null,"popular":false,"note":null},{"id":"kuro-6","cat":"kuro","tab":"kuro","no":6,"img":"gal-kuro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-7","cat":"kuro","tab":"kuro","no":7,"img":"gal-kuro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-8","cat":"kuro","tab":"kuro","no":8,"img":"gal-kuro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-9","cat":"kuro","tab":"kuro","no":9,"img":"gal-kuro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-10","cat":"kuro","tab":"kuro","no":10,"img":"gal-kuro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-11","cat":"kuro","tab":"kuro","no":11,"img":"gal-kuro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-12","cat":"kuro","tab":"kuro","no":12,"img":"gal-kuro-12.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-13","cat":"kuro","tab":"kuro","no":13,"img":"gal-kuro-13.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-14","cat":"kuro","tab":"kuro","no":14,"img":"gal-kuro-14.jpg","fee":77000,"popular":false,"note":null},{"id":"kuro-15","cat":"kuro","tab":"kuro","no":15,"img":"gal-kuro-15.jpg","fee":55000,"popular":true,"note":null},{"id":"kuro-16","cat":"kuro","tab":"kuro","no":16,"img":"gal-kuro-16.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-17","cat":"kuro","tab":"kuro","no":17,"img":"gal-kuro-17.jpg","fee":33000,"popular":false,"note":null},{"id":"kuro-18","cat":"kuro","tab":"kuro","no":18,"img":"gal-kuro-18.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-1","cat":"iro","tab":"iro","no":1,"img":"gal-iro-01.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-2","cat":"iro","tab":"iro","no":2,"img":"gal-iro-02.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-3","cat":"iro","tab":"iro","no":3,"img":"gal-iro-03.jpg","fee":null,"popular":false,"note":null},{"id":"iro-5","cat":"iro","tab":"iro","no":5,"img":"gal-iro-05.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-6","cat":"iro","tab":"iro","no":6,"img":"gal-iro-06.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-7","cat":"iro","tab":"iro","no":7,"img":"gal-iro-07.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-8","cat":"iro","tab":"iro","no":8,"img":"gal-iro-08.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-9","cat":"iro","tab":"iro","no":9,"img":"gal-iro-09.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-10","cat":"iro","tab":"iro","no":10,"img":"gal-iro-10.jpg","fee":33000,"popular":false,"note":null},{"id":"iro-11","cat":"iro","tab":"iro","no":11,"img":"gal-iro-11.jpg","fee":33000,"popular":false,"note":null},{"id":"homongi-1","cat":"homongi","tab":"homongi","no":1,"img":"gal-homongi-01.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"homongi-2","cat":"homongi","tab":"homongi","no":2,"img":"gal-homongi-02.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"homongi-3","cat":"homongi","tab":"homongi","no":3,"img":"gal-homongi-03.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"homongi-4","cat":"homongi","tab":"homongi","no":4,"img":"gal-homongi-04.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"homongi-5","cat":"homongi","tab":"homongi","no":5,"img":"gal-homongi-05.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"homongi-6","cat":"homongi","tab":"homongi","no":6,"img":"gal-homongi-06.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"homongi-7","cat":"homongi","tab":"homongi","no":7,"img":"gal-homongi-07.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-1","cat":"hurisode","tab":"hurisode","no":1,"img":"gal-hurisode-01.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"hurisode-2","cat":"hurisode","tab":"hurisode","no":2,"img":"gal-hurisode-02.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"hurisode-3","cat":"hurisode","tab":"hurisode","no":3,"img":"gal-hurisode-03.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"hurisode-6","cat":"hurisode","tab":"hurisode","no":6,"img":"gal-hurisode-06.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"hurisode-9","cat":"hurisode","tab":"hurisode","no":9,"img":"gal-hurisode-09.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-10","cat":"hurisode","tab":"hurisode","no":10,"img":"gal-hurisode-10.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-11","cat":"hurisode","tab":"hurisode","no":11,"img":"gal-hurisode-11.jpg","fee":33000,"popular":true,"isNew":false,"note":null},{"id":"hurisode-12","cat":"hurisode","tab":"hurisode","no":12,"img":"gal-hurisode-12.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-13","cat":"hurisode","tab":"hurisode","no":13,"img":"gal-hurisode-13.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-14","cat":"hurisode","tab":"hurisode","no":14,"img":"gal-hurisode-14.jpg","fee":33000,"popular":false,"isNew":false,"note":null},{"id":"hurisode-15","cat":"hurisode","tab":"hurisode","no":15,"img":"gal-hurisode-15.jpg","fee":null,"popular":false,"isNew":false,"note":null},{"id":"hurisode-16","cat":"hurisode","tab":"hurisode","no":16,"img":"gal-hurisode-16.jpg","fee":55000,"popular":false,"isNew":true,"note":null},{"id":"hakama-1","cat":"hakama","tab":"hakama","no":1,"img":"gal-hakama-01.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"hakama-2","cat":"hakama","tab":"hakama","no":2,"img":"gal-hakama-02.jpg","fee":33000,"popular":false,"note":{"ko":"권장 키 165–174cm · 하카마 디자인은 키에 따라 달라집니다.","ja":"対応身長 165〜174cm／袴のデザインは身長によって変わります。"}},{"id":"uchikake-1","cat":"uchikake","tab":"shiromuku","no":1,"img":"gal-uchikake-01.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-2","cat":"uchikake","tab":"shiromuku","no":2,"img":"gal-uchikake-02.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-3","cat":"uchikake","tab":"shiromuku","no":3,"img":"gal-uchikake-03.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-4","cat":"uchikake","tab":"shiromuku","no":4,"img":"gal-uchikake-04.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 흰색","ja":"中の着物：白色"}},{"id":"uchikake-5","cat":"uchikake","tab":"shiromuku","no":5,"img":"gal-uchikake-05.jpg","fee":null,"popular":false,"note":{"ko":"안쪽 기모노 — 분홍색","ja":"中の着物：ピンク色"}},{"id":"uchikake-6","cat":"uchikake","tab":"shiromuku","no":6,"img":"gal-uchikake-06.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-7","cat":"uchikake","tab":"shiromuku","no":7,"img":"gal-uchikake-07.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-8","cat":"uchikake","tab":"shiromuku","no":8,"img":"gal-uchikake-08.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-9","cat":"uchikake","tab":"shiromuku","no":9,"img":"gal-uchikake-09.jpg","fee":null,"popular":false,"note":null},{"id":"uchikake-10","cat":"uchikake","tab":"shiromuku","no":10,"img":"gal-uchikake-10.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-1","cat":"shiromuku","tab":"shiromuku","no":1,"img":"gal-shiromuku-01.jpg","fee":null,"popular":false,"note":null},{"id":"shiromuku-2","cat":"shiromuku","tab":"shiromuku","no":2,"img":"gal-shiromuku-02.jpg","fee":null,"popular":false,"note":null}];
 
   var TABS = [
     { id: 'all',      ko: '전체',              ja: 'すべて' },
     { id: 'kuro',     ko: '구로토메소데',       ja: '黒留袖' },
     { id: 'iro',      ko: '이로토메소데',       ja: '色留袖' },
+    { id: 'homongi',  ko: '호몬기',            ja: '訪問着' },
+    { id: 'hurisode', ko: '후리소데',           ja: '振袖' },
     { id: 'hakama',   ko: '남성 하카마',        ja: '紋付羽織袴' },
     { id: 'shiromuku',ko: '시로무쿠·우치카케',  ja: '白無垢・打掛' }
   ];
@@ -1805,6 +1808,14 @@ html[lang="ja"] figcaption{
     iro: {
       ko: '결혼식을 비롯한 공식 자리에서 사랑받는 컬러 정장 기모노. 화사한 색감이 우아함을 더합니다.',
       ja: '結婚式をはじめとする公式の席に愛される色留袖。華やかな色合いが上品さを添えます。'
+    },
+    homongi: {
+      ko: '결혼식 등 격식 있는 자리에 어울리는 우아한 정장 기모노. 그림처럼 펼쳐진 문양이 우아함을 더합니다.',
+      ja: '結婚式など格式ある席にふさわしい優雅な訪問着。絵画のような文様が上品さを添えます。'
+    },
+    hurisode: {
+      ko: '미혼 여성의 정장으로, 화사한 색과 풍성한 문양이 젊고 화려한 분위기를 살립니다.',
+      ja: '未婚女性の正装。華やかな色使いと豊かな文様が、若々しく華やかな印象を演出します。'
     },
     hakama: {
       ko: '신랑과 남성 하객을 위한 정통 남성 정장. 문장이 들어간 하오리와 하카마가 한 세트입니다.',
@@ -1854,12 +1865,16 @@ html[lang="ja"] figcaption{
     if (lang === 'ja'){
       if (k === 'kuro') return '黒留袖';
       if (k === 'iro') return '色留袖';
+      if (k === 'homongi') return '訪問着';
+      if (k === 'hurisode') return '振袖';
       if (k === 'hakama') return it.no === 1 ? '紋付羽織袴（黒）' : '紋付羽織袴（グレー）';
       if (k === 'uchikake') return '打掛';
       return '白無垢';
     }
     if (k === 'kuro') return '구로토메소데';
     if (k === 'iro') return '이로토메소데';
+    if (k === 'homongi') return '호몬기';
+    if (k === 'hurisode') return '후리소데';
     if (k === 'hakama') return it.no === 1 ? '문부 하오리 하카마 (검정)' : '문부 하오리 하카마 (회색)';
     if (k === 'uchikake') return '우치카케';
     return '시로무쿠';
@@ -1912,7 +1927,7 @@ html[lang="ja"] figcaption{
   function cardHTML(it){
     var badge = it.popular
       ? '<span class="badge"><span class="l-ko">인기 No.1</span><span class="l-ja">人気 No.1</span></span>'
-      : '';
+      : (it.isNew ? '<span class="badge badge-new"><span class="l-ko">신작</span><span class="l-ja">新作</span></span>' : '');
     return '<button type="button" class="card" data-id="' + it.id + '" aria-haspopup="dialog">' +
       '<span class="card-media">' + badge +
         '<img src="images/' + it.img + '" alt="" width="720" height="720" loading="lazy" decoding="async">' +
@@ -1936,7 +1951,11 @@ html[lang="ja"] figcaption{
     modalImg.src = 'images/' + it.img;
     modalImg.setAttribute('data-alt-ko', titleFor(it, 'ko') + ' 사진');
     modalImg.setAttribute('data-alt-ja', titleFor(it, 'ja') + 'の写真');
-    modalBadge.hidden = !it.popular;
+    modalBadge.className = 'badge' + (it.isNew ? ' badge-new' : '');
+    modalBadge.hidden = !(it.popular || it.isNew);
+    modalBadge.innerHTML = it.popular
+      ? '<span class="l-ko">인기 No.1</span><span class="l-ja">人気 No.1</span>'
+      : (it.isNew ? '<span class="l-ko">신작</span><span class="l-ja">新作</span>' : '');
     modalKicker.innerHTML = '<span class="l-ko">' + nameFor(it, 'ko') + '</span><span class="l-ja">' + nameFor(it, 'ja') + '</span>';
     modalTitle.innerHTML = '<span class="l-ko">' + titleFor(it, 'ko') + '</span><span class="l-ja">' + titleFor(it, 'ja') + '</span>';
     var d = DESC[it.cat];
