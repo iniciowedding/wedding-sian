@@ -676,20 +676,30 @@ section{ scroll-margin-top: 72px; }
   color: var(--ink);
   word-break: keep-all;
 }
-.price-tag{
-  display: inline-block;
-  margin-left: 7px;
-  padding: 2px 6px 3px;
+.section-title--pricing{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.price-vat{
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px 5px;
   border: 1px solid var(--gold);
-  border-radius: 1px;
+  border-radius: 2px;
+  background: rgba(140, 109, 70, .05);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: .1em;
-  line-height: 1.25;
+  letter-spacing: .03em;
+  line-height: 1.4;
   color: var(--gold);
   white-space: nowrap;
-  vertical-align: 2px;
+}
+@media (max-width: 420px){
+  .price-vat{ padding: 3px 8px 4px; font-size: 10.5px; letter-spacing: .02em; }
 }
 .price-note{
   font-size: 12px;
@@ -1555,32 +1565,33 @@ html[lang="ja"] figcaption{
       <header class="section-head reveal">
         <p class="kicker-row"><span class="num">05</span><span>PRICING</span></p>
         <span class="kanji" aria-hidden="true">価</span>
-        <h2 class="section-title">
+        <h2 class="section-title section-title--pricing">
           <span class="l-ko">통합 가격표</span>
           <span class="l-ja">料金のご案内</span>
+          <span class="price-vat"><span class="l-ko">안내드린 금액은 모두 부가세 포함</span><span class="l-ja">ご案内金額はすべて税込</span></span>
         </h2>
         <p class="section-sub">
-          <span class="l-ko">부가세 포함 가격입니다. 기모노 대여부터 출장 키츠케·헤어메이크업·통역까지 한눈에 확인하세요.</span>
-          <span class="l-ja">すべて税込価格です。着物レンタルから出張着付け・ヘアメイク・通訳まで、ひと目でご確認いただけます。</span>
+          <span class="l-ko">기모노 대여부터 출장 키츠케·헤어메이크업·통역까지 한눈에 확인하세요.</span>
+          <span class="l-ja">着物レンタルから出張着付け・ヘアメイク・通訳まで、ひと目でご確認いただけます。</span>
         </p>
       </header>
 
       <ul class="price-list reveal">
         <li class="price-row">
           <div class="price-info">
-            <span class="price-name"><span class="l-ko">기모노 대여만 (풀세트)</span><span class="l-ja">着物レンタルのみ（一式）</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+            <span class="price-name"><span class="l-ko">기모노 대여만 (풀세트)</span><span class="l-ja">着物レンタルのみ（一式）</span></span>
           </div>
           <span class="price-val"><span class="l-ko">330,000<span class="won">원~</span></span><span class="l-ja">330,000<span class="won">ウォン〜</span></span></span>
         </li>
         <li class="price-row">
           <div class="price-info">
-            <span class="price-name"><span class="l-ko">대여 + 출장 키츠케 세트</span><span class="l-ja">レンタル＋出張着付けセット</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+            <span class="price-name"><span class="l-ko">대여 + 출장 키츠케 세트</span><span class="l-ja">レンタル＋出張着付けセット</span></span>
           </div>
           <span class="price-val"><span class="l-ko">440,000<span class="won">원~</span></span><span class="l-ja">440,000<span class="won">ウォン〜</span></span></span>
         </li>
         <li class="price-row">
           <div class="price-info">
-            <span class="price-name"><span class="l-ko">출장 키츠케만 (개인 소장 기모노)</span><span class="l-ja">出張着付けのみ（ご自身のお着物）</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+            <span class="price-name"><span class="l-ko">출장 키츠케만 (개인 소장 기모노)</span><span class="l-ja">出張着付けのみ（ご自身のお着物）</span></span>
           </div>
           <span class="price-val"><span class="l-ko">165,000<span class="won">원~</span></span><span class="l-ja">165,000<span class="won">ウォン〜</span></span></span>
         </li>
@@ -1597,11 +1608,11 @@ html[lang="ja"] figcaption{
               <p class="hair-label"><span class="l-ko">키츠케 세트 이용 시</span><span class="l-ja">着付けとセット</span></p>
               <dl class="hair-prices">
                 <div class="hair-line">
-                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></dt>
+                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span></dt>
                   <dd class="hair-val"><span class="l-ko">165,000<span class="won">원</span></span><span class="l-ja">165,000<span class="won">ウォン</span></span></dd>
                 </div>
                 <div class="hair-line">
-                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></dt>
+                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span></dt>
                   <dd class="hair-val"><span class="l-ko">55,000<span class="won">원</span></span><span class="l-ja">55,000<span class="won">ウォン</span></span></dd>
                 </div>
               </dl>
@@ -1610,11 +1621,11 @@ html[lang="ja"] figcaption{
               <p class="hair-label"><span class="l-ko">단품만 이용 시 <small>(기모노·키츠케 미이용)</small></span><span class="l-ja">単品利用<small>（お着付けなし）</small></span></p>
               <dl class="hair-prices">
                 <div class="hair-line">
-                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></dt>
+                  <dt><span class="l-ko">여성 <small>(어머님)</small></span><span class="l-ja">女性<small>（お母様）</small></span></dt>
                   <dd class="hair-val"><span class="l-ko">220,000<span class="won">원</span></span><span class="l-ja">220,000<span class="won">ウォン</span></span></dd>
                 </div>
                 <div class="hair-line">
-                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></dt>
+                  <dt><span class="l-ko">남성 <small>(아버님)</small></span><span class="l-ja">男性<small>（お父様）</small></span></dt>
                   <dd class="hair-val"><span class="l-ko">77,000<span class="won">원</span></span><span class="l-ja">77,000<span class="won">ウォン</span></span></dd>
                 </div>
               </dl>
@@ -1623,7 +1634,7 @@ html[lang="ja"] figcaption{
         </li>
         <li class="price-row">
           <div class="price-info">
-            <span class="price-name"><span class="l-ko">예식 당일 일본 가족 통역</span><span class="l-ja">挙式当日のご家族通訳</span><span class="price-tag"><span class="l-ko">부가세 포함</span><span class="l-ja">税込</span></span></span>
+            <span class="price-name"><span class="l-ko">예식 당일 일본 가족 통역</span><span class="l-ja">挙式当日のご家族通訳</span></span>
             <span class="price-note"><span class="l-ko">연장 1시간 33,000원</span><span class="l-ja">延長1時間 33,000ウォン</span></span>
           </div>
           <span class="price-val"><span class="l-ko">220,000<span class="won">원~</span></span><span class="l-ja">220,000<span class="won">ウォン〜</span></span></span>
