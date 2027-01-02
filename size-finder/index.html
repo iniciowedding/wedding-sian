@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 사이즈 기모노 찾기 | KIMONO&amp;KOREA</title>
+<meta name="description" content="키와 사이즈만 입력하면 KIMONO&amp;KOREA에서 대여 가능한 구로토메소데·이로토메소데·호몬기·후리소데를 실제 사진과 추가금, 착용 가능 사이즈 안내와 함께 바로 찾아드립니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://iniciowedding.github.io/wedding-sian/size-finder/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KIMONO &amp; KOREA">
+<meta property="og:title" content="내 사이즈 기모노 찾기 | KIMONO&amp;KOREA">
+<meta property="og:description" content="키와 사이즈만 입력하면 대여 가능한 기모노 디자인을 실제 사진과 함께 바로 찾아드립니다.">
+<meta property="og:url" content="https://iniciowedding.github.io/wedding-sian/size-finder/">
+<meta property="og:image" content="https://iniciowedding.github.io/wedding-sian/kimono-korea/images/hero.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F1D1A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' fill='%23F7F4EF'%3E%E5%92%8C%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('kk-lang')==='ja'){document.documentElement.lang='ja';}}catch(e){}</script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: #F7F4EF;
+  --bg-grad-a: #F9F7F3;
+  --bg-grad-b: #F3EFE7;
+  --bg-elev: #FBF9F5;
+  --ink: #1F1D1A;
+  --ink-2: #55504A;
+  --ink-3: #847D72;
+  --gold: #8C6D46;
+  --gold-2: #B08F5F;
+  --line: rgba(31, 29, 26, .16);
+  --line-soft: rgba(31, 29, 26, .085);
+  --seal: #9A3B2F;
+  --overlay: rgba(18, 16, 13, .56);
+  --btn-bg: #1F1D1A;
+  --btn-fg: #F7F4EF;
+  --shadow: 0 30px 70px -30px rgba(20, 18, 15, .45);
+  --photo-bg: #FFFFFF;
+  --max: 1080px;
+  --gutter: clamp(20px, 5.4vw, 56px);
+  --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --font-serif: "Hahmlet", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --font-sans: "Pretendard", "Helvetica Neue", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+html[lang="ja"]{
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Hahmlet", "Noto Serif CJK JP", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #161411;
+    --bg-grad-a: #191713;
+    --bg-grad-b: #13110E;
+    --bg-elev: #1C1A16;
+    --ink: #EFE8DB;
+    --ink-2: #BEB5A6;
+    --ink-3: #8F8779;
+    --gold: #C3A373;
+    --gold-2: #D9BF95;
+    --line: rgba(239, 232, 219, .18);
+    --line-soft: rgba(239, 232, 219, .09);
+    --seal: #B9554A;
+    --overlay: rgba(0, 0, 0, .68);
+    --btn-bg: #D9BF95;
+    --btn-fg: #1A1712;
+    --shadow: 0 30px 70px -30px rgba(0, 0, 0, .75);
+  }
+}
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body{
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--bg-grad-a) 0%, var(--bg) 38%, var(--bg-grad-b) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+body::before{
+  content: "";
+  position: fixed; inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+@media (prefers-color-scheme: dark){ body::before{ opacity: .06; } }
+::selection{ background: var(--gold); color: #fff; }
+img{ max-width: 100%; }
+a{ color: inherit; }
+button{ font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+[hidden]{ display: none !important; }
+.l-ko, .l-ja{ display: inline; }
+html[lang="ko"] .l-ja, html[lang="ja"] .l-ko{ display: none !important; }
+
+.wrap{
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- header ---------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(247, 244, 239, .94);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom: 1px solid var(--line-soft);
+}
+@media (prefers-color-scheme: dark){
+  .site-header{ background: rgba(22, 20, 17, .92); }
+}
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding-block: 9px;
+}
+.brand{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-word{
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand-word em{ font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; margin-inline: .06em; }
+.brand-sub{
+  display: none;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+@media (min-width: 620px){ .brand-sub{ display: inline; } }
+.lang-switch{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  gap: 2px;
+}
+.lang-switch button{
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1;
+  padding: 8px 13px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+  white-space: nowrap;
+}
+.lang-switch button[aria-pressed="true"]{ background: var(--ink); color: var(--bg); }
+.lang-switch button:not([aria-pressed="true"]):active{ background: var(--line-soft); }
+
+/* ---------- hero ---------- */
+.hero{ padding: clamp(24px, 6vw, 52px) 0 clamp(12px, 3vw, 20px); }
+.kicker{
+  display: flex; align-items: center; gap: 10px;
+  margin: 0;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--gold); line-height: 1.4;
+}
+.kicker .dash{ width: 26px; height: 1px; background: var(--gold); flex: 0 0 auto; }
+.kicker .num{ font-family: var(--font-display); font-size: 12px; letter-spacing: .16em; }
+.hero-title{
+  margin: 16px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(27px, 7vw, 44px);
+  line-height: 1.34;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.hero-lead{
+  margin: 13px 0 0;
+  max-width: 37em;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.backlink{
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px;
+  font-size: 11.5px; letter-spacing: .04em;
+  color: var(--ink-3);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+.backlink:active{ opacity: .7; }
+
+/* ---------- step panels ---------- */
+.panel{ border-top: 1px solid var(--line); padding: 22px 0 24px; }
+.panel-head{ display: flex; align-items: baseline; gap: 12px; margin-bottom: 15px; }
+.step-no{
+  font-family: var(--font-display);
+  font-size: 13px; letter-spacing: .18em; color: var(--gold); font-weight: 500;
+}
+.panel-title{
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(19px, 4.4vw, 24px);
+  letter-spacing: .01em;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+/* step 1: categories */
+.cat-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cat-btn{
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  min-height: 62px;
+  padding: 10px 46px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  cursor: pointer;
+  text-align: left;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  min-width: 0;
+}
+.cat-btn .cat-name{ font-family: var(--font-serif); font-weight: 500; font-size: 16px; letter-spacing: .02em; line-height: 1.3; }
+.cat-btn .cat-sub{ font-size: 10px; letter-spacing: .16em; color: var(--ink-3); line-height: 1.4; }
+.cat-btn .cat-count{
+  position: absolute; top: 50%; right: 13px; transform: translateY(-50%);
+  font-family: var(--font-display); font-size: 13px; color: var(--ink-3); letter-spacing: .06em;
+}
+.cat-btn[aria-pressed="true"]{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cat-btn[aria-pressed="true"] .cat-sub{ color: var(--gold-2); }
+.cat-btn[aria-pressed="true"] .cat-count{ color: var(--gold-2); }
+.cat-btn--all{ grid-column: span 2; min-height: 52px; }
+@media (min-width: 760px){
+  .cat-grid{ grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cat-btn--all{ grid-column: auto; }
+}
+
+/* step 2: body conditions */
+.field{ margin-top: 18px; }
+.field:first-of-type{ margin-top: 0; }
+.field-head{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.field-label{
+  display: block;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: var(--ink-2);
+  margin-bottom: 9px;
+}
+.field-head .field-label{ margin-bottom: 0; }
+.height-row{ display: flex; align-items: center; gap: 14px; }
+.height-row input[type="range"]{
+  flex: 1 1 auto; min-width: 0; height: 34px; accent-color: var(--gold); cursor: pointer;
+}
+.num-wrap{ display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.num-wrap input[type="number"]{
+  width: 88px; height: 46px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 19px; font-weight: 500;
+  color: var(--ink);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.num-wrap input[type="number"]::-webkit-outer-spin-button,
+.num-wrap input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+.num-wrap .unit{ font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+
+.mode-switch{ display: inline-flex; gap: 2px; flex: 0 0 auto; }
+.mode-btn{
+  min-height: 40px; padding: 6px 10px;
+  border: 0; border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 11.5px; letter-spacing: .05em; color: var(--ink-3);
+  cursor: pointer; white-space: nowrap;
+}
+.mode-btn[aria-pressed="true"]{ color: var(--ink); border-bottom-color: var(--gold); font-weight: 600; }
+
+.size-row{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.size-btn{
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  font-family: var(--font-display);
+  font-size: 19px; letter-spacing: .06em; font-weight: 500;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.size-btn[aria-pressed="true"]{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.size-btn:active{ opacity: .85; }
+
+.hip-row{ display: flex; align-items: center; gap: 12px; }
+.hip-row .num-wrap input[type="number"]{ width: 104px; }
+
+.guide{
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  background: var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.guide b{ color: var(--ink); font-weight: 600; }
+
+details.opt{
+  margin-top: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+details.opt summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  min-height: 46px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+details.opt summary::-webkit-details-marker{ display: none; }
+details.opt summary::after{ content: "+"; font-family: var(--font-display); font-size: 19px; color: var(--gold); line-height: 1; flex: 0 0 auto; }
+details.opt[open] summary::after{ content: "−"; }
+.opt-body{ padding: 0 14px 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hint{ margin: 0; flex: 1 1 100%; font-size: 12px; color: var(--ink-3); line-height: 1.7; word-break: keep-all; }
+
+/* ---------- results ---------- */
+.results{ border-top: 1px solid var(--line); padding-top: 22px; }
+.summary{
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  padding: 15px 15px 16px;
+}
+.sum-cond{ display: flex; flex-wrap: wrap; gap: 6px; }
+.chip{
+  display: inline-flex; align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11.5px; letter-spacing: .03em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.sum-counts{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.sum-count{
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--btn-bg); color: var(--btn-fg);
+  min-width: 0;
+}
+.sum-count strong{ font-family: var(--font-display); font-size: 28px; font-weight: 500; line-height: 1; letter-spacing: .02em; }
+.sum-count span{ font-size: 11.5px; letter-spacing: .03em; line-height: 1.45; word-break: keep-all; }
+.sum-count--soft{ background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.sum-count--soft strong{ color: var(--gold); }
+
+.block{ margin-top: 26px; }
+.block-head{
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.block-title{
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 19px; letter-spacing: .01em;
+  line-height: 1.4;
+}
+.block-count{ font-family: var(--font-display); font-size: 13px; color: var(--gold); letter-spacing: .08em; white-space: nowrap; }
+.block-desc{ margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.75; word-break: keep-all; }
+.cards{ display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
+@media (min-width: 680px){
+  .cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+@media (min-width: 1020px){
+  .cards{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.empty{
+  margin: 0;
+  padding: 22px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.8;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.card{
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.card-media{
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--photo-bg);
+  border-bottom: 1px solid var(--line-soft);
+}
+.card-media img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+.badge{
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  font-size: 10px; font-weight: 600; letter-spacing: .12em; line-height: 1.2;
+  white-space: nowrap;
+}
+.badge--new{ background: var(--gold); color: #fff; }
+.card-media--ph{ background: linear-gradient(160deg, #F4F0E8 0%, #EDE7DB 100%); }
+@media (prefers-color-scheme: dark){
+  .card-media--ph{ background: linear-gradient(160deg, #221F1A 0%, #1A1814 100%); }
+}
+.ph{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 18px; text-align: center; color: var(--ink-3);
+}
+.ph svg{ width: 56px; height: 56px; color: var(--gold); opacity: .8; }
+.ph-title{ margin: 0; font-family: var(--font-serif); font-size: 16px; color: var(--ink-2); letter-spacing: .04em; }
+.ph-sub{ margin: 0; font-size: 11.5px; letter-spacing: .03em; }
+
+.card-body{ padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; }
+.card-kicker{
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  font-size: 10.5px; letter-spacing: .16em; color: var(--gold); text-transform: uppercase;
+}
+.card-kicker .no{ font-family: var(--font-display); font-size: 12.5px; letter-spacing: .12em; color: var(--ink-3); }
+.card-title{ margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 19px; line-height: 1.35; letter-spacing: .01em; }
+.tags{ display: flex; flex-wrap: wrap; gap: 6px; }
+.tag{
+  display: inline-flex; align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.4;
+  white-space: nowrap;
+}
+.tag--tier{ border: 1px solid var(--gold); color: var(--gold); }
+.tag--soft{ border: 1px solid var(--line); color: var(--ink-2); font-weight: 500; }
+.tag--why{ border: 1px dashed var(--line); color: var(--ink-3); font-weight: 500; }
+.specs{
+  display: grid; grid-template-columns: 1.5fr 1fr .85fr; gap: 6px;
+  margin: 0; padding: 9px 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.specs div{ min-width: 0; }
+.specs dt{ font-size: 10px; letter-spacing: .1em; color: var(--ink-3); margin: 0 0 1px; white-space: nowrap; }
+.specs dd{ margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; line-height: 1.5; }
+.specs dd small{ display: block; font-weight: 400; color: var(--ink-3); font-size: 10px; margin-left: 0; line-height: 1.3; white-space: nowrap; }
+.fee{ margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.fee strong{ font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+.fee .vat{ font-size: 10.5px; color: var(--ink-3); margin-left: 4px; }
+.card-note{
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--gold);
+  font-size: 11.5px; color: var(--ink-2); line-height: 1.65;
+  word-break: keep-all;
+}
+.actions{ display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 6px; }
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; letter-spacing: .03em;
+  line-height: 1.2; text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity .2s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn svg{ width: 16px; height: 16px; flex: 0 0 auto; }
+.btn--ig{ background: transparent; color: var(--ink); }
+.btn--line{ background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.btn--line:active, .btn--ig:active{ opacity: .8; }
+@media (hover: hover){
+  .btn--ig:hover{ background: var(--line-soft); }
+  .btn--line:hover{ opacity: .9; }
+}
+
+.criteria{
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.criteria p{ margin: 0 0 6px; }
+.criteria p:last-child{ margin-bottom: 0; }
+
+/* ---------- footer ---------- */
+.site-footer{ border-top: 1px solid var(--line); margin-top: 34px; padding: 26px 0 30px; }
+.footer-inner{ display: flex; flex-direction: column; gap: 10px; }
+.footer-logo{ margin: 0; font-family: var(--font-display); font-size: 13px; letter-spacing: .24em; font-weight: 600; }
+.footer-logo em{ font-style: italic; font-weight: 400; color: var(--gold); }
+.footer-sub{ margin: 0; font-size: 11px; letter-spacing: .12em; color: var(--ink-3); }
+.footer-links{ display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; }
+.footer-link{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11.5px; color: var(--ink-2);
+  text-decoration: none;
+}
+.footer-link svg{ width: 14px; height: 14px; }
+.footer-note{ margin: 2px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.8; word-break: keep-all; }
+.footer-copy{ margin: 0; font-size: 10.5px; letter-spacing: .12em; color: var(--ink-3); }
+
+/* ---------- sticky contact bar ---------- */
+.sticky-bar{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 70;
+  padding: 9px var(--gutter) calc(9px + env(safe-area-inset-bottom));
+  background: rgba(247, 244, 239, .94);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-top: 1px solid var(--line-soft);
+}
+@media (prefers-color-scheme: dark){
+  .sticky-bar{ background: rgba(22, 20, 17, .92); }
+}
+.sticky-bar-inner{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  max-width: 540px;
+  margin-inline: auto;
+}
+.sticky-cta{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity .2s ease, background .2s ease;
+}
+.sticky-cta svg{ width: 17px; height: 17px; flex: 0 0 auto; }
+.sticky-cta:active{ opacity: .82; }
+.sticky-cta--ig{ background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.sticky-cta--line{ background: var(--bg-elev); color: var(--ink); }
+.sticky-cta--line svg{ color: var(--gold); }
+@media (hover: hover){
+  .sticky-cta--ig:hover{ opacity: .9; }
+  .sticky-cta--line:hover{ background: var(--line-soft); }
+}
+
+/* ---------- toast ---------- */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  z-index: 120;
+  max-width: min(92vw, 430px);
+  padding: 11px 18px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://iniciowedding.github.io/wedding-sian/kimono-korea/" aria-label="KIMONO &amp; KOREA">
+      <span class="brand-word">KIMONO <em>&amp;</em> KOREA</span>
+      <span class="brand-sub"><span class="l-ko">사이즈로 찾는 기모노</span><span class="l-ja">サイズで着物さがし</span></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="한국어 / 日本語">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="page-title">
+    <p class="kicker"><span class="dash" aria-hidden="true"></span><span>SIZE FINDER</span></p>
+    <h1 class="hero-title" id="page-title">
+      <span class="l-ko">내 사이즈에 맞는 기모노를<br>바로 찾아드려요</span>
+      <span class="l-ja">あなたのサイズに合うお着物を<br>すぐにさがせます</span>
+    </h1>
+    <p class="hero-lead">
+      <span class="l-ko">키와 사이즈만 알려주시면, 지금 대여하실 수 있는 구로토메소데 · 이로토메소데 · 호몬기 · 후리소데를 실제 사진과 추가금, 착용 가능한 사이즈 안내와 함께 보여드립니다. 마음에 드는 디자인은 LINE으로 바로 문의하세요.</span>
+      <span class="l-ja">身長とサイズを選ぶだけで、レンタル可能な黒留袖・色留袖・訪問着・振袖を、実際のお写真・追加料金・サイズ目安とともにご案内します。気になるお着物はLINEからすぐにお問い合わせいただけます。</span>
+    </p>
+    <a class="backlink" href="https://iniciowedding.github.io/wedding-sian/kimono-korea/">
+      <span aria-hidden="true">←</span>
+      <span class="l-ko">KIMONO &amp; KOREA 홈페이지</span>
+      <span class="l-ja">KIMONO &amp; KOREA サイトへ</span>
+    </a>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="panel" aria-labelledby="step1-title">
+    <div class="panel-head">
+      <span class="step-no" aria-hidden="true">01</span>
+      <h2 class="panel-title" id="step1-title"><span class="l-ko">기모노 종류 선택</span><span class="l-ja">着物の種類を選ぶ</span></h2>
+    </div>
+    <div class="cat-grid" id="catGrid" role="group" aria-label="기모노 종류 / 着物の種類"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" aria-labelledby="step2-title">
+    <div class="panel-head">
+      <span class="step-no" aria-hidden="true">02</span>
+      <h2 class="panel-title" id="step2-title"><span class="l-ko">신체조건 입력</span><span class="l-ja">サイズを入力</span></h2>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="heightNum"><span class="l-ko">키 (身長)</span><span class="l-ja">身長</span></label>
+      <div class="height-row">
+        <input type="range" id="heightRange" min="140" max="180" step="1" value="158" aria-label="키 (cm)">
+        <div class="num-wrap">
+          <input type="number" id="heightNum" min="140" max="180" step="1" value="158" inputmode="numeric">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="field-label" id="sizeLabel"><span class="l-ko">사이즈</span><span class="l-ja">サイズ</span></span>
+        <div class="mode-switch" role="group" aria-labelledby="sizeLabel">
+          <button type="button" class="mode-btn" data-mode="size" aria-pressed="true"><span class="l-ko">S / M / L / LL</span><span class="l-ja">サイズで選ぶ</span></button>
+          <button type="button" class="mode-btn" data-mode="hip" aria-pressed="false"><span class="l-ko">히프 (cm)</span><span class="l-ja">ヒップ (cm)</span></button>
+        </div>
+      </div>
+      <div id="sizeModeWrap">
+        <div class="size-row" role="group" aria-label="사이즈 / サイズ">
+          <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+          <button type="button" class="size-btn" data-size="M" aria-pressed="true">M</button>
+          <button type="button" class="size-btn" data-size="L" aria-pressed="false">L</button>
+          <button type="button" class="size-btn" data-size="LL" aria-pressed="false">LL</button>
+        </div>
+      </div>
+      <div id="hipModeWrap" hidden>
+        <div class="hip-row">
+          <div class="num-wrap">
+            <input type="number" id="hipNum" min="75" max="115" step="1" value="92" inputmode="numeric" aria-label="ヒップ (cm)">
+            <span class="unit">cm</span>
+          </div>
+          <span class="hint" style="flex:1 1 auto"><span class="l-ko">엉덩이 둘레를 아시면 cm로 입력해 주세요.</span><span class="l-ja">ヒップの寸法がお分かりでしたらご入力ください。</span></span>
+        </div>
+      </div>
+      <p class="guide" id="sizeGuide"></p>
+    </div>
+
+    <details class="opt">
+      <summary><span><span class="l-ko">팔 길이 (裄丈) — 아는 분만 입력</span><span class="l-ja">裄丈 — お分かりの方のみ</span></span></summary>
+      <div class="opt-body">
+        <p class="hint"><span class="l-ko">裄丈(손목까지의 소매 길이)을 아시면 입력해 주세요. 입력하시면 ±3cm 이내의 디자인만 보여드려요.</span><span class="l-ja">裄丈（手首までの袖丈）がお分かりでしたらご入力ください。ご入力いただくと±3cm以内のデザインのみご案内します。</span></p>
+        <div class="num-wrap">
+          <input type="number" id="sleeveNum" min="50" max="90" step="1" placeholder="67" inputmode="numeric" aria-label="裄丈 (cm)">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="results" aria-labelledby="step3-title">
+    <div class="panel-head">
+      <span class="step-no" aria-hidden="true">03</span>
+      <h2 class="panel-title" id="step3-title"><span class="l-ko">맞는 기모노 결과</span><span class="l-ja">おすすめの着物</span></h2>
+    </div>
+
+    <div class="summary" id="summary"></div>
+
+    <div class="block" id="matchBlock">
+      <div class="block-head">
+        <h3 class="block-title"><span class="l-ko">딱 맞는 디자인</span><span class="l-ja">ぴったりなデザイン</span></h3>
+        <span class="block-count" id="matchCount"></span>
+      </div>
+      <p class="block-desc"><span class="l-ko">입력하신 키와 사이즈에 맞아 바로 착용하실 수 있는 디자인입니다.</span><span class="l-ja">ご入力の身長とサイズに合い、すぐにお召しいただけるデザインです。</span></p>
+      <div class="cards" id="matchGrid"></div>
+    </div>
+
+    <div class="block" id="inquiryBlock">
+      <div class="block-head">
+        <h3 class="block-title"><span class="l-ko">사이즈 상담 가능</span><span class="l-ja">サイズ相談対象</span></h3>
+        <span class="block-count" id="inquiryCount"></span>
+      </div>
+      <p class="block-desc"><span class="l-ko">키는 맞지만 수치가 비어 있거나 표기 사이즈가 고객님 사이즈와 달라, 착용 가능 여부를 LINE으로 확인해 드리는 디자인입니다.</span><span class="l-ja">身長は合いますが、採寸値が未掲載、またはサイズ表記がお客様のサイズと異なるため、着用可否をLINEでご案内するデザインです。</span></p>
+      <div class="cards" id="inquiryGrid"></div>
+    </div>
+
+    <div class="criteria">
+      <p><span class="l-ko"><b>사이즈 기준</b> — 身丈은 身長 ±5cm, 裄丈은 ±3cm 이내일 때 편하게 착용하실 수 있습니다(KIMONO&amp;KOREA 사이즈표 기준). 사이즈 표기(S/M/L)는 착용 가능 범위를 한 단계 여유 있게 안내드린 것으로, <b>S는 S~M</b>, <b>표기 없음은 M~L</b>, <b>L은 L~LL</b>까지입니다.</span><span class="l-ja"><b>サイズ基準</b> — 身丈は身長±5cm、裄丈は±3cm以内が目安です（KIMONO&amp;KOREA サイズ表に基づく）。サイズ表記（S/M/L）は着用可能範囲を一段階ゆったりめにご案内したもので、<b>SはS〜M</b>、<b>表記なしはM〜L</b>、<b>LはL〜LL</b>までです。</span></p>
+      <p><span class="l-ko">수치는 실측 기준이며 재는 방법에 따라 차이가 있을 수 있습니다. 모든 금액은 부가세 포함입니다.</span><span class="l-ja">採寸値は実測のため、測り方により多少の差が生じる場合があります。表示価格はすべて税込です。</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-logo">KIMONO <em>&amp;</em> KOREA</p>
+      <p class="footer-sub"><span class="l-ko">기모노 렌탈 · 키츠케 — 2008년부터</span><span class="l-ja">着物レンタル・着付け — 2008年から</span></p>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://lin.ee/631VgEG" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.1c-4.6 0-8.3 2.9-8.3 6.6 0 3.2 2.9 5.9 6.8 6.4.3.1.7.2.8.5.1.3-.1.8-.2 1.1-.1.4-.1.8.4.5 1.3-.9 5.7-3.4 7.8-5.7 1.3-1.4 1.9-2.9 1.9-4.4 0-3.7-3.7-6.6-8.3-6.6Z"/><path d="M8.4 9.4h.01M12 9.4h.01M15.6 9.4h.01" stroke-width="2.3"/></svg>
+        <span>LINE</span>
+      </a>
+      <a class="footer-link" href="https://www.instagram.com/kimono_and_korea" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="footer-link" href="https://pf.kakao.com/_JSxdRxj" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.8-8 6.3 0 3 2.8 5.5 6.5 6 .3.1.7.2.8.5.1.3-.1.8-.2 1-.1.4-.1.8.4.5 1.3-.9 5.4-3.2 7.4-5.5 1.2-1.3 1.8-2.8 1.8-4.2 0-3.5-3.6-6.3-8.7-6.3Z"/></svg>
+        <span>KakaoTalk</span>
+      </a>
+    </div>
+    <p class="footer-note"><span class="l-ko">모든 금액은 부가세 포함입니다. 사이즈와 착용감은 개인차가 있으니 LINE으로 편하게 문의해 주세요.</span><span class="l-ja">表示価格はすべて税込です。サイズ・着用感には個人差がありますので、お気軽にLINEでお問い合わせください。</span></p>
+    <p class="footer-copy">© KIMONO &amp; KOREA</p>
+  </div>
+</footer>
+
+<!-- ============ STICKY CONTACT BAR ============ -->
+<nav class="sticky-bar" aria-label="빠른 문의" data-aria-ko="빠른 문의" data-aria-ja="お問い合わせ">
+  <div class="sticky-bar-inner">
+    <a class="sticky-cta sticky-cta--ig" href="https://www.instagram.com/kimono_and_korea" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span class="l-ko">인스타그램</span><span class="l-ja">Instagram</span>
+    </a>
+    <a class="sticky-cta sticky-cta--line" href="https://lin.ee/631VgEG" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.1c-4.6 0-8.3 2.9-8.3 6.6 0 3.2 2.9 5.9 6.8 6.4.3.1.7.2.8.5.1.3-.1.8-.2 1.1-.1.4-.1.8.4.5 1.3-.9 5.7-3.4 7.8-5.7 1.3-1.4 1.9-2.9 1.9-4.4 0-3.7-3.7-6.6-8.3-6.6Z"/><path d="M8.4 9.4h.01M12 9.4h.01M15.6 9.4h.01" stroke-width="2.3"/></svg>
+      <span class="l-ko">LINE 상담</span><span class="l-ja">LINE相談</span>
+    </a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var DATA = [{"id":"kuro-3","cat":"kuro","no":3,"img":"gal-kuro-03.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DZXPElsD7v0/","tier":"S","len":161,"sleeve":67,"arm":"64~70","front":25,"back":30,"hip":98,"hMin":156,"hMax":166,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-5","cat":"kuro","no":5,"img":"gal-kuro-05.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DaAMrS9j9Or/","tier":"L","len":155,"sleeve":69,"arm":"66~72","front":24,"back":30,"hip":97,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":true,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-6","cat":"kuro","no":6,"img":"gal-kuro-06.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DaFWufrj3Bh/","tier":"L","len":155,"sleeve":68,"arm":"65~71","front":25,"back":30,"hip":98,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":true,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-7","cat":"kuro","no":7,"img":"gal-kuro-07.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DcsFSAFIH94/","tier":"S","len":155,"sleeve":68,"arm":"65~71","front":26,"back":31,"hip":101,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-8","cat":"kuro","no":8,"img":"gal-kuro-08.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DfEPqjcoJa7/","tier":"S","len":157,"sleeve":64,"arm":"61~67","front":25,"back":29,"hip":96,"hMin":152,"hMax":162,"sleeveMax":null,"small":true,"recheck":false,"hasPdf":true,"pop":null,"noteKo":"조금 작게 나오는 편이에요","noteJa":"やや小さめの作りです","v":null},{"id":"kuro-9","cat":"kuro","no":9,"img":"gal-kuro-09.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DYji0ElD-wJ/","tier":"L","len":159,"sleeve":69,"arm":"66~72","front":24,"back":30,"hip":97,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-10","cat":"kuro","no":10,"img":"gal-kuro-10.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DUCZpAxj3qC/","tier":"M","len":155,"sleeve":66,"arm":"61~71","front":25,"back":29,"hip":96,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-11","cat":"kuro","no":11,"img":"gal-kuro-11.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DaPwJOAj23R/","tier":"M","len":155,"sleeve":66,"arm":"61~71","front":26,"back":31,"hip":101,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-12","cat":"kuro","no":12,"img":"gal-kuro-12.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DfgURsboDOt/","tier":"M","len":155,"sleeve":66,"arm":"61~71","front":26,"back":31,"hip":101,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-13","cat":"kuro","no":13,"img":"gal-kuro-13.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DYwlibfD1OI/?img_index=2","tier":"S","len":160,"sleeve":58,"arm":"55~61","front":23,"back":29,"hip":94,"hMin":155,"hMax":165,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-14","cat":"kuro","no":14,"img":"gal-kuro-14.jpg","fee":77000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DanCI0LoDMs/","tier":"L","len":169,"sleeve":73,"arm":"70~76","front":26,"back":32,"hip":103,"hMin":164,"hMax":174,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-15","cat":"kuro","no":15,"img":"gal-kuro-15.jpg","fee":55000,"feeKnown":true,"popular":true,"isNew":false,"ig":"https://www.instagram.com/p/DY1vc2wD2oE/","tier":"L","len":153,"sleeve":68,"arm":"65~71","front":25,"back":30,"hip":98,"hMin":148,"hMax":158,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-16","cat":"kuro","no":16,"img":"gal-kuro-16.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/Dd3K8X5Ep9H/","tier":"S","len":153,"sleeve":65,"arm":"62~68","front":22,"back":27,"hip":89,"hMin":148,"hMax":158,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-17","cat":"kuro","no":17,"img":"gal-kuro-17.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":"M","len":157,"sleeve":67,"arm":"64~70","front":24,"back":29.5,"hip":96,"hMin":152,"hMax":162,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"kuro-18","cat":"kuro","no":18,"img":"gal-kuro-18.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DSt3RLPDz9l/","tier":"M","len":160,"sleeve":66,"arm":"61~71","front":24,"back":30,"hip":97,"hMin":155,"hMax":165,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-1","cat":"iro","no":1,"img":"gal-iro-01.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DddNcwnk8gp/","tier":"M","len":159,"sleeve":66,"arm":"61~71","front":23,"back":29,"hip":94,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-2","cat":"iro","no":2,"img":"gal-iro-02.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/reel/DfByoZmCAHQ/","tier":"M","len":157,"sleeve":64,"arm":"61~67","front":24,"back":30,"hip":97,"hMin":152,"hMax":162,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-3","cat":"iro","no":3,"img":"gal-iro-03.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DdnO0KaoH7y/","tier":"M","len":153,"sleeve":66,"arm":"61~71","front":26,"back":29,"hip":97,"hMin":148,"hMax":158,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-5","cat":"iro","no":5,"img":"gal-iro-05.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DeLV-2TGtZy/","tier":"L","len":154,"sleeve":65,"arm":"62~68","front":25,"back":30,"hip":98,"hMin":149,"hMax":169,"sleeveMax":74,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":"160cm 후반까지 가능 · 팔 길이 74cm까지","noteJa":"160cm台後半まで対応・腕の長さ74cmまで","v":null},{"id":"iro-6","cat":"iro","no":6,"img":"gal-iro-06.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DgMSfPXoOf8/","tier":"M","len":153,"sleeve":65,"arm":"62~68","front":23,"back":29,"hip":94,"hMin":148,"hMax":158,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-7","cat":"iro","no":7,"img":"gal-iro-07.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DYraSgvD1Uh/","tier":"M","len":152,"sleeve":65,"arm":"62~68","front":24,"back":30,"hip":97,"hMin":147,"hMax":157,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-8","cat":"iro","no":8,"img":"gal-iro-08.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/Db0DiYRoN_1/","tier":"S","len":160,"sleeve":58,"arm":"55~61","front":26,"back":30,"hip":99,"hMin":155,"hMax":165,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-9","cat":"iro","no":9,"img":"gal-iro-09.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DacvBEJD_Qy/","tier":"M","len":161,"sleeve":67,"arm":"64~70","front":24,"back":29,"hip":95,"hMin":156,"hMax":166,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-10","cat":"iro","no":10,"img":"gal-iro-10.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DaKwSxCDxGu/","tier":"M","len":155,"sleeve":63,"arm":"60~66","front":23,"back":30,"hip":95,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"iro-11","cat":"iro","no":11,"img":"gal-iro-11.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":"M","len":155,"sleeve":65,"arm":"62~68","front":24,"back":30,"hip":95,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"homongi-1","cat":"homongi","no":1,"img":"gal-homongi-01.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":false,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"homongi-2","cat":"homongi","no":2,"img":"gal-homongi-02.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/Dbkge2boLbl/","tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":165,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":"신장 165cm 이하 · 베이지","noteJa":"身長165cm以下・ベージュ","v":"20270102"},{"id":"homongi-3","cat":"homongi","no":3,"img":"gal-homongi-03.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":"M","len":157,"sleeve":66,"arm":"61~71","front":24,"back":29,"hip":95,"hMin":152,"hMax":162,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"homongi-4","cat":"homongi","no":4,"img":"gal-homongi-04.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/Cj-uQ7uBrZv/","tier":"M","len":159,"sleeve":65,"arm":"62~68","front":23,"back":29,"hip":94,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"homongi-5","cat":"homongi","no":5,"img":"gal-homongi-05.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/C8UZBOYhItF/","tier":"M","len":159,"sleeve":67,"arm":"64~70","front":24,"back":30,"hip":97,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"homongi-6","cat":"homongi","no":6,"img":"gal-homongi-06.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":"M","len":156,"sleeve":65,"arm":"62~68","front":23,"back":30,"hip":96,"hMin":151,"hMax":161,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"homongi-7","cat":"homongi","no":7,"img":"gal-homongi-07.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DYuG07DjxMo/","tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":false,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-1","cat":"hurisode","no":1,"img":"gal-hurisode-01.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DTPnKj8D-VO/","tier":"M","len":158,"sleeve":67,"arm":"64~70","front":24,"back":30,"hip":97,"hMin":153,"hMax":163,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-2","cat":"hurisode","no":2,"img":"gal-hurisode-02.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"hurisode-3","cat":"hurisode","no":3,"img":"gal-hurisode-03.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":null,"tier":"M","len":154,"sleeve":69,"arm":"66~72","front":23,"back":30,"hip":96,"hMin":149,"hMax":159,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":null},{"id":"hurisode-6","cat":"hurisode","no":6,"img":"gal-hurisode-06.jpg","fee":null,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DD81pfgBFrd/","tier":"M","len":159,"sleeve":67,"arm":"64~70","front":24,"back":30,"hip":97,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-8","cat":"hurisode","no":8,"img":null,"fee":null,"feeKnown":false,"popular":false,"isNew":false,"ig":null,"tier":"M","len":159,"sleeve":69,"arm":"66~72","front":24,"back":30,"hip":97,"hMin":154,"hMax":164,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"noteKo":null,"noteJa":null,"v":null},{"id":"hurisode-9","cat":"hurisode","no":9,"img":"gal-hurisode-09.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/reel/C_kXrBPB1Yb/","tier":"M","len":155,"sleeve":67,"arm":"64~70","front":23,"back":28,"hip":92,"hMin":150,"hMax":160,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-10","cat":"hurisode","no":10,"img":"gal-hurisode-10.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DbSwQalIENM/","tier":"L","len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":"크게 나오는 사이즈(L) · 수치 미기재","noteJa":"大きめサイズ（L）・採寸値未掲載","v":"20270102"},{"id":"hurisode-11","cat":"hurisode","no":11,"img":"gal-hurisode-11.jpg","fee":33000,"feeKnown":true,"popular":true,"isNew":false,"ig":"https://www.instagram.com/p/Dcc8ZWKoPiU/","tier":"L","len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":155,"hMax":170,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":"제일 큰 사이즈 · 크게 나오는 사이즈(L)","noteJa":"最大サイズ・大きめ（L）","v":"20270102"},{"id":"hurisode-12","cat":"hurisode","no":12,"img":"gal-hurisode-12.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/reel/C8ritF6h9fk/","tier":"M","len":161,"sleeve":66,"arm":"61~71","front":24,"back":29,"hip":95,"hMin":156,"hMax":166,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-13","cat":"hurisode","no":13,"img":"gal-hurisode-13.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DaU2Um7DxOB/","tier":"M","len":169,"sleeve":69,"arm":"66~72","front":24,"back":30,"hip":97,"hMin":164,"hMax":174,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-14","cat":"hurisode","no":14,"img":"gal-hurisode-14.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/DKgtg8-h2HC/","tier":"M","len":162,"sleeve":67,"arm":"64~70","front":25,"back":30,"hip":98,"hMin":157,"hMax":167,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-15","cat":"hurisode","no":15,"img":"gal-hurisode-15.jpg","fee":33000,"feeKnown":true,"popular":false,"isNew":false,"ig":"https://www.instagram.com/p/C8ELZqkhEFm/","tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":true,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"},{"id":"hurisode-16","cat":"hurisode","no":16,"img":"gal-hurisode-16.jpg","fee":55000,"feeKnown":true,"popular":false,"isNew":true,"ig":"https://www.instagram.com/p/DLTrPUwzdwr/","tier":null,"len":null,"sleeve":null,"arm":null,"front":null,"back":null,"hip":null,"hMin":null,"hMax":null,"sleeveMax":null,"small":false,"recheck":false,"hasPdf":false,"pop":null,"noteKo":null,"noteJa":null,"v":"20270102"}];
+  var IMG_BASE = '../kimono-korea/images/';
+  var LINE_URL = 'https://lin.ee/631VgEG';
+  var IG_URL = 'https://www.instagram.com/kimono_and_korea';
+
+  var CATS = [
+    { id: 'all',      ko: '전체',        ja: 'すべて',   subKo: 'すべて',      subJa: 'ALL' },
+    { id: 'kuro',     ko: '구로토메소데', ja: '黒留袖',   subKo: '黒留袖',      subJa: 'KUROTOMESODE' },
+    { id: 'iro',      ko: '이로토메소데', ja: '色留袖',   subKo: '色留袖',      subJa: 'IROTOMESODE' },
+    { id: 'homongi',  ko: '호몬기',      ja: '訪問着',   subKo: '訪問着',      subJa: 'HOMONGI' },
+    { id: 'hurisode', ko: '후리소데',     ja: '振袖',     subKo: '振袖',        subJa: 'FURISODE' }
+  ];
+  var CAT_ORDER = { kuro: 0, iro: 1, homongi: 2, hurisode: 3 };
+  var CAT_KO = { kuro: '구로토메소데', iro: '이로토메소데', homongi: '호몬기', hurisode: '후리소데' };
+  var CAT_JA = { kuro: '黒留袖', iro: '色留袖', homongi: '訪問着', hurisode: '振袖' };
+  var SIZES = ['S', 'M', 'L', 'LL'];
+
+  // garment class -> range of customer sizes it can be worn by (0=S,1=M,2=L,3=LL)
+  var TIER_RANGE = { S: [0, 1], M: [1, 2], L: [2, 3] };
+  var TIER_KO = { S: 'S → M까지 가능', M: 'M → L까지 가능', L: 'L → LL까지 가능' };
+  var TIER_JA = { S: 'S〜Mサイズ対応', M: 'M〜Lサイズ対応', L: 'L〜LLサイズ対応' };
+  var TIER_LONG_KO = { S: 'S → M 사이즈 착용 가능', M: 'M → L 사이즈 착용 가능', L: 'L → LL 사이즈 착용 가능' };
+
+  var WHY = {
+    size:   { ko: '사이즈 상담 필요',  ja: 'サイズ要相談' },
+    sleeve: { ko: '팔 길이 상담 필요', ja: '裄丈要相談' },
+    height: { ko: '키 상담 필요',      ja: '身長要相談' },
+    hip:    { ko: '히프 상담 필요',    ja: 'ヒップ要相談' },
+    data:   { ko: '수치 미기재 · 상담', ja: '採寸値未掲載・ご相談' },
+    nopdf:  { ko: '사이즈 상담 가능',   ja: 'サイズご相談' }
+  };
+
+  var TITLES = {
+    ko: '내 사이즈 기모노 찾기 | KIMONO&KOREA',
+    ja: 'サイズで着物さがし | KIMONO&KOREA'
+  };
+
+  var state = {
+    lang: document.documentElement.lang === 'ja' ? 'ja' : 'ko',
+    cat: 'all',
+    height: 158,
+    mode: 'size',
+    sizeIdx: 1,
+    hip: 92,
+    sleeve: null
+  };
+
+  var catGrid = document.getElementById('catGrid');
+  var heightRange = document.getElementById('heightRange');
+  var heightNum = document.getElementById('heightNum');
+  var hipNum = document.getElementById('hipNum');
+  var sleeveNum = document.getElementById('sleeveNum');
+  var sizeModeWrap = document.getElementById('sizeModeWrap');
+  var hipModeWrap = document.getElementById('hipModeWrap');
+  var sizeGuide = document.getElementById('sizeGuide');
+  var summaryEl = document.getElementById('summary');
+  var matchGrid = document.getElementById('matchGrid');
+  var inquiryGrid = document.getElementById('inquiryGrid');
+  var matchCount = document.getElementById('matchCount');
+  var inquiryCount = document.getElementById('inquiryCount');
+  var matchBlock = document.getElementById('matchBlock');
+  var inquiryBlock = document.getElementById('inquiryBlock');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function L(ko, ja){ return state.lang === 'ja' ? ja : ko; }
+  function esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function attr(s){ return esc(s).replace(/\n/g, '&#10;'); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pad2(n){ return n < 10 ? '0' + n : String(n); }
+  function catName(c){ return state.lang === 'ja' ? CAT_JA[c] : CAT_KO[c]; }
+  function titleFor(it){ return state.lang === 'ja' ? (CAT_JA[it.cat] + ' ' + it.no + '番') : (CAT_KO[it.cat] + ' ' + it.no + '호'); }
+  function imgSrc(it){ return IMG_BASE + it.img + (it.v ? ('?v=' + it.v) : ''); }
+  function tierText(it){ return state.lang === 'ja' ? TIER_JA[it.tier] : TIER_KO[it.tier]; }
+
+  /* ---------- evaluation ---------- */
+  function evalItem(it, q){
+    var heightOK;
+    if (it.len != null){
+      heightOK = (q.height >= it.hMin && q.height <= it.hMax);
+    } else if (it.hMin != null || it.hMax != null){
+      heightOK = (it.hMin == null || q.height >= it.hMin) && (it.hMax == null || q.height <= it.hMax);
+    } else {
+      heightOK = null;
+    }
+
+    var classOK = null;
+    if (q.mode === 'size'){
+      if (it.tier){
+        var r = TIER_RANGE[it.tier];
+        classOK = (q.sizeIdx >= r[0] && q.sizeIdx <= r[1]);
+      }
+    } else {
+      if (it.hip != null) classOK = (it.hip >= q.hip);
+    }
+
+    var sleeveOK = true;
+    if (q.sleeve != null && it.sleeve != null){
+      var lo = it.sleeve - 3, hi = it.sleeve + 3;
+      if (it.sleeveMax != null && it.sleeveMax > hi) hi = it.sleeveMax;
+      sleeveOK = (q.sleeve >= lo && q.sleeve <= hi);
+    }
+
+    if (it.len != null){
+      // full measurements
+      if (heightOK && classOK === true && sleeveOK) return { status: 'match' };
+      if (heightOK && classOK === false) return { status: 'inquiry', reason: q.mode === 'hip' ? 'hip' : 'size' };
+      if (heightOK && classOK === true && !sleeveOK) return { status: 'inquiry', reason: 'sleeve' };
+      return null;
+    }
+
+    if (it.tier == null && it.len == null){
+      // no measurements at all
+      if (it.hMax != null && q.height > it.hMax) return null;
+      if (it.hMin != null && q.height < it.hMin) return null;
+      return { status: 'inquiry', reason: it.hasPdf ? 'data' : 'nopdf' };
+    }
+
+    // partial data: size tier and/or height range only
+    if (q.mode === 'size'){
+      if (classOK === true){
+        if (it.hMin != null || it.hMax != null){
+          if (heightOK === true) return { status: 'match' };
+          return { status: 'inquiry', reason: 'height' };
+        }
+        return { status: 'inquiry', reason: 'data' };
+      }
+      if (classOK === false){
+        if (heightOK === true) return { status: 'inquiry', reason: 'size' };
+        return null;
+      }
+      return { status: 'inquiry', reason: 'data' };
+    }
+    // hip mode with partial data
+    if (heightOK === false) return null;
+    return { status: 'inquiry', reason: 'data' };
+  }
+
+  /* ---------- static/dynamic renders ---------- */
+  function catCount(id){
+    if (id === 'all') return DATA.length;
+    var n = 0;
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].cat === id) n++;
+    return n;
+  }
+
+  function renderCats(){
+    var html = '';
+    for (var i = 0; i < CATS.length; i++){
+      var c = CATS[i];
+      var sel = state.cat === c.id;
+      html += '<button type="button" class="cat-btn' + (c.id === 'all' ? ' cat-btn--all' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        '<span class="cat-name"><span class="l-ko">' + c.ko + '</span><span class="l-ja">' + c.ja + '</span></span>' +
+        '<span class="cat-sub"><span class="l-ko">' + c.subKo + '</span><span class="l-ja">' + c.subJa + '</span></span>' +
+        '<span class="cat-count">' + catCount(c.id) + '</span>' +
+        '</button>';
+    }
+    catGrid.innerHTML = html;
+  }
+
+  function renderGuides(){
+    var ko, ja;
+    if (state.mode === 'hip'){
+      ko = '입력하신 <b>히프 둘레(cm)</b>가 기모노 히프 치수 이내인 디자인을 보여드려요. 키도 함께 맞아야 합니다.';
+      ja = 'ご入力の<b>ヒップ(cm)</b>がお着物のヒップ寸法以内のデザインをご案内しています。身長も合う必要があります。';
+    } else {
+      var s = SIZES[state.sizeIdx];
+      if (s === 'S'){
+        ko = '<b>S 사이즈</b> 고객님께는 <b>S → M</b> 표기 기모노를 보여드려요. 사이즈는 한 단계 여유 있게 안내드립니다. (S → M까지 가능)';
+        ja = '<b>Sサイズ</b>のお客様には <b>S〜M</b> 表記のお着物をご案内しています。サイズは一段階ゆったりめにご案内しています。（S〜Mサイズ対応）';
+      } else if (s === 'M'){
+        ko = '<b>M 사이즈</b> 고객님께는 <b>S → M</b> 표기와 <b>M → L</b> 표기 기모노를 보여드려요. 사이즈는 한 단계 여유 있게 안내드립니다. (S → M, M → L까지 가능)';
+        ja = '<b>Mサイズ</b>のお客様には <b>S〜M</b> 表記と <b>M〜L</b> 表記のお着物をご案内しています。サイズは一段階ゆったりめにご案内しています。（S〜M・M〜Lサイズ対応）';
+      } else if (s === 'L'){
+        ko = '<b>L 사이즈</b> 고객님께는 <b>M → L</b> 표기와 <b>L → LL</b> 표기 기모노를 보여드려요. 사이즈는 한 단계 여유 있게 안내드립니다. (M → L, L → LL까지 가능)';
+        ja = '<b>Lサイズ</b>のお客様には <b>M〜L</b> 表記と <b>L〜LL</b> 表記のお着物をご案内しています。サイズは一段階ゆったりめにご案内しています。（M〜L・L〜LLサイズ対応）';
+      } else {
+        ko = '<b>LL 사이즈</b> 고객님께는 <b>L → LL</b> 표기 기모노를 보여드려요. L 사이즈가 LL까지 커버합니다.';
+        ja = '<b>LLサイズ</b>のお客様には <b>L〜LL</b> 表記のお着物をご案内しています。LサイズがLLまで対応します。';
+      }
+    }
+    sizeGuide.innerHTML = '<span class="l-ko">' + ko + '</span><span class="l-ja">' + ja + '</span>';
+  }
+
+  function lineMsg(it){
+    var lines = [];
+    if (state.lang === 'ja'){
+      lines.push('KIMONO&KOREA 着物についてのお問い合わせです。');
+      lines.push('デザイン：' + CAT_JA[it.cat] + ' ' + it.no + '番');
+      lines.push('身長：' + state.height + 'cm');
+      lines.push(state.mode === 'size' ? ('サイズ：' + SIZES[state.sizeIdx]) : ('ヒップ：' + state.hip + 'cm'));
+      if (state.sleeve != null) lines.push('裄丈：' + state.sleeve + 'cm');
+      if (it.tier) lines.push('サイズ目安：' + TIER_JA[it.tier]);
+      if (it.fee != null) lines.push('追加料金：' + fmt(it.fee) + 'ウォン（税込）');
+      lines.push('よろしくお願いいたします。');
+    } else {
+      lines.push('KIMONO&KOREA 기모노 대여 문의드립니다.');
+      lines.push('디자인: ' + CAT_KO[it.cat] + ' ' + it.no + '호');
+      lines.push('키: ' + state.height + 'cm');
+      lines.push(state.mode === 'size' ? ('사이즈: ' + SIZES[state.sizeIdx]) : ('히프: ' + state.hip + 'cm'));
+      if (state.sleeve != null) lines.push('팔 길이(裄丈): ' + state.sleeve + 'cm');
+      if (it.tier) lines.push('사이즈 기준: ' + TIER_LONG_KO[it.tier]);
+      if (it.fee != null) lines.push('디자인 추가금: ' + fmt(it.fee) + '원 (부가세 포함)');
+      lines.push('감사합니다.');
+    }
+    return lines.join('\n');
+  }
+
+  function feeHTML(it){
+    if (!it.feeKnown){
+      return '<p class="fee">' + L('추가금 — LINE 문의', '追加料金 — LINEでお問い合わせ') + '</p>';
+    }
+    if (it.fee == null){
+      return '<p class="fee">' + L('추가금 없음', '追加料金なし') + '<span class="vat">' + L('부가세 포함', '税込') + '</span></p>';
+    }
+    if (state.lang === 'ja'){
+      return '<p class="fee">デザイン追加料金 <strong>' + fmt(it.fee) + 'ウォン</strong><span class="vat">税込</span></p>';
+    }
+    return '<p class="fee">디자인 추가금 <strong>' + fmt(it.fee) + '원</strong><span class="vat">부가세 포함</span></p>';
+  }
+
+  function specsHTML(it){
+    if (it.len == null && it.hMin == null && it.hMax == null) return '';
+    var dtH = L('신장', '身長'), dtS = L('팔 길이', '裄丈'), dtP = L('히프', 'ヒップ');
+    var hVal = '—', hSmall = '';
+    if (it.hMin != null && it.hMax != null){
+      hVal = it.hMin + '–' + it.hMax + 'cm';
+      if (it.len != null) hSmall = '<small>(身丈' + it.len + ')</small>';
+      else hSmall = '<small>' + L('최대', '最大') + '</small>';
+    } else if (it.hMax != null){
+      hVal = '~' + it.hMax + 'cm';
+    } else if (it.hMin != null){
+      hVal = it.hMin + 'cm~';
+    }
+    var sVal = it.sleeve != null ? (it.sleeve + 'cm') : '—';
+    var pVal = it.hip != null ? (it.hip + 'cm') : '—';
+    return '<dl class="specs">' +
+      '<div><dt>' + dtH + '</dt><dd>' + hVal + hSmall + '</dd></div>' +
+      '<div><dt>' + dtS + '</dt><dd>' + sVal + '</dd></div>' +
+      '<div><dt>' + dtP + '</dt><dd>' + pVal + '</dd></div>' +
+      '</dl>';
+  }
+
+  function noteHTML(it, ev){
+    var out = '';
+    if (it.noteKo){
+      out += '<p class="card-note">' + esc(L(it.noteKo, it.noteJa)) + '</p>';
+    }
+    if (ev && ev.status === 'inquiry' && ev.reason){
+      var w = WHY[ev.reason];
+      out += '<div class="tags"><span class="tag tag--why">' + (state.lang === 'ja' ? w.ja : w.ko) + '</span></div>';
+    }
+    return out;
+  }
+
+  function cardHTML(it, ev){
+    var badge = '';
+    if (it.popular) badge = '<span class="badge">' + L('인기 No.1', '人気 No.1') + '</span>';
+    else if (it.isNew) badge = '<span class="badge badge--new">' + L('신작', '新作') + '</span>';
+
+    var media;
+    if (it.img){
+      media = '<div class="card-media">' + badge +
+        '<img src="' + imgSrc(it) + '" alt="' + esc(titleFor(it)) + '" width="720" height="720" loading="lazy" decoding="async">' +
+        '</div>';
+    } else {
+      media = '<div class="card-media card-media--ph">' + badge +
+        '<div class="ph">' +
+          '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M22 8h20l10 8-4 8-6-4v34H22V20l-6 4-4-8 10-8Z"/><path d="M26 8l6 14 6-14"/><path d="M20 30h24"/>' +
+          '</svg>' +
+          '<p class="ph-title">' + L('사진 준비중', '画像準備中') + '</p>' +
+          '<p class="ph-sub">' + L('LINE으로 문의해 주세요', 'LINEでお問い合わせください') + '</p>' +
+        '</div>' +
+        '</div>';
+    }
+
+    var tags = '<div class="tags">';
+    if (it.tier){
+      tags += '<span class="tag tag--tier">' + tierText(it) + '</span>';
+    } else {
+      tags += '<span class="tag tag--soft">' + L('사이즈 상담', 'サイズ要相談') + '</span>';
+    }
+    if (it.small) tags += '<span class="tag tag--soft">' + L('작은 편', 'やや小さめ') + '</span>';
+    tags += '</div>';
+
+    var actions = '<div class="actions">';
+    if (it.ig){
+      actions += '<a class="btn btn--ig" href="' + esc(it.ig) + '" target="_blank" rel="noopener noreferrer">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>' +
+        '<span>' + L('인스타 착용 사진 보기', 'Instagramで着用写真を見る') + '</span></a>';
+    }
+    actions += '<a class="btn btn--line js-line" href="' + LINE_URL + '" target="_blank" rel="noopener noreferrer" data-line-msg="' + attr(lineMsg(it)) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.1c-4.6 0-8.3 2.9-8.3 6.6 0 3.2 2.9 5.9 6.8 6.4.3.1.7.2.8.5.1.3-.1.8-.2 1.1-.1.4-.1.8.4.5 1.3-.9 5.7-3.4 7.8-5.7 1.3-1.4 1.9-2.9 1.9-4.4 0-3.7-3.7-6.6-8.3-6.6Z"/><path d="M8.4 9.4h.01M12 9.4h.01M15.6 9.4h.01" stroke-width="2.3"/></svg>' +
+      '<span>' + L('이 기모노로 LINE 상담', 'この着物でLINE相談') + '</span></a>';
+    actions += '</div>';
+
+    return '<article class="card" data-id="' + it.id + '">' +
+      media +
+      '<div class="card-body">' +
+        '<div class="card-kicker"><span>' + catName(it.cat) + '</span><span class="no">No. ' + pad2(it.no) + '</span></div>' +
+        '<h3 class="card-title">' + titleFor(it) + '</h3>' +
+        tags +
+        specsHTML(it) +
+        feeHTML(it) +
+        noteHTML(it, ev) +
+        actions +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderSummary(mCount, iCount){
+    var chips = '';
+    chips += '<span class="chip">' + (state.cat === 'all' ? L('전체', 'すべて') : catName(state.cat)) + '</span>';
+    chips += '<span class="chip">' + L('키', '身長') + ' ' + state.height + 'cm</span>';
+    if (state.mode === 'size'){
+      chips += '<span class="chip">' + SIZES[state.sizeIdx] + ' ' + L('사이즈', 'サイズ') + '</span>';
+    } else {
+      chips += '<span class="chip">' + L('히프', 'ヒップ') + ' ' + state.hip + 'cm</span>';
+    }
+    if (state.sleeve != null) chips += '<span class="chip">裄丈 ' + state.sleeve + 'cm</span>';
+
+    summaryEl.innerHTML = '<div class="sum-cond">' + chips + '</div>' +
+      '<div class="sum-counts">' +
+        '<div class="sum-count"><strong>' + mCount + '</strong><span>' + L('벌 · 딱 맞는 디자인', '点・ぴったりなデザイン') + '</span></div>' +
+        '<div class="sum-count sum-count--soft"><strong>' + iCount + '</strong><span>' + L('벌 · 사이즈 상담 가능', '点・サイズ相談対象') + '</span></div>' +
+      '</div>';
+  }
+
+  function renderResults(){
+    var q = { height: state.height, mode: state.mode, sizeIdx: state.sizeIdx, hip: state.hip, sleeve: state.sleeve };
+    var matched = [], inquiry = [];
+    for (var i = 0; i < DATA.length; i++){
+      var it = DATA[i];
+      if (state.cat !== 'all' && it.cat !== state.cat) continue;
+      var ev = evalItem(it, q);
+      if (!ev) continue;
+      if (ev.status === 'match') matched.push({ it: it, ev: ev });
+      else inquiry.push({ it: it, ev: ev });
+    }
+    function cmp(a, b){
+      var ca = CAT_ORDER[a.it.cat] - CAT_ORDER[b.it.cat];
+      if (ca !== 0) return ca;
+      return a.it.no - b.it.no;
+    }
+    matched.sort(cmp);
+    inquiry.sort(cmp);
+
+    renderSummary(matched.length, inquiry.length);
+
+    matchCount.textContent = L(matched.length + '벌', matched.length + '点');
+    inquiryCount.textContent = L(inquiry.length + '벌', inquiry.length + '点');
+
+    if (matched.length){
+      var mh = '';
+      for (var m = 0; m < matched.length; m++) mh += cardHTML(matched[m].it, matched[m].ev);
+      matchGrid.innerHTML = mh;
+    } else {
+      matchGrid.innerHTML = '<p class="empty">' + L('조건에 꼭 맞는 디자인이 없어요. 아래 ‘사이즈 상담 가능’ 디자인이나 LINE 상담을 이용해 주세요.', '条件にぴったりのデザインが見つかりませんでした。下の「サイズ相談対象」またはLINEをご利用ください。') + '</p>';
+    }
+
+    if (inquiry.length){
+      var ih = '';
+      for (var k = 0; k < inquiry.length; k++) ih += cardHTML(inquiry[k].it, inquiry[k].ev);
+      inquiryGrid.innerHTML = ih;
+    } else {
+      inquiryGrid.innerHTML = '<p class="empty">' + L('지금 조건에서는 상담 대상 디자인이 없어요.', '現在の条件ではご相談対象のデザインはありません。') + '</p>';
+    }
+  }
+
+  /* ---------- language ---------- */
+  function applyLangAttrs(){
+    document.documentElement.lang = state.lang;
+    document.title = TITLES[state.lang];
+    var btns = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
+    }
+    var arg = document.querySelector('.site-header .lang-switch');
+    if (arg) arg.setAttribute('aria-label', '한국어 / 日本語');
+    var sticky = document.querySelector('.sticky-bar');
+    if (sticky) sticky.setAttribute('aria-label', state.lang === 'ja' ? 'お問い合わせ' : '빠른 문의');
+  }
+
+  function setLang(lang){
+    state.lang = lang === 'ja' ? 'ja' : 'ko';
+    applyLangAttrs();
+    try { localStorage.setItem('kk-lang', state.lang); } catch (e) {}
+    renderCats();
+    renderGuides();
+    renderResults();
+  }
+
+  /* ---------- inputs ---------- */
+  function setHeight(v){
+    v = parseInt(v, 10);
+    if (isNaN(v)) return;
+    if (v < 140) v = 140;
+    if (v > 180) v = 180;
+    state.height = v;
+    heightRange.value = v;
+    if (document.activeElement !== heightNum) heightNum.value = v;
+    renderResults();
+  }
+  function setHip(v){
+    v = parseInt(v, 10);
+    if (isNaN(v)) return;
+    if (v < 75) v = 75;
+    if (v > 115) v = 115;
+    state.hip = v;
+    renderResults();
+  }
+  function setSleeve(v){
+    if (v === '' || v == null){ state.sleeve = null; renderResults(); return; }
+    v = parseInt(v, 10);
+    if (isNaN(v)){ state.sleeve = null; renderResults(); return; }
+    if (v < 50) v = 50;
+    if (v > 90) v = 90;
+    state.sleeve = v;
+    renderResults();
+  }
+
+  heightRange.addEventListener('input', function(){ setHeight(heightRange.value); heightNum.value = state.height; });
+  heightNum.addEventListener('input', function(){
+    var v = parseInt(heightNum.value, 10);
+    if (!isNaN(v) && v >= 140 && v <= 180){ state.height = v; heightRange.value = v; renderResults(); }
+  });
+  heightNum.addEventListener('change', function(){
+    setHeight(heightNum.value);
+    heightNum.value = state.height;
+  });
+  hipNum.addEventListener('input', function(){
+    var v = parseInt(hipNum.value, 10);
+    if (!isNaN(v) && v >= 75 && v <= 115){ state.hip = v; renderResults(); }
+  });
+  hipNum.addEventListener('change', function(){ setHip(hipNum.value); hipNum.value = state.hip; });
+  sleeveNum.addEventListener('input', function(){ setSleeve(sleeveNum.value); });
+  sleeveNum.addEventListener('change', function(){
+    setSleeve(sleeveNum.value);
+    sleeveNum.value = state.sleeve == null ? '' : state.sleeve;
+  });
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var langBtn = t.closest('[data-set-lang]');
+    if (langBtn){ setLang(langBtn.getAttribute('data-set-lang')); return; }
+
+    var catBtn = t.closest('.cat-btn');
+    if (catBtn){
+      var id = catBtn.getAttribute('data-cat');
+      if (id && id !== state.cat){
+        state.cat = id;
+        renderCats();
+        renderResults();
+      }
+      return;
+    }
+
+    var sizeBtn = t.closest('.size-btn');
+    if (sizeBtn){
+      var idx = SIZES.indexOf(sizeBtn.getAttribute('data-size'));
+      if (idx >= 0){
+        state.sizeIdx = idx;
+        var all = document.querySelectorAll('.size-btn');
+        for (var i = 0; i < all.length; i++){
+          all[i].setAttribute('aria-pressed', all[i].getAttribute('data-size') === SIZES[idx] ? 'true' : 'false');
+        }
+        renderGuides();
+        renderResults();
+      }
+      return;
+    }
+
+    var modeBtn = t.closest('.mode-btn');
+    if (modeBtn){
+      var m = modeBtn.getAttribute('data-mode');
+      if (m && m !== state.mode){
+        state.mode = m;
+        var mb = document.querySelectorAll('.mode-btn');
+        for (var j = 0; j < mb.length; j++){
+          mb[j].setAttribute('aria-pressed', mb[j].getAttribute('data-mode') === m ? 'true' : 'false');
+        }
+        sizeModeWrap.hidden = (m !== 'size');
+        hipModeWrap.hidden = (m !== 'hip');
+        renderGuides();
+        renderResults();
+      }
+      return;
+    }
+
+    var lineLink = t.closest('a.js-line');
+    if (lineLink){
+      var msg = lineLink.getAttribute('data-line-msg') || '';
+      if (msg){
+        copyText(msg).then(function(ok){
+          if (ok) showToast(L('기모노 정보가 복사되었어요. LINE에 붙여넣어 주세요.', '着物の情報をコピーしました。LINEに貼り付けてください。'));
+          else showToast(L('복사가 어려우면 LINE 창에 디자인 이름과 번호를 적어 보내 주세요.', 'コピーできない場合は、LINEの画面にデザイン名と番号を記入して送ってください。'));
+        });
+      }
+      return;
+    }
+  });
+
+  /* ---------- clipboard & toast ---------- */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e){ return false; }
+  }
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- init ---------- */
+  applyLangAttrs();
+  renderCats();
+  renderGuides();
+  renderResults();
+})();
+</script>
+</body>
+</html>
